@@ -1,0 +1,13 @@
+{
+  "collectionName": "components_widgets_news_detail_widgets",
+  "info": {
+    "displayName": "News Detail Widget"
+  },
+  "options": {},
+  "attributes": {
+    "backLabel": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

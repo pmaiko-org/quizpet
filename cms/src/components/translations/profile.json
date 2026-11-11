@@ -1,0 +1,161 @@
+{
+  "collectionName": "components_translations_profile",
+  "info": {
+    "displayName": "Profile Translations"
+  },
+  "options": {},
+  "attributes": {
+    "loadErrorTitle": {
+      "type": "text",
+      "required": true
+    },
+    "loadErrorDescription": {
+      "type": "text",
+      "required": true
+    },
+    "eyebrow": {
+      "type": "text",
+      "required": true
+    },
+    "title": {
+      "type": "text",
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    },
+    "firstNameLabel": {
+      "type": "text",
+      "required": true
+    },
+    "firstNameDescription": {
+      "type": "text",
+      "required": true
+    },
+    "firstNamePlaceholder": {
+      "type": "text",
+      "required": true
+    },
+    "lastNameLabel": {
+      "type": "text",
+      "required": true
+    },
+    "lastNameDescription": {
+      "type": "text",
+      "required": true
+    },
+    "lastNamePlaceholder": {
+      "type": "text",
+      "required": true
+    },
+    "emailDescription": {
+      "type": "text",
+      "required": true
+    },
+    "avatarLabel": {
+      "type": "text",
+      "required": true
+    },
+    "avatarDescription": {
+      "type": "text",
+      "required": true
+    },
+    "save": {
+      "type": "text",
+      "required": true
+    },
+    "sessionsTitle": {
+      "type": "text",
+      "required": true
+    },
+    "sessionsDescription": {
+      "type": "text",
+      "required": true
+    },
+    "sessionsCurrent": {
+      "type": "text",
+      "required": true
+    },
+    "sessionsLastActivity": {
+      "type": "text",
+      "required": true
+    },
+    "sessionsRevoke": {
+      "type": "text",
+      "required": true
+    },
+    "sessionsLogout": {
+      "type": "text",
+      "required": true
+    },
+    "sessionsRevokeOthers": {
+      "type": "text",
+      "required": true
+    },
+    "sessionsLoadError": {
+      "type": "text",
+      "required": true
+    },
+    "deleteSectionTitle": {
+      "type": "text",
+      "required": true
+    },
+    "deleteSectionDescription": {
+      "type": "text",
+      "required": true
+    },
+    "deleteAction": {
+      "type": "text",
+      "required": true
+    },
+    "deleteModalTitle": {
+      "type": "text",
+      "required": true
+    },
+    "deleteModalDescription": {
+      "type": "text",
+      "required": true
+    },
+    "deleteConfirmPrompt": {
+      "type": "text",
+      "required": true
+    },
+    "deleteConfirmLabel": {
+      "type": "text",
+      "required": true
+    },
+    "deleteConfirmPlaceholder": {
+      "type": "text",
+      "required": true
+    },
+    "deleteForever": {
+      "type": "text",
+      "required": true
+    },
+    "validationFirstName": {
+      "type": "text",
+      "required": true
+    },
+    "validationLastName": {
+      "type": "text",
+      "required": true
+    },
+    "toastDeleted": {
+      "type": "text",
+      "required": true
+    },
+    "toastDeleteError": {
+      "type": "text",
+      "required": true
+    },
+    "toastUpdated": {
+      "type": "text",
+      "required": true
+    },
+    "toastUpdateError": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

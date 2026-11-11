@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_translations_people_grid",
+  "info": {
+    "displayName": "People Grid Translations"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "text",
+      "required": true
+    },
+    "title": {
+      "type": "text",
+      "required": true
+    },
+    "count": {
+      "type": "text",
+      "required": true
+    },
+    "error": {
+      "type": "text",
+      "required": true
+    },
+    "empty": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "collectionName": "components_translations_file_picker",
+  "info": {
+    "displayName": "File Picker Translations"
+  },
+  "options": {},
+  "attributes": {
+    "open": {
+      "type": "text",
+      "required": true
+    },
+    "notSelected": {
+      "type": "text",
+      "required": true
+    },
+    "title": {
+      "type": "text",
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    },
+    "uploadTitle": {
+      "type": "text",
+      "required": true
+    },
+    "uploadDescription": {
+      "type": "text",
+      "required": true
+    },
+    "uploadProgress": {
+      "type": "text",
+      "required": true
+    },
+    "uploadLabel": {
+      "type": "text",
+      "required": true
+    },
+    "libraryTitle": {
+      "type": "text",
+      "required": true
+    },
+    "libraryDescription": {
+      "type": "text",
+      "required": true
+    },
+    "libraryEmptyTitle": {
+      "type": "text",
+      "required": true
+    },
+    "libraryEmptyDescription": {
+      "type": "text",
+      "required": true
+    },
+    "selected": {
+      "type": "text",
+      "required": true
+    },
+    "previewEmpty": {
+      "type": "text",
+      "required": true
+    },
+    "previewActive": {
+      "type": "text",
+      "required": true
+    },
+    "previewNoFile": {
+      "type": "text",
+      "required": true
+    },
+    "previewPathHint": {
+      "type": "text",
+      "required": true
+    },
+    "previewUsage": {
+      "type": "text",
+      "required": true
+    },
+    "errorList": {
+      "type": "text",
+      "required": true
+    },
+    "errorUpload": {
+      "type": "text",
+      "required": true
+    },
+    "deleteConfirm": {
+      "type": "text",
+      "required": true
+    },
+    "errorDelete": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

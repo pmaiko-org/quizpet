@@ -1,0 +1,698 @@
+{
+  "welcome": {
+    "uk": [
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Створіть набір карток, додайте терміни та визначення й оберіть режим навчання. Почніть із невеликої теми, яку хочете краще запам’ятати."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "children": [
+          {
+            "type": "text",
+            "text": "Простір, у якому знання набувають форми"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Нова мова, підготовка до заняття чи професійні терміни — навчання часто починається з великої кількості нотаток. QuizPet допомагає перетворити їх на невеликі запитання й відповіді. Замість довгого списку, який складно переглянути, ви отримуєте набір із чіткою темою та зрозумілою структурою."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Для першого знайомства оберіть матеріал, який уже трохи знаєте. Створіть п’ять або десять карток, запишіть термін на одному боці й пояснення своїми словами на іншому. Коротке формулювання допоможе швидше помітити, чи справді ви можете відтворити відповідь без підказки."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "children": [
+          {
+            "type": "text",
+            "text": "Два способи повернутися до матеріалу"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "У режимі Learn можна послідовно працювати з картками й зосередитися на змісті. Match пропонує інший ритм: потрібно знайти відповідності між термінами та визначеннями. Обирайте формат відповідно до настрою й завдання, а не намагайтеся щоразу пройти все одразу."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Після короткої практики перегляньте складні місця. Можливо, визначення варто скоротити, додати приклад або розділити одну перевантажену картку на дві. Набір не має бути ідеальним із першої спроби: він може змінюватися разом із вашим розумінням теми."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "children": [
+          {
+            "type": "text",
+            "text": "Почніть із того, що цікаво саме вам"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Не потрібно переносити до сервісу весь конспект. Оберіть одну тему, дайте їй зрозумілу назву та залиште кілька хвилин на перше повторення. Коли цей невеликий набір стане звичним, додайте наступну частину матеріалу. Так у бібліотеці поступово з’явиться зміст, до якого зручно повертатися."
+          }
+        ]
+      }
+    ],
+    "en": [
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Create a flashcard set, add terms and definitions, and choose a study mode. Start with a small topic you want to remember better."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "children": [
+          {
+            "type": "text",
+            "text": "Give your knowledge a clear structure"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "A new language, an upcoming class, or professional terminology often begins with a pile of notes. QuizPet helps turn that material into small questions and answers. Instead of a long list that is difficult to revisit, you build a set with a clear topic and a manageable structure."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "For your first session, choose material you already understand a little. Create five or ten cards, put a term on one side, and explain it in your own words on the other. A short definition makes it easier to notice whether you can recall the answer without a hint."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "children": [
+          {
+            "type": "text",
+            "text": "Two ways to revisit a topic"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Learn mode lets you work through cards and focus on their meaning. Match offers a different rhythm: find the pairs of terms and definitions. Choose the format that fits your mood and your goal instead of trying to finish everything in one session."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "After a short practice, look at the difficult cards again. You may want to shorten a definition, add an example, or split an overloaded card into two. A set does not have to be perfect on the first attempt. It can develop alongside your understanding of the topic."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "children": [
+          {
+            "type": "text",
+            "text": "Begin with something you care about"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "You do not need to move an entire notebook into the service. Choose one topic, give it a useful name, and make a few minutes for the first review. Once that small set feels familiar, add the next part. Your library will gradually become a collection of material you actually want to revisit."
+          }
+        ]
+      }
+    ]
+  },
+  "study-routine": {
+    "uk": [
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Оберіть зручний час і невеликий набір. Перевірте, що вже пам’ятаєте, та приділіть увагу складним карткам. Повертайтеся до матеріалу регулярно."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "children": [
+          {
+            "type": "text",
+            "text": "Невелика сесія теж має значення"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "У насичений день легко відкладати навчання до моменту, коли з’явиться ціла вільна година. Спробуйте інший підхід: оберіть маленьку частину теми й конкретну нагоду повернутися до неї. Це може бути перерва після сніданку або кілька хвилин перед наступним заняттям."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Заздалегідь вирішіть, із яким набором працюватимете. Коли матеріал уже обрано, легше почати без додаткових пошуків і перемикання між темами. Для короткого повторення зручніше мати один невеликий набір, ніж десятки карток із різних предметів."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "children": [
+          {
+            "type": "text",
+            "text": "Згадуйте, перш ніж відкривати відповідь"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Прочитайте запитання й дайте собі час сформулювати відповідь. Потім порівняйте її зі зворотом картки. Якщо думка була правильною, але нечіткою, уточніть формулювання. Якщо відповідь зовсім не згадалася, поверніться до пояснення теми й додайте до картки зрозумілий приклад."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Не оцінюйте сесію лише кількістю переглянутих карток. Іноді найкорисніший результат — помітити одне незрозуміле поняття та розібратися саме з ним. Важливо, щоб наступного разу запитання було для вас змістовним, а не просто знайомим на вигляд."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "children": [
+          {
+            "type": "text",
+            "text": "Залишайте місце для звичайного життя"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Якщо заплановане повторення не відбулося, поверніться до набору у зручний момент. Не обов’язково компенсувати пропуск великою сесією. Оберіть кілька карток, відновіть контекст і продовжуйте у власному темпі. Навчальний ритм має підтримувати вас, а не перетворюватися на ще одне джерело тиску."
+          }
+        ]
+      }
+    ],
+    "en": [
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Choose a convenient time and a small set. Check what you remember and focus on difficult cards. Revisit the material regularly."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "children": [
+          {
+            "type": "text",
+            "text": "A short session still counts"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "On a busy day it is easy to postpone studying until an entire free hour appears. Try choosing a small part of a topic and a specific opportunity to revisit it instead. That might be a break after breakfast or a few minutes before your next class."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Decide in advance which set you will use. When the material is already chosen, it is easier to start without searching or jumping between subjects. One small set is often more practical for a short review than dozens of cards from unrelated topics."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "children": [
+          {
+            "type": "text",
+            "text": "Recall before revealing the answer"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Read the question and give yourself time to form an answer. Then compare it with the back of the card. If your idea was correct but vague, refine the wording. If you could not recall it at all, return to an explanation of the topic and add an example that makes sense to you."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Do not judge a session only by the number of cards viewed. Sometimes the useful result is noticing one unclear concept and working through it properly. The goal is for the question to have meaning next time, rather than simply looking familiar."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "children": [
+          {
+            "type": "text",
+            "text": "Make room for ordinary life"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "If a planned review does not happen, return when you have a convenient moment. There is no need to make up for it with an enormous session. Choose a few cards, restore the context, and continue at your own pace. A study routine should support you instead of becoming another source of pressure."
+          }
+        ]
+      }
+    ]
+  },
+  "match": {
+    "uk": [
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Відкрийте свій набір і перейдіть до Match. Знайдіть пари термінів та визначень, а потім поверніться до карток, які потребують повторення."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "children": [
+          {
+            "type": "text",
+            "text": "Змініть темп знайомої теми"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Коли послідовне повторення стає надто одноманітним, можна подивитися на ті самі картки в іншому форматі. У Match терміни й визначення потрібно поєднати у пари. Це коротке завдання допомагає переключити увагу та ще раз побачити зв’язки між поняттями."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Для першої гри оберіть невеликий набір із чіткими відповідями. Якщо два визначення майже однакові або містять кілька різних понять одночасно, спочатку відредагуйте їх. Зрозумілі формулювання роблять вибір пари змістовним, а не випадковим."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "children": [
+          {
+            "type": "text",
+            "text": "Відповідність важливіша за швидкість"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Не поспішайте вгадувати відповідь лише за знайомим словом. Прочитайте визначення повністю й перевірте, чи відповідає воно обраному терміну. Якщо виникає сумнів, саме ця пара може підказати, яку частину теми варто переглянути після раунду."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Після завершення поверніться до набору. Порівняйте близькі поняття, додайте до них різні приклади або уточніть запитання. Наприклад, замість широкого терміна можна сформулювати конкретну ситуацію, у якій він використовується. Так наступна практика буде зрозумілішою."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "children": [
+          {
+            "type": "text",
+            "text": "Поєднуйте різні формати практики"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Спробуйте спочатку спокійно пройти кілька карток у Learn, а потім зіграти короткий раунд Match. Або почніть із гри, щоб помітити складні пари, і після цього приділіть їм більше уваги. Формати можна чергувати відповідно до того, що ви хочете повторити сьогодні."
+          }
+        ]
+      }
+    ],
+    "en": [
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Open your set and switch to Match. Find matching terms and definitions, then revisit cards that need more practice."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "children": [
+          {
+            "type": "text",
+            "text": "Give a familiar topic a different rhythm"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "When reviewing cards in order becomes repetitive, try looking at the same material in a different format. Match asks you to pair terms with their definitions. This short activity offers a change of pace and another opportunity to notice the connections between concepts."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "For your first game, choose a small set with clear answers. If two definitions are almost identical or contain several unrelated concepts, edit them first. Clear wording makes choosing a pair a meaningful decision rather than a guess."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "children": [
+          {
+            "type": "text",
+            "text": "Understanding comes before speed"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Avoid selecting an answer just because one word looks familiar. Read the whole definition and check whether it actually describes your chosen term. A pair that makes you hesitate can point to the part of a topic you should revisit after the round."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "When you finish, return to the set. Compare similar concepts, give them different examples, or make a question more specific. Instead of a broad term, you might describe a concrete situation in which it applies. That can make your next practice more useful."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "children": [
+          {
+            "type": "text",
+            "text": "Combine different kinds of practice"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Try working through a few cards in Learn before playing a short Match round. Or begin with the game to spot difficult pairs, then spend more time on them afterwards. Alternate the formats according to what you want to revisit today."
+          }
+        ]
+      }
+    ]
+  },
+  "first-set": {
+    "uk": [
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Дайте набору зрозумілу назву. Для кожної картки сформулюйте коротке запитання або термін та відповідь. Додавайте нові картки поступово."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "children": [
+          {
+            "type": "text",
+            "text": "Одна тема — один зрозумілий початок"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Перший набір зручніше будувати навколо конкретного завдання. Наприклад, це можуть бути слова з одного уроку, основні поняття розділу або терміни для наступної зустрічі. Чим точніше окреслена тема, тим легше зрозуміти, які картки справді до неї належать."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Назва має допомагати вам знайти матеріал через тиждень. Замість загального «Новий набір» спробуйте вказати предмет і тему. Не потрібно вигадувати складну систему відразу: достатньо назви, яку ви самі зможете впізнати серед інших наборів."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "children": [
+          {
+            "type": "text",
+            "text": "Запитуйте про одну річ за раз"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "На лицьовому боці картки залишайте одне запитання або поняття. На звороті запишіть відповідь, яку можна перевірити без довгих пояснень. Якщо текст перетворюється на цілий абзац із кількома висновками, спробуйте розділити його на окремі картки."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Для нового слова можна додати короткий приклад використання, а для професійного терміна — ситуацію, у якій він потрібен. Формулюйте відповіді своїми словами та перевіряйте незнайомі факти за навчальними матеріалами. Картка має допомагати зрозуміти зміст, а не лише повторювати рядок із конспекту."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "children": [
+          {
+            "type": "text",
+            "text": "Перевірте набір у дії"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Після створення кількох карток одразу почніть коротку практику. Зверніть увагу на запитання, які можна зрозуміти двома способами, та на надто довгі відповіді. Внесіть невеликі правки й лише потім додавайте наступні картки. Такий набір поступово стає зручним інструментом для вашого власного навчання."
+          }
+        ]
+      }
+    ],
+    "en": [
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Give your set a clear name. Write a short question or term and an answer for each card. Add new cards gradually."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "children": [
+          {
+            "type": "text",
+            "text": "Start with one well-defined topic"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "It is easier to build your first set around a specific task: vocabulary from one lesson, the core ideas of a chapter, or terms for an upcoming meeting. A clear boundary makes it simpler to decide which cards belong in the set."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Choose a name that will still help you find the material next week. Instead of “New set”, include the subject and topic. You do not need an elaborate system immediately. A name you can recognise among your other sets is enough."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "children": [
+          {
+            "type": "text",
+            "text": "Ask about one thing at a time"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Put one question or concept on the front of a card. On the back, write an answer you can check without a long explanation. If the answer becomes a full paragraph containing several conclusions, try splitting it into separate cards."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "For a new word, add a short example of how it is used. For a professional term, describe a situation where it applies. Write answers in your own words and check unfamiliar facts against your learning materials. A card should help you understand the meaning rather than simply repeat a line from your notes."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "children": [
+          {
+            "type": "text",
+            "text": "Try the set before expanding it"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Once you have a few cards, start a short practice. Look for questions with more than one interpretation and answers that are too long. Make small edits before adding the next cards. Over time, the set becomes a practical tool shaped around the way you learn."
+          }
+        ]
+      }
+    ]
+  }
+}

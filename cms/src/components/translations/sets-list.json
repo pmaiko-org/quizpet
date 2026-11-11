@@ -1,0 +1,221 @@
+{
+  "collectionName": "components_translations_sets_list",
+  "info": {
+    "displayName": "Sets List Translations"
+  },
+  "options": {},
+  "attributes": {
+    "heroEyebrow": {
+      "type": "text",
+      "required": true
+    },
+    "heroTitle": {
+      "type": "text",
+      "required": true
+    },
+    "heroDescription": {
+      "type": "text",
+      "required": true
+    },
+    "create": {
+      "type": "text",
+      "required": true
+    },
+    "cardEyebrow": {
+      "type": "text",
+      "required": true
+    },
+    "cardNoDescription": {
+      "type": "text",
+      "required": true
+    },
+    "cardNoTopics": {
+      "type": "text",
+      "required": true
+    },
+    "cardCards": {
+      "type": "text",
+      "required": true
+    },
+    "cardTopics": {
+      "type": "text",
+      "required": true
+    },
+    "cardAuthor": {
+      "type": "text",
+      "required": true
+    },
+    "cardLearn": {
+      "type": "text",
+      "required": true
+    },
+    "cardEdit": {
+      "type": "text",
+      "required": true
+    },
+    "cardDelete": {
+      "type": "text",
+      "required": true
+    },
+    "gridEyebrow": {
+      "type": "text",
+      "required": true
+    },
+    "gridErrorTitle": {
+      "type": "text",
+      "required": true
+    },
+    "gridErrorDescription": {
+      "type": "text",
+      "required": true
+    },
+    "gridCreateFirst": {
+      "type": "text",
+      "required": true
+    },
+    "gridMineTitle": {
+      "type": "text",
+      "required": true
+    },
+    "gridAllTitle": {
+      "type": "text",
+      "required": true
+    },
+    "gridFilteredEmptyTitle": {
+      "type": "text",
+      "required": true
+    },
+    "gridMineEmptyTitle": {
+      "type": "text",
+      "required": true
+    },
+    "gridAllEmptyTitle": {
+      "type": "text",
+      "required": true
+    },
+    "gridFilteredEmptyDescription": {
+      "type": "text",
+      "required": true
+    },
+    "gridMineEmptyDescription": {
+      "type": "text",
+      "required": true
+    },
+    "gridAllEmptyDescription": {
+      "type": "text",
+      "required": true
+    },
+    "scopeMine": {
+      "type": "text",
+      "required": true
+    },
+    "scopeAll": {
+      "type": "text",
+      "required": true
+    },
+    "statsMine": {
+      "type": "text",
+      "required": true
+    },
+    "statsAll": {
+      "type": "text",
+      "required": true
+    },
+    "statsTopics": {
+      "type": "text",
+      "required": true
+    },
+    "statsDescribed": {
+      "type": "text",
+      "required": true
+    },
+    "summaryFilteredEmpty": {
+      "type": "text",
+      "required": true
+    },
+    "summaryMineEmpty": {
+      "type": "text",
+      "required": true
+    },
+    "summaryAllEmpty": {
+      "type": "text",
+      "required": true
+    },
+    "summaryMine": {
+      "type": "text",
+      "required": true
+    },
+    "summaryAll": {
+      "type": "text",
+      "required": true
+    },
+    "deleteConfirm": {
+      "type": "text",
+      "required": true
+    },
+    "filtersClear": {
+      "type": "text",
+      "required": true
+    },
+    "filtersTitle": {
+      "type": "text",
+      "required": true
+    },
+    "filtersDescription": {
+      "type": "text",
+      "required": true
+    },
+    "filtersClearShort": {
+      "type": "text",
+      "required": true
+    },
+    "filtersName": {
+      "type": "text",
+      "required": true
+    },
+    "filtersNamePlaceholder": {
+      "type": "text",
+      "required": true
+    },
+    "filtersTopic": {
+      "type": "text",
+      "required": true
+    },
+    "filtersAllTopics": {
+      "type": "text",
+      "required": true
+    },
+    "filtersTopicSearch": {
+      "type": "text",
+      "required": true
+    },
+    "filtersEnglishLevel": {
+      "type": "text",
+      "required": true
+    },
+    "filtersAllLevels": {
+      "type": "text",
+      "required": true
+    },
+    "filtersLevelSearch": {
+      "type": "text",
+      "required": true
+    },
+    "filtersAuthor": {
+      "type": "text",
+      "required": true
+    },
+    "filtersAllAuthors": {
+      "type": "text",
+      "required": true
+    },
+    "filtersAuthorSearch": {
+      "type": "text",
+      "required": true
+    },
+    "filtersError": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

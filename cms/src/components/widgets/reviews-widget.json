@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_widgets_reviews_widgets",
+  "info": {
+    "displayName": "Reviews Widget"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "summary": {
+      "type": "text"
+    },
+    "emptyText": {
+      "type": "string",
+      "required": true
+    },
+    "limit": {
+      "type": "integer",
+      "min": 1,
+      "max": 12,
+      "default": 3,
+      "required": true
+    }
+  }
+}

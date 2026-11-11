@@ -1,0 +1,77 @@
+{
+  "collectionName": "components_translations_home",
+  "info": {
+    "displayName": "Home Translations"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "text",
+      "required": true
+    },
+    "titleNamed": {
+      "type": "text",
+      "required": true
+    },
+    "titleDefault": {
+      "type": "text",
+      "required": true
+    },
+    "summary": {
+      "type": "text",
+      "required": true
+    },
+    "startLearning": {
+      "type": "text",
+      "required": true
+    },
+    "quickAccess": {
+      "type": "text",
+      "required": true
+    },
+    "keepPace": {
+      "type": "text",
+      "required": true
+    },
+    "everythingNearby": {
+      "type": "text",
+      "required": true
+    },
+    "metricPeople": {
+      "type": "text",
+      "required": true
+    },
+    "metricSets": {
+      "type": "text",
+      "required": true
+    },
+    "metricTopics": {
+      "type": "text",
+      "required": true
+    },
+    "linkCardsTitle": {
+      "type": "text",
+      "required": true
+    },
+    "linkCardsDescription": {
+      "type": "text",
+      "required": true
+    },
+    "linkProfileTitle": {
+      "type": "text",
+      "required": true
+    },
+    "linkProfileDescription": {
+      "type": "text",
+      "required": true
+    },
+    "linkPeopleTitle": {
+      "type": "text",
+      "required": true
+    },
+    "linkPeopleDescription": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

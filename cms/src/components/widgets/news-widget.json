@@ -1,0 +1,32 @@
+{
+  "collectionName": "components_widgets_news_widgets",
+  "info": {
+    "displayName": "News Widget"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "summary": {
+      "type": "text"
+    },
+    "emptyText": {
+      "type": "string",
+      "required": true
+    },
+    "limit": {
+      "type": "integer",
+      "min": 0,
+      "max": 100,
+      "default": 3,
+      "required": true
+    },
+    "allNewsLink": {
+      "type": "component",
+      "component": "shared.link",
+      "repeatable": false
+    }
+  }
+}

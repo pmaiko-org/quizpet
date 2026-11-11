@@ -1,0 +1,69 @@
+{
+  "collectionName": "components_translations_login",
+  "info": {
+    "displayName": "Login Translations"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "text",
+      "required": true
+    },
+    "title": {
+      "type": "text",
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    },
+    "google": {
+      "type": "text",
+      "required": true
+    },
+    "secure": {
+      "type": "text",
+      "required": true
+    },
+    "agreementPrefix": {
+      "type": "text",
+      "required": true
+    },
+    "agreementLink": {
+      "type": "text",
+      "required": true
+    },
+    "openSource": {
+      "type": "text",
+      "required": true
+    },
+    "githubAria": {
+      "type": "text",
+      "required": true
+    },
+    "telegramAria": {
+      "type": "text",
+      "required": true
+    },
+    "metricQuizzes": {
+      "type": "text",
+      "required": true
+    },
+    "metricLive": {
+      "type": "text",
+      "required": true
+    },
+    "metricSync": {
+      "type": "text",
+      "required": true
+    },
+    "showcaseTitle": {
+      "type": "text",
+      "required": true
+    },
+    "showcaseDescription": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

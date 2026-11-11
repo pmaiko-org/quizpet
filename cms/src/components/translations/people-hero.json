@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_translations_people_hero",
+  "info": {
+    "displayName": "People Hero Translations"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "text",
+      "required": true
+    },
+    "title": {
+      "type": "text",
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

@@ -1,0 +1,289 @@
+{
+  "collectionName": "components_translations_create_set",
+  "info": {
+    "displayName": "Create Set Translations"
+  },
+  "options": {},
+  "attributes": {
+    "create": {
+      "type": "text",
+      "required": true
+    },
+    "formChangesReady": {
+      "type": "text",
+      "required": true
+    },
+    "formDraftSaved": {
+      "type": "text",
+      "required": true
+    },
+    "formNameLabel": {
+      "type": "text",
+      "required": true
+    },
+    "formNameDescription": {
+      "type": "text",
+      "required": true
+    },
+    "formNamePlaceholder": {
+      "type": "text",
+      "required": true
+    },
+    "formLevelLabel": {
+      "type": "text",
+      "required": true
+    },
+    "formLevelDescription": {
+      "type": "text",
+      "required": true
+    },
+    "formLevelError": {
+      "type": "text",
+      "required": true
+    },
+    "formLevelClear": {
+      "type": "text",
+      "required": true
+    },
+    "formTopicsLabel": {
+      "type": "text",
+      "required": true
+    },
+    "formTopicsDescription": {
+      "type": "text",
+      "required": true
+    },
+    "formTopicsError": {
+      "type": "text",
+      "required": true
+    },
+    "formDescriptionLabel": {
+      "type": "text",
+      "required": true
+    },
+    "formDescriptionDescription": {
+      "type": "text",
+      "required": true
+    },
+    "formDescriptionPlaceholder": {
+      "type": "text",
+      "required": true
+    },
+    "formTip": {
+      "type": "text",
+      "required": true
+    },
+    "formCardsEyebrow": {
+      "type": "text",
+      "required": true
+    },
+    "formCardsTitle": {
+      "type": "text",
+      "required": true
+    },
+    "formCardsCount": {
+      "type": "text",
+      "required": true
+    },
+    "formCardsAdd": {
+      "type": "text",
+      "required": true
+    },
+    "formEditEyebrow": {
+      "type": "text",
+      "required": true
+    },
+    "formNewEyebrow": {
+      "type": "text",
+      "required": true
+    },
+    "formEditTitle": {
+      "type": "text",
+      "required": true
+    },
+    "formNewTitle": {
+      "type": "text",
+      "required": true
+    },
+    "formEditDescription": {
+      "type": "text",
+      "required": true
+    },
+    "formNewDescription": {
+      "type": "text",
+      "required": true
+    },
+    "cardFormNumber": {
+      "type": "text",
+      "required": true
+    },
+    "cardFormSubtitle": {
+      "type": "text",
+      "required": true
+    },
+    "cardFormMoveUp": {
+      "type": "text",
+      "required": true
+    },
+    "cardFormMoveDown": {
+      "type": "text",
+      "required": true
+    },
+    "cardFormDelete": {
+      "type": "text",
+      "required": true
+    },
+    "cardFormTermLabel": {
+      "type": "text",
+      "required": true
+    },
+    "cardFormTermDescription": {
+      "type": "text",
+      "required": true
+    },
+    "cardFormTermPlaceholder": {
+      "type": "text",
+      "required": true
+    },
+    "cardFormHintLabel": {
+      "type": "text",
+      "required": true
+    },
+    "cardFormHintDescription": {
+      "type": "text",
+      "required": true
+    },
+    "cardFormHintPlaceholder": {
+      "type": "text",
+      "required": true
+    },
+    "cardFormDefinitionLabel": {
+      "type": "text",
+      "required": true
+    },
+    "cardFormDefinitionDescription": {
+      "type": "text",
+      "required": true
+    },
+    "cardFormDefinitionPlaceholder": {
+      "type": "text",
+      "required": true
+    },
+    "cardFormAppearance": {
+      "type": "text",
+      "required": true
+    },
+    "cardFormTermImageLabel": {
+      "type": "text",
+      "required": true
+    },
+    "cardFormTermImageDescription": {
+      "type": "text",
+      "required": true
+    },
+    "cardFormDefinitionImageLabel": {
+      "type": "text",
+      "required": true
+    },
+    "cardFormDefinitionImageDescription": {
+      "type": "text",
+      "required": true
+    },
+    "cardFormTextColorLabel": {
+      "type": "text",
+      "required": true
+    },
+    "cardFormTextColorDescription": {
+      "type": "text",
+      "required": true
+    },
+    "cardFormBackgroundColorLabel": {
+      "type": "text",
+      "required": true
+    },
+    "cardFormBackgroundColorDescription": {
+      "type": "text",
+      "required": true
+    },
+    "csvTitle": {
+      "type": "text",
+      "required": true
+    },
+    "csvColumnsPrefix": {
+      "type": "text",
+      "required": true
+    },
+    "csvAnd": {
+      "type": "text",
+      "required": true
+    },
+    "csvReplaces": {
+      "type": "text",
+      "required": true
+    },
+    "csvExport": {
+      "type": "text",
+      "required": true
+    },
+    "csvImport": {
+      "type": "text",
+      "required": true
+    },
+    "csvErrorEmpty": {
+      "type": "text",
+      "required": true
+    },
+    "csvToastImported": {
+      "type": "text",
+      "required": true
+    },
+    "csvToastCount": {
+      "type": "text",
+      "required": true
+    },
+    "csvToastError": {
+      "type": "text",
+      "required": true
+    },
+    "csvErrorFormat": {
+      "type": "text",
+      "required": true
+    },
+    "csvErrorHeaders": {
+      "type": "text",
+      "required": true
+    },
+    "csvErrorQuotes": {
+      "type": "text",
+      "required": true
+    },
+    "toastUpdated": {
+      "type": "text",
+      "required": true
+    },
+    "toastCreated": {
+      "type": "text",
+      "required": true
+    },
+    "toastSaveError": {
+      "type": "text",
+      "required": true
+    },
+    "toastValidationError": {
+      "type": "text",
+      "required": true
+    },
+    "toastRetryError": {
+      "type": "text",
+      "required": true
+    },
+    "filtersTopicSearch": {
+      "type": "text",
+      "required": true
+    },
+    "filtersLevelSearch": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

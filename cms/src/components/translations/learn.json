@@ -1,0 +1,229 @@
+{
+  "collectionName": "components_translations_learn",
+  "info": {
+    "displayName": "Learn Translations"
+  },
+  "options": {},
+  "attributes": {
+    "loadErrorTitle": {
+      "type": "text",
+      "required": true
+    },
+    "loadErrorDescription": {
+      "type": "text",
+      "required": true
+    },
+    "empty": {
+      "type": "text",
+      "required": true
+    },
+    "missed": {
+      "type": "text",
+      "required": true
+    },
+    "known": {
+      "type": "text",
+      "required": true
+    },
+    "knownNext": {
+      "type": "text",
+      "required": true
+    },
+    "progressEmpty": {
+      "type": "text",
+      "required": true
+    },
+    "progressStep": {
+      "type": "text",
+      "required": true
+    },
+    "progressLearned": {
+      "type": "text",
+      "required": true
+    },
+    "progressRepeats": {
+      "type": "text",
+      "required": true
+    },
+    "progressSession": {
+      "type": "text",
+      "required": true
+    },
+    "speechStop": {
+      "type": "text",
+      "required": true
+    },
+    "speechStart": {
+      "type": "text",
+      "required": true
+    },
+    "editCard": {
+      "type": "text",
+      "required": true
+    },
+    "fullscreenExit": {
+      "type": "text",
+      "required": true
+    },
+    "fullscreenEnter": {
+      "type": "text",
+      "required": true
+    },
+    "showTerm": {
+      "type": "text",
+      "required": true
+    },
+    "showAnswer": {
+      "type": "text",
+      "required": true
+    },
+    "term": {
+      "type": "text",
+      "required": true
+    },
+    "answer": {
+      "type": "text",
+      "required": true
+    },
+    "hintsControlsAria": {
+      "type": "text",
+      "required": true
+    },
+    "hintsFlip": {
+      "type": "text",
+      "required": true
+    },
+    "hintsSpace": {
+      "type": "text",
+      "required": true
+    },
+    "hintsFlipCard": {
+      "type": "text",
+      "required": true
+    },
+    "hintsSwipe": {
+      "type": "text",
+      "required": true
+    },
+    "hintsCorner": {
+      "type": "text",
+      "required": true
+    },
+    "hintsAnswerAria": {
+      "type": "text",
+      "required": true
+    },
+    "hintsTitle": {
+      "type": "text",
+      "required": true
+    },
+    "hintsDescription": {
+      "type": "text",
+      "required": true
+    },
+    "resultsEyebrow": {
+      "type": "text",
+      "required": true
+    },
+    "resultsRestart": {
+      "type": "text",
+      "required": true
+    },
+    "resultsRetryMistakes": {
+      "type": "text",
+      "required": true
+    },
+    "resultsReviewEyebrow": {
+      "type": "text",
+      "required": true
+    },
+    "resultsReviewTitle": {
+      "type": "text",
+      "required": true
+    },
+    "resultsCardCount": {
+      "type": "text",
+      "required": true
+    },
+    "resultsMistakes": {
+      "type": "text",
+      "required": true
+    },
+    "resultsNoMistakes": {
+      "type": "text",
+      "required": true
+    },
+    "resultsAttempts": {
+      "type": "text",
+      "required": true
+    },
+    "resultsTime": {
+      "type": "text",
+      "required": true
+    },
+    "resultsAverage": {
+      "type": "text",
+      "required": true
+    },
+    "resultsHeadingEmpty": {
+      "type": "text",
+      "required": true
+    },
+    "resultsHeadingPerfect": {
+      "type": "text",
+      "required": true
+    },
+    "resultsHeadingReview": {
+      "type": "text",
+      "required": true
+    },
+    "resultsSummaryEmpty": {
+      "type": "text",
+      "required": true
+    },
+    "resultsSummaryPerfect": {
+      "type": "text",
+      "required": true
+    },
+    "resultsSummaryReview": {
+      "type": "text",
+      "required": true
+    },
+    "resultsAccuracy": {
+      "type": "text",
+      "required": true
+    },
+    "resultsFirstTry": {
+      "type": "text",
+      "required": true
+    },
+    "resultsTotalTime": {
+      "type": "text",
+      "required": true
+    },
+    "resultsAverageTime": {
+      "type": "text",
+      "required": true
+    },
+    "studyModes": {
+      "type": "text",
+      "required": true
+    },
+    "studyBackToSets": {
+      "type": "text",
+      "required": true
+    },
+    "studyLearn": {
+      "type": "text",
+      "required": true
+    },
+    "studyMatch": {
+      "type": "text",
+      "required": true
+    },
+    "cardFormNumber": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

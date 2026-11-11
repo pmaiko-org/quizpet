@@ -1,0 +1,85 @@
+{
+  "collectionName": "components_translations_pitanyachka",
+  "info": {
+    "displayName": "Pitanyachka Translations"
+  },
+  "options": {},
+  "attributes": {
+    "heroEyebrow": {
+      "type": "text",
+      "required": true
+    },
+    "heroTitle": {
+      "type": "text",
+      "required": true
+    },
+    "heroDescription": {
+      "type": "text",
+      "required": true
+    },
+    "readingTitle": {
+      "type": "text",
+      "required": true
+    },
+    "readingDescription": {
+      "type": "text",
+      "required": true
+    },
+    "finishedTitle": {
+      "type": "text",
+      "required": true
+    },
+    "finishedDescription": {
+      "type": "text",
+      "required": true
+    },
+    "freeTitle": {
+      "type": "text",
+      "required": true
+    },
+    "freeDescription": {
+      "type": "text",
+      "required": true
+    },
+    "generate": {
+      "type": "text",
+      "required": true
+    },
+    "player": {
+      "type": "text",
+      "required": true
+    },
+    "categoryTitle": {
+      "type": "text",
+      "required": true
+    },
+    "categoryDescription": {
+      "type": "text",
+      "required": true
+    },
+    "categoryAll": {
+      "type": "text",
+      "required": true
+    },
+    "start": {
+      "type": "text",
+      "required": true
+    },
+    "connected": {
+      "type": "text",
+      "required": true
+    },
+    "connecting": {
+      "type": "text",
+      "required": true
+    },
+    "restart": {
+      "type": "text",
+      "required": true
+    },
+    "pass": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

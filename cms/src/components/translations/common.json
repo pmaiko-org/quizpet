@@ -1,0 +1,129 @@
+{
+  "collectionName": "components_translations_common",
+  "info": {
+    "displayName": "Common Translations"
+  },
+  "options": {},
+  "attributes": {
+    "menu": {
+      "type": "text",
+      "required": true
+    },
+    "breadcrumbs": {
+      "type": "text",
+      "required": true
+    },
+    "landing": {
+      "type": "text",
+      "required": true
+    },
+    "people": {
+      "type": "text",
+      "required": true
+    },
+    "sets": {
+      "type": "text",
+      "required": true
+    },
+    "topics": {
+      "type": "text",
+      "required": true
+    },
+    "profile": {
+      "type": "text",
+      "required": true
+    },
+    "logout": {
+      "type": "text",
+      "required": true
+    },
+    "newSet": {
+      "type": "text",
+      "required": true
+    },
+    "createStudyCards": {
+      "type": "text",
+      "required": true
+    },
+    "editProfile": {
+      "type": "text",
+      "required": true
+    },
+    "openSidebar": {
+      "type": "text",
+      "required": true
+    },
+    "studySpace": {
+      "type": "text",
+      "required": true
+    },
+    "studyMode": {
+      "type": "text",
+      "required": true
+    },
+    "flashcardLearning": {
+      "type": "text",
+      "required": true
+    },
+    "projectLinks": {
+      "type": "text",
+      "required": true
+    },
+    "cancel": {
+      "type": "text",
+      "required": true
+    },
+    "retry": {
+      "type": "text",
+      "required": true
+    },
+    "save": {
+      "type": "text",
+      "required": true
+    },
+    "error": {
+      "type": "text",
+      "required": true
+    },
+    "dataLoadError": {
+      "type": "text",
+      "required": true
+    },
+    "retryAgain": {
+      "type": "text",
+      "required": true
+    },
+    "colorChoose": {
+      "type": "text",
+      "required": true
+    },
+    "colorSelect": {
+      "type": "text",
+      "required": true
+    },
+    "apply": {
+      "type": "text",
+      "required": true
+    },
+    "clear": {
+      "type": "text",
+      "required": true
+    },
+    "change": {
+      "type": "text",
+      "required": true
+    },
+    "refresh": {
+      "type": "text",
+      "required": true
+    },
+    "select": {
+      "type": "text",
+      "required": true
+    },
+    "profileLoading": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

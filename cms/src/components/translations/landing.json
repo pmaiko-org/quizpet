@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_translations_landing",
+  "info": {
+    "displayName": "Landing Translations"
+  },
+  "options": {},
+  "attributes": {
+    "start": {
+      "type": "text",
+      "required": true
+    },
+    "openCabinet": {
+      "type": "text",
+      "required": true
+    },
+    "ctaShort": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

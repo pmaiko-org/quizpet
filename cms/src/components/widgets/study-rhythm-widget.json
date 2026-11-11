@@ -1,0 +1,38 @@
+{
+  "collectionName": "components_widgets_study_rhythm_widgets",
+  "info": {
+    "displayName": "Study Rhythm Widget"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "cardLabel": {
+      "type": "string",
+      "required": true
+    },
+    "cardFront": {
+      "type": "string",
+      "required": true
+    },
+    "cardBack": {
+      "type": "string",
+      "required": true
+    },
+    "summary": {
+      "type": "text",
+      "required": true
+    },
+    "primaryLink": {
+      "type": "component",
+      "component": "shared.link",
+      "repeatable": false
+    }
+  }
+}

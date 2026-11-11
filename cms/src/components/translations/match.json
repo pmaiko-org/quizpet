@@ -1,0 +1,141 @@
+{
+  "collectionName": "components_translations_match",
+  "info": {
+    "displayName": "Match Translations"
+  },
+  "options": {},
+  "attributes": {
+    "round": {
+      "type": "text",
+      "required": true
+    },
+    "pairsProgress": {
+      "type": "text",
+      "required": true
+    },
+    "nextRound": {
+      "type": "text",
+      "required": true
+    },
+    "words": {
+      "type": "text",
+      "required": true
+    },
+    "definitions": {
+      "type": "text",
+      "required": true
+    },
+    "feedbackError": {
+      "type": "text",
+      "required": true
+    },
+    "feedbackSuccess": {
+      "type": "text",
+      "required": true
+    },
+    "feedbackRoundComplete": {
+      "type": "text",
+      "required": true
+    },
+    "feedbackChoosePair": {
+      "type": "text",
+      "required": true
+    },
+    "feedbackStart": {
+      "type": "text",
+      "required": true
+    },
+    "tileMatched": {
+      "type": "text",
+      "required": true
+    },
+    "resultsTitle": {
+      "type": "text",
+      "required": true
+    },
+    "resultsPlayAgain": {
+      "type": "text",
+      "required": true
+    },
+    "resultsContinueLearn": {
+      "type": "text",
+      "required": true
+    },
+    "metricsMatched": {
+      "type": "text",
+      "required": true
+    },
+    "metricsTime": {
+      "type": "text",
+      "required": true
+    },
+    "metricsMistakes": {
+      "type": "text",
+      "required": true
+    },
+    "metricsAccuracy": {
+      "type": "text",
+      "required": true
+    },
+    "loadErrorTitle": {
+      "type": "text",
+      "required": true
+    },
+    "loadErrorDescription": {
+      "type": "text",
+      "required": true
+    },
+    "loading": {
+      "type": "text",
+      "required": true
+    },
+    "emptyTitle": {
+      "type": "text",
+      "required": true
+    },
+    "emptyDescription": {
+      "type": "text",
+      "required": true
+    },
+    "emptyAction": {
+      "type": "text",
+      "required": true
+    },
+    "eyebrow": {
+      "type": "text",
+      "required": true
+    },
+    "intro": {
+      "type": "text",
+      "required": true
+    },
+    "start": {
+      "type": "text",
+      "required": true
+    },
+    "keyboardHint": {
+      "type": "text",
+      "required": true
+    },
+    "restart": {
+      "type": "text",
+      "required": true
+    },
+    "studyModes": {
+      "type": "text",
+      "required": true
+    },
+    "studyBackToSets": {
+      "type": "text",
+      "required": true
+    },
+    "studyLearn": {
+      "type": "text",
+      "required": true
+    },
+    "studyMatch": {
+      "type": "text",
+      "required": true
+    }
+  }
+}
