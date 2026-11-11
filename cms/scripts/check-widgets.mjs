@@ -4,10 +4,6 @@ import { resolve } from "node:path";
 const cmsRoot = resolve(import.meta.dirname, "..");
 const projectRoot = resolve(cmsRoot, "..");
 const widgetsRoot = resolve(cmsRoot, "src/components/widgets");
-const sharedTranslationPath = resolve(
-  cmsRoot,
-  "src/components/shared/translation.json",
-);
 const pageSchema = JSON.parse(
   readFileSync(
     resolve(cmsRoot, "src/api/page/content-types/page/schema.json"),
@@ -21,8 +17,12 @@ const registry = readFileSync(
 );
 const seed = readFileSync(resolve(cmsRoot, "scripts/seed.ts"), "utf8");
 
-const schemaFiles = readdirSync(widgetsRoot).filter((file) => file.endsWith(".json"));
-const schemaUids = new Set(schemaFiles.map((file) => `widgets.${file.slice(0, -5)}`));
+const schemaFiles = readdirSync(widgetsRoot).filter((file) =>
+  file.endsWith(".json"),
+);
+const schemaUids = new Set(
+  schemaFiles.map((file) => `widgets.${file.slice(0, -5)}`),
+);
 const allowedUids = new Set(pageSchema.attributes.blocks.components);
 const contractUids = new Set(
   [...contract.matchAll(/z\.literal\("(widgets\.[a-z0-9-]+-widget)"\)/g)].map(
@@ -66,11 +66,6 @@ compare("Zod contract", contractUids);
 compare("frontend registry", registryUids);
 compare("seed", seedUids);
 
-if (!existsSync(sharedTranslationPath)) {
-  failures.push("shared.translation: component schema is missing");
-}
-
-
 for (const file of schemaFiles) {
   const apiId = file.slice(0, -5);
   const uid = `widgets.${apiId}`;
@@ -91,14 +86,19 @@ for (const file of schemaFiles) {
     );
   }
   if (!registryWidgets.has(uid) || !existsSync(registryWidgets.get(uid))) {
-    failures.push(`${uid}: Vue component referenced by the registry is missing`);
+    failures.push(
+      `${uid}: Vue component referenced by the registry is missing`,
+    );
   }
   if (
     seed.includes(`functionalBlock("${apiId.replace(/-widget$/, "")}")`) &&
-    (schema.attributes?.translations?.component !== "shared.translation" ||
-      schema.attributes.translations.repeatable !== true)
+    (schema.attributes?.translations?.component !==
+      `translations.${apiId.replace(/-widget$/, "")}` ||
+      schema.attributes.translations.repeatable !== false)
   ) {
-    failures.push(`${uid}: functional widget must own repeatable translations`);
+    failures.push(
+      `${uid}: functional widget must own fixed non-repeatable translations`,
+    );
   }
 }
 

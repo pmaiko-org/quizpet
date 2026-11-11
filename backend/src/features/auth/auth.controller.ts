@@ -60,8 +60,8 @@ export class AuthController {
   ) {}
 
   @Get("google")
-  async googleStart(@Res() response: Response) {
-    const state = await this.googleStateService.create();
+  async googleStart(@Req() request: Request, @Res() response: Response) {
+    const state = await this.googleStateService.create(request.query.returnTo);
     response.cookie(OAUTH_STATE_COOKIE, state, {
       ...this.baseCookieOptions(),
       httpOnly: true,
@@ -106,7 +106,7 @@ export class AuthController {
       path: "/backend/auth/google",
     });
     return response.redirect(
-      `/login?handoff=${encodeURIComponent(handoffCode)}`,
+      `${response.locals.oauthReturnTo ?? "/login"}?handoff=${encodeURIComponent(handoffCode)}`,
     );
   }
 

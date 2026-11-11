@@ -1,12 +1,14 @@
 {
   "collectionName": "components_widgets_match_widgets",
-  "info": { "displayName": "Match Widget" },
+  "info": {
+    "displayName": "Match Widget"
+  },
   "options": {},
   "attributes": {
     "translations": {
       "type": "component",
-      "component": "shared.translation",
-      "repeatable": true,
+      "component": "translations.match",
+      "repeatable": false,
       "required": true
     }
   }

@@ -1,5 +1,11 @@
 import { z } from "zod";
 
+import {
+  globalTranslationsSchema,
+  translationMessagesSchema,
+  widgetTranslationKeys,
+} from "./translations";
+
 export const cmsLocaleSchema = z.string().min(2);
 
 export const cmsLocaleSettingSchema = z.object({
@@ -59,7 +65,7 @@ const featureGridWidgetSchema = z.object({
       title: z.string(),
       description: z.string(),
       icon: z.string(),
-    }),
+    })
   ),
   variant: z.enum(["cards", "steps"]),
   tone: z.enum(["default", "tinted"]),
@@ -93,9 +99,75 @@ const sliderWidgetSchema = z.object({
       imageUrl: z.string(),
       imageAlt: z.string(),
       icon: z.string(),
-    }),
+    })
   ),
   autoplay: z.boolean(),
+});
+
+const reviewsWidgetSchema = z.object({
+  id: z.number(),
+  __component: z.literal("widgets.reviews-widget"),
+  title: z.string(),
+  summary: z.string().nullable().optional(),
+  emptyText: z.string(),
+  limit: z.number().int().min(1).max(12),
+  items: z.array(
+    z.object({
+      documentId: z.string(),
+      author: z.string(),
+      role: z.string().nullable().optional(),
+      quote: z.string(),
+      rating: z.number().int().min(1).max(5),
+    })
+  ),
+});
+
+const newsWidgetSchema = z.object({
+  id: z.number(),
+  __component: z.literal("widgets.news-widget"),
+  title: z.string(),
+  summary: z.string().nullable().optional(),
+  emptyText: z.string(),
+  limit: z.number().int().min(0).max(100),
+  allNewsLink: cmsLinkSchema.nullable().optional(),
+  pagination: z.object({ page: z.number().int().positive(), pageSize: z.number().int().positive(), total: z.number().int().nonnegative() }).nullable(),
+  items: z.array(
+    z.object({
+      documentId: z.string(),
+      title: z.string(),
+      summary: z.string(),
+      date: z.string(),
+      path: z.string(),
+      image: cmsMediaSchema,
+    })
+  ),
+});
+
+const newsDetailWidgetSchema = z.object({
+  id: z.number(),
+  __component: z.literal("widgets.news-detail-widget"),
+  backLabel: z.string(),
+  backPath: z.string(),
+  article: z.object({
+    documentId: z.string(),
+    title: z.string(),
+    summary: z.string(),
+    date: z.string(),
+    image: cmsMediaSchema,
+    body: blocksBodySchema,
+  }),
+});
+
+const studyRhythmWidgetSchema = z.object({
+  id: z.number(),
+  __component: z.literal("widgets.study-rhythm-widget"),
+  eyebrow: z.string(),
+  title: z.string(),
+  summary: z.string(),
+  cardLabel: z.string(),
+  cardFront: z.string(),
+  cardBack: z.string(),
+  primaryLink: cmsLinkSchema.nullable().optional(),
 });
 
 const headingWidgetSchema = z.object({
@@ -125,83 +197,83 @@ const calloutWidgetSchema = z.object({
   secondaryLink: cmsLinkSchema.nullable().optional(),
 });
 
-const widgetTranslationsSchema = z.array(
-  z.object({
-    id: z.number(),
-    key: z.string(),
-    value: z.string(),
-  }),
-).superRefine((translations, context) => {
-  const keys = new Set<string>();
-
-  translations.forEach(({ key }, index) => {
-    if (keys.has(key)) {
-      context.addIssue({
-        code: "custom",
-        message: `Duplicate widget translation key: ${key}`,
-        path: [index, "key"],
-      });
-    }
-
-    keys.add(key);
-  });
-});
-
 const functionalWidgetSchema = z.discriminatedUnion("__component", [
   z.object({
     id: z.number(),
     __component: z.literal("widgets.home-widget"),
-    translations: widgetTranslationsSchema,
+    translations: translationMessagesSchema(
+      widgetTranslationKeys["widgets.home-widget"]!
+    ),
   }),
   z.object({
     id: z.number(),
     __component: z.literal("widgets.login-widget"),
-    translations: widgetTranslationsSchema,
+    translations: translationMessagesSchema(
+      widgetTranslationKeys["widgets.login-widget"]!
+    ),
   }),
   z.object({
     id: z.number(),
     __component: z.literal("widgets.people-hero-widget"),
-    translations: widgetTranslationsSchema,
+    translations: translationMessagesSchema(
+      widgetTranslationKeys["widgets.people-hero-widget"]!
+    ),
   }),
   z.object({
     id: z.number(),
     __component: z.literal("widgets.people-grid-widget"),
-    translations: widgetTranslationsSchema,
+    translations: translationMessagesSchema(
+      widgetTranslationKeys["widgets.people-grid-widget"]!
+    ),
   }),
   z.object({
     id: z.number(),
     __component: z.literal("widgets.pitanyachka-widget"),
-    translations: widgetTranslationsSchema,
+    translations: translationMessagesSchema(
+      widgetTranslationKeys["widgets.pitanyachka-widget"]!
+    ),
   }),
   z.object({
     id: z.number(),
     __component: z.literal("widgets.profile-widget"),
-    translations: widgetTranslationsSchema,
+    translations: translationMessagesSchema(
+      widgetTranslationKeys["widgets.profile-widget"]!
+    ),
   }),
   z.object({
     id: z.number(),
     __component: z.literal("widgets.sets-list-widget"),
-    translations: widgetTranslationsSchema,
+    translations: translationMessagesSchema(
+      widgetTranslationKeys["widgets.sets-list-widget"]!
+    ),
   }),
   z.object({
     id: z.number(),
     __component: z.literal("widgets.create-set-widget"),
-    translations: widgetTranslationsSchema,
+    translations: translationMessagesSchema(
+      widgetTranslationKeys["widgets.create-set-widget"]!
+    ),
   }),
   z.object({
     id: z.number(),
     __component: z.literal("widgets.set-edit-form-widget"),
-    translations: widgetTranslationsSchema,
+    translations: translationMessagesSchema(
+      widgetTranslationKeys["widgets.set-edit-form-widget"]!
+    ),
   }),
   z.object({
     id: z.number(),
     __component: z.literal("widgets.learn-widget"),
-    translations: widgetTranslationsSchema,
+    translations: translationMessagesSchema(
+      widgetTranslationKeys["widgets.learn-widget"]!
+    ),
   }),
   z.object({
     id: z.number(),
     __component: z.literal("widgets.match-widget"),
-    translations: widgetTranslationsSchema,
+    translations: translationMessagesSchema(
+      widgetTranslationKeys["widgets.match-widget"]!
+    ),
   }),
 ]);
 
@@ -210,6 +282,10 @@ export const cmsBlockSchema = z.union([
   featureGridWidgetSchema,
   spotlightWidgetSchema,
   sliderWidgetSchema,
+  reviewsWidgetSchema,
+  newsWidgetSchema,
+  newsDetailWidgetSchema,
+  studyRhythmWidgetSchema,
   headingWidgetSchema,
   richTextWidgetSchema,
   calloutWidgetSchema,
@@ -223,14 +299,14 @@ export const cmsBootstrapRequestSchema = z.object({
 export const cmsBootstrapResponseSchema = z.object({
   locale: cmsLocaleSchema,
   locales: z.array(cmsLocaleSettingSchema),
-  translations: z.record(z.string(), z.string()),
+  translations: globalTranslationsSchema,
   routes: z.array(
     z.object({
       routeName: z.string(),
       path: z.string(),
       access: z.enum(["public", "authenticated", "guestOnly"]),
       noIndex: z.boolean(),
-    }),
+    })
   ),
   global: z.object({
     siteName: z.string(),
@@ -245,6 +321,7 @@ export const cmsBootstrapResponseSchema = z.object({
 });
 
 export const cmsPageResolveRequestSchema = z.object({
+  page: z.coerce.number().int().min(1).max(100000).default(1),
   path: z.string().startsWith("/"),
   locale: cmsLocaleSchema.optional(),
   status: z.enum(["published", "draft"]).default("published"),
@@ -271,11 +348,13 @@ export const cmsRedirectsResponseSchema = z.array(
     from: z.string(),
     to: z.string(),
     statusCode: z.union([z.literal(301), z.literal(302)]),
-  }),
+  })
 );
 
 export type TCmsLocale = z.infer<typeof cmsLocaleSchema>;
 export type TCmsLocaleSetting = z.infer<typeof cmsLocaleSettingSchema>;
 export type TCmsBootstrapResponse = z.infer<typeof cmsBootstrapResponseSchema>;
-export type TCmsPageResolveResponse = z.infer<typeof cmsPageResolveResponseSchema>;
+export type TCmsPageResolveResponse = z.infer<
+  typeof cmsPageResolveResponseSchema
+>;
 export type TCmsRedirectsResponse = z.infer<typeof cmsRedirectsResponseSchema>;

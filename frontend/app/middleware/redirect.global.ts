@@ -37,7 +37,7 @@ export default defineNuxtRouteMiddleware(async (to) => {
     );
   }
 
-  const resolved = await cmsPage.load(to.path);
+  const resolved = await cmsPage.load(to.path, to.query.page);
 
   if (!resolved) {
     return cmsPage.error.value ? cmsUnavailable() : undefined;

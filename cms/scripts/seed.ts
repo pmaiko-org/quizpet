@@ -2,11 +2,17 @@ import { compileStrapi, createStrapi } from "@strapi/strapi";
 import type { Core } from "@strapi/strapi";
 
 import {
-  globalTranslationEntries,
+  globalTranslationGroups,
   widgetTranslations,
-  widgetTranslationsWithLegacyValues,
 } from "./seed/translations";
 import type { TLocale } from "./seed/translations";
+import { backfillEditorialBlocks } from "./seed/backfill-editorial";
+import { backfillNewsSlugs, seedEditorial } from "./seed/editorial";
+import { backfillWidgetTranslations } from "./seed/backfill-translations";
+import {
+  globalTranslationKeys,
+  translationFields,
+} from "../src/contracts/translations";
 
 type TAccess = "public" | "authenticated" | "guestOnly";
 type TLayout = "default" | "landing" | "cabinet" | "empty";
@@ -20,6 +26,32 @@ type TLinkBlock = {
   isExternal: boolean;
 };
 type TBlock =
+  | { __component: "widgets.news-detail-widget"; backLabel: string }
+  | {
+      __component: "widgets.study-rhythm-widget";
+      eyebrow: string;
+      title: string;
+      summary: string;
+      cardLabel: string;
+      cardFront: string;
+      cardBack: string;
+      primaryLink: TLinkBlock;
+    }
+  | {
+      __component: "widgets.reviews-widget";
+      title: string;
+      summary: string;
+      emptyText: string;
+      limit: number;
+    }
+  | {
+      __component: "widgets.news-widget";
+      title: string;
+      summary: string;
+      emptyText: string;
+      limit: number;
+      allNewsLink?: TLinkBlock;
+    }
   | {
       __component: "widgets.hero-widget";
       eyebrow?: string;
@@ -123,7 +155,7 @@ const paragraph = (text: string): TBlocksBody => [
 ];
 
 const richText = (paragraphs: string[]): TBlocksBody =>
-  paragraphs.map((text) => ({
+  paragraphs.map(text => ({
     type: "paragraph",
     children: [{ type: "text", text }],
   }));
@@ -140,8 +172,77 @@ const functionalBlock = (
     | "create-set"
     | "set-edit-form"
     | "learn"
-    | "match",
+    | "match"
 ): TBlock => ({ __component: `widgets.${name}-widget` });
+
+const reviewsBlock = (locale: TLocale): TBlock => ({
+  __component: "widgets.reviews-widget",
+  title: locale === "uk" ? "Відгуки про навчання" : "Learning experiences",
+  summary:
+    locale === "uk"
+      ? "Як картки можуть вписатися у щоденне навчання."
+      : "How flashcards can fit into everyday learning.",
+  emptyText:
+    locale === "uk"
+      ? "Відгуки з’являться незабаром."
+      : "Reviews are coming soon.",
+  limit: 3,
+});
+
+const newsBlock = (locale: TLocale, all = false): TBlock => ({
+  __component: "widgets.news-widget",
+  title:
+    locale === "uk"
+      ? all
+        ? "Новини QuizPet"
+        : "Останні новини"
+      : all
+        ? "QuizPet news"
+        : "Latest news",
+  summary:
+    locale === "uk"
+      ? "Оновлення сервісу та ідеї для навчання."
+      : "Service updates and ideas for learning.",
+  emptyText: locale === "uk" ? "Новин поки немає." : "There is no news yet.",
+  limit: all ? 0 : 3,
+  ...(!all
+    ? {
+        allNewsLink: {
+          label: locale === "uk" ? "Усі новини" : "All news",
+          url: "/news",
+          isExternal: false,
+        },
+      }
+    : {}),
+});
+
+const studyRhythmBlock = (locale: TLocale): TBlock => ({
+  __component: "widgets.study-rhythm-widget",
+  eyebrow:
+    locale === "uk" ? "ВАШ НАСТУПНИЙ МАЛЕНЬКИЙ КРОК" : "YOUR NEXT SMALL STEP",
+  title:
+    locale === "uk"
+      ? "Сьогодні — одна картка. Завтра — більше впевненості."
+      : "One card today. More confidence tomorrow.",
+  summary:
+    locale === "uk"
+      ? "Залиште кілька хвилин для цікавості. Оберіть тему, відкрийте свій набір і дайте новим знанням стати частиною вашого дня."
+      : "Make a little room for curiosity. Choose a topic, open your set, and let new knowledge become part of your day.",
+  cardLabel: locale === "uk" ? "КАРТКА ДНЯ" : "CARD OF THE DAY",
+  cardFront:
+    locale === "uk"
+      ? "Що хочеться дізнатися сьогодні?"
+      : "What would you like to learn today?",
+  cardBack:
+    locale === "uk"
+      ? "Великі відкриття починаються з маленьких запитань."
+      : "Great discoveries begin with small questions.",
+  primaryLink: {
+    label: locale === "uk" ? "Почати свою історію" : "Start your story",
+    url: "/login",
+    isExternal: false,
+  },
+});
 
 const pages: TPageSeed[] = [
   {
@@ -240,7 +341,8 @@ const pages: TPageSeed[] = [
               description:
                 "Поєднуйте слова з визначеннями, тренуйте згадування й одразу починайте наступний раунд.",
               imageUrl: "/landing/curiosity-lab.jpg",
-              imageAlt: "Дослідниця впорядковує ботанічні матеріали за робочим столом",
+              imageAlt:
+                "Дослідниця впорядковує ботанічні матеріали за робочим столом",
               icon: "i-lucide-timer-reset",
             },
             {
@@ -306,17 +408,20 @@ const pages: TPageSeed[] = [
           items: [
             {
               title: "Щоденна практика",
-              description: "Короткі сесії легко поміщаються навіть у насичений день.",
+              description:
+                "Короткі сесії легко поміщаються навіть у насичений день.",
               icon: "i-lucide-calendar-check-2",
             },
             {
               title: "Підготовка до іспитів",
-              description: "Групуйте великі теми й повертайтеся до складних карток.",
+              description:
+                "Групуйте великі теми й повертайтеся до складних карток.",
               icon: "i-lucide-graduation-cap",
             },
             {
               title: "Спільне навчання",
-              description: "Знаходьте людей і надихайтеся навчальною спільнотою.",
+              description:
+                "Знаходьте людей і надихайтеся навчальною спільнотою.",
               icon: "i-lucide-users",
             },
           ],
@@ -327,7 +432,7 @@ const pages: TPageSeed[] = [
           __component: "widgets.callout-widget",
           title: "Ваші дані — це ваші дані",
           body: paragraph(
-            "Ми використовуємо лише інформацію, потрібну для входу, профілю та створеного вами навчального контенту.",
+            "Ми використовуємо лише інформацію, потрібну для входу, профілю та створеного вами навчального контенту."
           ),
           variant: "success",
           icon: "i-lucide-shield-check",
@@ -365,17 +470,20 @@ const pages: TPageSeed[] = [
           items: [
             {
               title: "Нова мова",
-              description: "Збирайте лексику за темами й регулярно повертайтеся до складних слів.",
+              description:
+                "Збирайте лексику за темами й регулярно повертайтеся до складних слів.",
               icon: "i-lucide-languages",
             },
             {
               title: "Іспит або співбесіда",
-              description: "Розкладайте великий матеріал на короткі питання та точні відповіді.",
+              description:
+                "Розкладайте великий матеріал на короткі питання та точні відповіді.",
               icon: "i-lucide-badge-check",
             },
             {
               title: "Професійні знання",
-              description: "Тримайте під рукою терміни, правила й поняття, потрібні у роботі.",
+              description:
+                "Тримайте під рукою терміни, правила й поняття, потрібні у роботі.",
               icon: "i-lucide-briefcase-business",
             },
           ],
@@ -386,7 +494,7 @@ const pages: TPageSeed[] = [
           __component: "widgets.callout-widget",
           title: "Готові перетворити першу тему на набір?",
           body: paragraph(
-            "Увійдіть через Google, додайте кілька карток і почніть перше тренування вже сьогодні.",
+            "Увійдіть через Google, додайте кілька карток і почніть перше тренування вже сьогодні."
           ),
           variant: "info",
           icon: "i-lucide-sparkles",
@@ -476,7 +584,8 @@ const pages: TPageSeed[] = [
               description:
                 "Convert notes, terminology, or new words into cards that are easy to expand and revisit.",
               imageUrl: "/landing/commute-learning.jpg",
-              imageAlt: "A student reviews material during a morning train ride",
+              imageAlt:
+                "A student reviews material during a morning train ride",
               icon: "i-lucide-layout-dashboard",
             },
             {
@@ -485,7 +594,8 @@ const pages: TPageSeed[] = [
               description:
                 "Pair words with definitions, train recall, and jump straight into the next round.",
               imageUrl: "/landing/curiosity-lab.jpg",
-              imageAlt: "A researcher organizes botanical material at a studio desk",
+              imageAlt:
+                "A researcher organizes botanical material at a studio desk",
               icon: "i-lucide-timer-reset",
             },
             {
@@ -494,7 +604,8 @@ const pages: TPageSeed[] = [
               description:
                 "Share motivation, find people with similar goals, and keep your practice moving.",
               imageUrl: "/landing/team-workshop.jpg",
-              imageAlt: "A team develops ideas together during an evening workshop",
+              imageAlt:
+                "A team develops ideas together during an evening workshop",
               icon: "i-lucide-users-round",
             },
           ],
@@ -505,7 +616,8 @@ const pages: TPageSeed[] = [
           eyebrow: "A simple start",
           title: "From an idea to your first review in three steps",
           anchor: "how-it-works",
-          summary: "QuizPet never makes you learn the tool instead of the material.",
+          summary:
+            "QuizPet never makes you learn the tool instead of the material.",
           items: [
             {
               title: "Create a set",
@@ -514,7 +626,8 @@ const pages: TPageSeed[] = [
             },
             {
               title: "Add cards",
-              description: "Write down concepts and short, precise explanations.",
+              description:
+                "Write down concepts and short, precise explanations.",
               icon: "i-lucide-file-stack",
             },
             {
@@ -556,12 +669,14 @@ const pages: TPageSeed[] = [
             },
             {
               title: "Exam preparation",
-              description: "Break down large topics and revisit difficult cards.",
+              description:
+                "Break down large topics and revisit difficult cards.",
               icon: "i-lucide-graduation-cap",
             },
             {
               title: "Learning together",
-              description: "Find people and stay inspired by a learning community.",
+              description:
+                "Find people and stay inspired by a learning community.",
               icon: "i-lucide-users",
             },
           ],
@@ -572,7 +687,7 @@ const pages: TPageSeed[] = [
           __component: "widgets.callout-widget",
           title: "Your data stays yours",
           body: paragraph(
-            "We only use the information required for sign-in, your profile, and the learning content you create.",
+            "We only use the information required for sign-in, your profile, and the learning content you create."
           ),
           variant: "success",
           icon: "i-lucide-shield-check",
@@ -610,17 +725,20 @@ const pages: TPageSeed[] = [
           items: [
             {
               title: "A new language",
-              description: "Organize vocabulary by topic and regularly revisit difficult words.",
+              description:
+                "Organize vocabulary by topic and regularly revisit difficult words.",
               icon: "i-lucide-languages",
             },
             {
               title: "An exam or interview",
-              description: "Break large material into short questions and precise answers.",
+              description:
+                "Break large material into short questions and precise answers.",
               icon: "i-lucide-badge-check",
             },
             {
               title: "Professional knowledge",
-              description: "Keep the terms, rules, and concepts you need at work close at hand.",
+              description:
+                "Keep the terms, rules, and concepts you need at work close at hand.",
               icon: "i-lucide-briefcase-business",
             },
           ],
@@ -631,7 +749,7 @@ const pages: TPageSeed[] = [
           __component: "widgets.callout-widget",
           title: "Ready to turn your first topic into a set?",
           body: paragraph(
-            "Sign in with Google, add a few cards, and start your first study session today.",
+            "Sign in with Google, add a few cards, and start your first study session today."
           ),
           variant: "info",
           icon: "i-lucide-sparkles",
@@ -729,7 +847,7 @@ const pages: TPageSeed[] = [
           __component: "widgets.callout-widget",
           title: "Розділ папок ще в роботі",
           body: paragraph(
-            "Тут з’явиться структура для групування наборів і швидкого перемикання між темами.",
+            "Тут з’явиться структура для групування наборів і швидкого перемикання між темами."
           ),
           variant: "info",
           icon: "i-lucide-folder",
@@ -740,7 +858,7 @@ const pages: TPageSeed[] = [
           __component: "widgets.callout-widget",
           title: "Folders are still in progress",
           body: paragraph(
-            "This area will organize sets and make it easier to switch between topics.",
+            "This area will organize sets and make it easier to switch between topics."
           ),
           variant: "info",
           icon: "i-lucide-folder",
@@ -761,7 +879,7 @@ const pages: TPageSeed[] = [
           __component: "widgets.callout-widget",
           title: "Розділ статистики готується",
           body: paragraph(
-            "Тут з’явиться огляд прогресу, складних карток і динаміки повторень.",
+            "Тут з’явиться огляд прогресу, складних карток і динаміки повторень."
           ),
           variant: "info",
           icon: "i-lucide-bar-chart-3",
@@ -772,7 +890,7 @@ const pages: TPageSeed[] = [
           __component: "widgets.callout-widget",
           title: "Statistics are coming soon",
           body: paragraph(
-            "This area will show progress, difficult cards, and review trends.",
+            "This area will show progress, difficult cards, and review trends."
           ),
           variant: "info",
           icon: "i-lucide-bar-chart-3",
@@ -811,7 +929,10 @@ const pages: TPageSeed[] = [
     parent: "cabinet",
     access: "authenticated",
     layout: "cabinet",
-    blocks: { uk: [functionalBlock("profile")], en: [functionalBlock("profile")] },
+    blocks: {
+      uk: [functionalBlock("profile")],
+      en: [functionalBlock("profile")],
+    },
   },
   {
     routeName: "sets",
@@ -914,6 +1035,39 @@ const pages: TPageSeed[] = [
   },
 ];
 
+const landing = pages.find(page => page.routeName === "index")!;
+for (const locale of ["uk", "en"] as const) {
+  landing.blocks[locale].push(
+    reviewsBlock(locale),
+    studyRhythmBlock(locale),
+    newsBlock(locale)
+  );
+}
+pages.push({
+  routeName: "news",
+  path: { uk: "/news", en: "/news" },
+  title: { uk: "Новини", en: "News" },
+  parent: "index",
+  access: "public",
+  layout: "default",
+  blocks: { uk: [newsBlock("uk", true)], en: [newsBlock("en", true)] },
+});
+
+pages.push({
+  routeName: "news-detail",
+  path: { uk: "/news/:slug", en: "/news/:slug" },
+  title: { uk: "Стаття", en: "Article" },
+  parent: "news",
+  access: "public",
+  layout: "default",
+  blocks: {
+    uk: [
+      { __component: "widgets.news-detail-widget", backLabel: "Усі новини" },
+    ],
+    en: [{ __component: "widgets.news-detail-widget", backLabel: "All news" }],
+  },
+});
+
 const seoFor = (page: TPageSeed, locale: TLocale) => ({
   metaTitle: `${page.title[locale]} | QuizPet`.slice(0, 60),
   metaDescription:
@@ -928,7 +1082,7 @@ const DEFAULT_LOCALE = "uk";
 const ensureLocales = async (strapi: Core.Strapi) => {
   const localeService = strapi.plugin("i18n").service("locales");
   const existing = (await localeService.find()) as { code: string }[];
-  const known = new Set(existing.map((item) => item.code));
+  const known = new Set(existing.map(item => item.code));
 
   for (const locale of [
     { code: "uk", name: "Ukrainian" },
@@ -955,10 +1109,12 @@ const seedPages = async (strapi: Core.Strapi) => {
     title: page.title[locale],
     path: page.path[locale],
     showBreadcrumbs: page.showBreadcrumbs ?? true,
-    blocks: page.blocks[locale].map((block) => {
+    blocks: page.blocks[locale].map(block => {
       const widgetMessages = widgetTranslations(block.__component, locale);
 
-      return widgetMessages.length ? { ...block, translations: widgetMessages } : block;
+      return Object.keys(widgetMessages).length
+        ? { ...block, translations: widgetMessages }
+        : block;
     }) as never,
     seo: seoFor(page, locale),
   });
@@ -1039,90 +1195,61 @@ const seedPages = async (strapi: Core.Strapi) => {
 
 const seedTranslations = async (strapi: Core.Strapi) => {
   const documents = strapi.documents("api::translation.translation");
+  const data = (locale: TLocale) =>
+    Object.fromEntries(
+      Object.entries(globalTranslationKeys).map(([namespace, keys]) => [
+        namespace,
+        translationFields(
+          keys,
+          Object.fromEntries(
+            Object.entries(
+              globalTranslationGroups[
+                namespace as keyof typeof globalTranslationGroups
+              ]
+            ).map(([key, values]) => [key, values[locale]])
+          )
+        ),
+      ])
+    );
 
-  const stored = (await documents.findMany({
-    locale: "uk",
-    fields: ["key"],
-    limit: -1,
-  })) as unknown as { key: string }[];
-  const known = new Set(stored.map((item) => item.key));
-
-  for (const { key, namespace, values } of globalTranslationEntries) {
-    if (known.has(key)) {
+  let documentId: string | undefined;
+  for (const locale of ["uk", "en"] as const) {
+    const existing = await documents.findFirst({ locale, populate: "*" });
+    if (existing) {
+      documentId = existing.documentId;
+      const stored = existing as unknown as Record<string, unknown>;
+      const missing = Object.fromEntries(
+        Object.entries(data(locale)).flatMap(([namespace, defaults]) => {
+          const fields = stored[namespace] as Record<string, unknown> | null;
+          const absent = Object.entries(defaults).filter(
+            ([field]) => fields?.[field] == null
+          );
+          return absent.length
+            ? [[namespace, { ...fields, ...Object.fromEntries(absent) }]]
+            : [];
+        })
+      );
+      if (Object.keys(missing).length) {
+        await documents.update({ documentId, locale, data: missing as never });
+      }
       continue;
     }
-
-    const document = await documents.create({
-      locale: "uk",
-      data: { key, value: values.uk, namespace },
-    });
-
-    if (!document) {
-      throw new Error(`Failed to seed translation ${key}`);
-    }
-
-    await documents.update({
-      documentId: document.documentId,
-      locale: "en",
-      data: { value: values.en },
-    });
+    const document = documentId
+      ? await documents.update({
+          documentId,
+          locale,
+          data: data(locale) as never,
+        })
+      : await documents.create({ locale, data: data(locale) as never });
+    if (!document) throw new Error(`Failed to seed translations for ${locale}`);
+    documentId = document.documentId;
   }
 };
 
-const backfillWidgetTranslations = async (strapi: Core.Strapi) => {
-  const translationDocuments = strapi.documents("api::translation.translation");
-  const pageDocuments = strapi.documents("api::page.page");
-
-  for (const locale of ["uk", "en"] as const) {
-    const storedTranslations = (await translationDocuments.findMany({
-      locale,
-      fields: ["key", "value"],
-      limit: -1,
-    })) as unknown as Array<{ key: string; value: string }>;
-    const storedValues = Object.fromEntries(
-      storedTranslations.map(({ key, value }) => [key, value]),
-    );
-    const storedPages = (await pageDocuments.findMany({
-      locale,
-      status: "draft",
-      fields: ["documentId"],
-      populate: { blocks: { populate: "*" } },
-      limit: -1,
-    })) as unknown as Array<{
-      documentId: string;
-      blocks?: Array<TBlock & { id: number; translations?: unknown[] }>;
-    }>;
-
-    for (const page of storedPages) {
-      let changed = false;
-      const blocks = (page.blocks ?? []).map((block) => {
-        const widgetMessages = widgetTranslationsWithLegacyValues(
-          block.__component,
-          locale,
-          storedValues,
-        );
-
-        if (!widgetMessages.length || block.translations?.length) {
-          return block;
-        }
-
-        changed = true;
-        return { ...block, translations: widgetMessages };
-      });
-
-      if (changed) {
-        await pageDocuments.update({
-          documentId: page.documentId,
-          locale,
-          status: "published",
-          data: { blocks: blocks as never },
-        });
-      }
-    }
-  }
-};
-
-const seedGlobal = async (strapi: Core.Strapi, pageIds: Map<string, string>) => {
+const seedGlobal = async (
+  strapi: Core.Strapi,
+  pageIds: Map<string, string>
+) => {
   const documents = strapi.documents("api::global.global");
   const existing = await documents.findFirst({ locale: "uk" });
   const common = {
@@ -1144,7 +1271,9 @@ const seedGlobal = async (strapi: Core.Strapi, pageIds: Map<string, string>) => 
   const localized = (locale: TLocale) => ({
     siteName: "QuizPet",
     footerTagline:
-      locale === "uk" ? "Маленькі кроки, сильна пам’ять." : "Small steps, strong memory.",
+      locale === "uk"
+        ? "Маленькі кроки, сильна пам’ять."
+        : "Small steps, strong memory.",
     defaultSeo: {
       metaTitle: "QuizPet",
       metaDescription:
@@ -1172,7 +1301,8 @@ const seedGlobal = async (strapi: Core.Strapi, pageIds: Map<string, string>) => 
     })),
     footerLinks: [
       {
-        label: locale === "uk" ? "Конфіденційність та умови" : "Privacy and terms",
+        label:
+          locale === "uk" ? "Конфіденційність та умови" : "Privacy and terms",
         page: { documentId: pageIds.get("privacy")! },
         isExternal: false,
       },
@@ -1198,22 +1328,56 @@ const seedGlobal = async (strapi: Core.Strapi, pageIds: Map<string, string>) => 
   });
 };
 
+const clearContent = async (strapi: Core.Strapi) => {
+  const contentTypes = [
+    "api::global.global",
+    "api::redirect.redirect",
+    "api::page.page",
+    "api::translation.translation",
+    "api::review.review",
+    "api::news-item.news-item",
+  ] as const;
+
+  for (const uid of contentTypes) {
+    const entries = await strapi.db.query(uid).findMany({
+      select: ["documentId"],
+    });
+    const documentIds = new Set(entries.map(entry => entry.documentId));
+
+    for (const documentId of documentIds) {
+      await strapi.documents(uid).delete({ documentId, locale: "*" });
+    }
+  }
+
+  strapi.log.info("CMS content cleared before seeding");
+};
+
 export const seed = async (strapi: Core.Strapi) => {
+  const clear = process.env.CMS_SEED_CLEAR_CONTENT ?? "true";
+  if (clear !== "true" && clear !== "false") {
+    throw new Error("CMS_SEED_CLEAR_CONTENT must be true or false");
+  }
+  if (clear === "true") {
+    await clearContent(strapi);
+  }
   await ensureLocales(strapi);
   const pageIds = await seedPages(strapi);
+  await backfillEditorialBlocks(strapi, locale => [
+    reviewsBlock(locale),
+    studyRhythmBlock(locale),
+    newsBlock(locale),
+  ]);
   await backfillWidgetTranslations(strapi);
   await seedTranslations(strapi);
   await seedGlobal(strapi, pageIds);
+  await seedEditorial(strapi);
+  await backfillNewsSlugs(strapi);
 };
 
 const main = async () => {
   const app = await createStrapi(await compileStrapi()).load();
 
-  try {
-    await seed(app);
-  } finally {
-    await app.destroy();
-  }
+  await app.destroy();
 };
 
 if (require.main === module) {

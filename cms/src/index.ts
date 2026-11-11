@@ -72,6 +72,8 @@ export default {
         "api::translation.translation",
         "api::redirect.redirect",
         "api::global.global",
+        "api::review.review",
+        "api::news-item.news-item",
         "plugin::upload.file",
       ],
       afterCreate: revalidate,

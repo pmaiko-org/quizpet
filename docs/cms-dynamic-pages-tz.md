@@ -198,9 +198,7 @@ Display name, API ID, имя Vue-файла и все ссылки из seed п�
 `frontend/app/features/cms/widgets/`. Функциональные виджеты уже
 существуют; `HomeWidget` извлекается из текущей авторизованной главной страницы и
 переносится на `/cabinet` без изменения поведения. Публичный лендинг `/` собирается
-из двенадцати экземпляров контентных виджетов. У функциональных компонентов нет полей CMS: сам факт их
-добавления в Dynamic Zone определяет состав и порядок страницы, а тексты их
-интерфейса берутся из `translation`.
+из двенадцати экземпляров контентных виджетов. Функциональные компоненты содержат неповторяемый компонент `translations` с фиксированными текстовыми полями. Их состав и порядок задаёт Dynamic Zone; локальные переводы принадлежат экземпляру виджета.
 
 Итого: **18 компонентов `widgets`**. Новые типы добавляются только при появлении
 подтверждённого сценария, который нельзя собрать из этих компонентов.
@@ -235,23 +233,17 @@ Draft & Publish: **включён**. Локализация: **включена*
 - У страницы без `parent` цепочка состоит из одного текущего пункта. Циклические связи запрещены; `resolve` проверяет цикл и ограничивает глубину цепочки десятью уровнями.
 - Если путь родителя содержит параметры, все они должны присутствовать и в пути дочерней страницы, чтобы `resolve` мог построить ссылку.
 
-### 5.4 Collection type `translation`
+### 5.4 Single type `translation`
 
-| Поле        | Тип         | Локализуемое | Параметры                                             |
-| ----------- | ----------- | ------------ | ----------------------------------------------------- |
-| `key`       | Text        | **нет**      | required, unique, точечная нотация                    |
-| `value`     | Text (long) | да           | required                                              |
-| `context`   | Text        | нет          | подсказка переводчику                                 |
-| `namespace` | Text        | нет          | группировка для админки: `common`, `sets`, `learn`, … |
+Локализованный Single Type содержит неповторяемые компоненты `common`, `landing`, `filePicker` с обязательными текстовыми полями. Набор полей фиксируется схемами в коде. Контент-менеджер редактирует значения для `uk` и `en`, но не создаёт произвольные ключи.
 
-Пример: `key = "sets.form.name.label"`, `value(uk) = "Назва модуля"`, `value(en) = "Module name"`.
+Функциональные виджеты используют собственные неповторяемые компоненты `translations.<widget-name>`. Каждый компонент содержит только поля, используемые этим виджетом. Реестр `cms/src/contracts/translation-keys.json` задаёт соответствие ключей фронтенда схемам и проверяется вместе с обеими локалями сида. Точечные ключи фронтенда представлены camelCase-полями CMS: `form.name.label` → `formNameLabel`.
 
-`value` поддерживает именованную интерполяцию и плюрализацию Vue I18n, например
-`Вітаємо, {name}` и `{count} модуль | {count} модулі | {count} модулів`. Имена
-параметров являются частью контракта ключа и должны совпадать во всех локалях.
-HTML в значениях переводов не используется.
+Bootstrap возвращает общие сообщения в `translations` с точечными ключами. Ответ страницы возвращает локальные сообщения в `block.translations` как объект `{ "key": "text" }`.
 
-Draft & Publish: **выключен** (переводы публикуются сразу).
+Значения поддерживают именованную интерполяцию и плюрализацию Vue I18n. Имена параметров должны совпадать в обеих локалях. HTML в переводах не используется. Draft & Publish выключен.
+
+При первом релизе нового формата миграция автоматически удаляет прежние записи коллекции переводов, старые строки `shared.translation` и ссылки на них. Seed заполняет фиксированные поля текстами из кода для обеих локалей. Это выполняется также при `CMS_SEED_CLEAR_CONTENT=false`; существующие тексты старого формата заменяются значениями сида. Дальнейшее удаление полей из схем удаляет соответствующие колонки при автоматической синхронизации Strapi.
 
 ### 5.5 Collection type `redirect`
 
@@ -296,7 +288,7 @@ DOM через `v-html` или inline SVG.
 ```jsonc
 {
   "locale": "uk",
-  "translations": { "sets.form.name.label": "Назва модуля" },
+  "translations": { "common.cancel": "Скасувати" },
   "routes": [
     {
       "routeName": "sets-id-learn",
@@ -445,7 +437,7 @@ features/cms/
 
 - Ставится `@nuxtjs/i18n` (сейчас отсутствует в зависимостях).
 - `defaultLocale: "uk"`, `strategy: "prefix_except_default"` → `/` и `/en/...`.
-- Сообщения берутся **только** из `bootstrap.translations`, локальных файлов локалей нет.
+- Общие сообщения берутся из `bootstrap.translations`, локальные сообщения виджетов — из `block.translations`. Локальных файлов локалей нет.
 - Полученный словарь устанавливается в Vue I18n через `setLocaleMessage` до рендера страницы, без собственной реализации шаблонов; поддерживаются именованная интерполяция и плюрализация средствами Vue I18n.
 - Если ключ отсутствует, в development отображается `[NO_TRANSLATION: key]`; в production — сам `key`, а ошибка логируется без повторного спама для одного ключа.
 - Переключатель языка получает локализованный `path` текущей страницы из реестра и добавляет префикс по правилам `prefix_except_default`; если перевода страницы нет — ведёт на главную соответствующей локали.
@@ -624,7 +616,7 @@ Zod request/response schemas
 | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Создана новая страница фронтенда                 | Создать страницу Strapi для `uk` и `en`, задать `routeName`, `path`, `parent`, `access`, `layout`, SEO и `blocks`; добавить её в идемпотентный seed/migration и реестр маршрутов                                                            |
 | Создан новый или изменён существующий Vue-виджет | По контракту раздела 5.2 создать или обновить компонент `widgets.*-widget`, Dynamic Zone `blocks`, frontend-маппер, discriminated union, Zod-контракт, OpenAPI и сгенерированные TypeScript-типы; подключить точный UID к нужным страницам |
-| Добавлен, переименован или удалён текстовый ключ | Синхронно обновить записи `translation` для `uk` и `en` и seed/migration; обе локали получают полноценный текст без заглушек                                                                                                                |
+| Добавлен, переименован или удалён текстовый ключ | Синхронно обновить фиксированные поля переводов, реестр ключей и seed/migration для `uk` и `en`; обе локали получают полноценный текст без заглушек                                                                                                                |
 | Удалена страница или виджет                      | Сначала убрать его использование из страниц CMS, затем удалить запись/схему, регистрацию, контракт и неиспользуемые переводы                                                                                                                |
 
 Изменения CMS фиксируются в репозитории схемами и идемпотентным seed/migration.
@@ -733,3 +725,14 @@ NUXT_REDIS_URL=redis://p-quizpet-redis:6379
 
 Уже существующие `NUXT_CMS_INTERNAL_URL`, `NUXT_PUBLIC_CMS_URL` и остальные переменные
 блока `CMS_*` не меняются.
+
+## Reviews and news
+
+- `Review` is a localized collection with author, role, quote, rating (1–5), `featured`, and `priority`. The landing widget selects featured entries by descending priority.
+- `News Item` owns a shared slug, localized title, summary, rich-text body, editorial date, and optional uploaded image. Images are never populated by the seed. `BaseCmsImage` displays an inline visual fallback for missing or failed images and supports lazy loading.
+- `News Widget` displays cards in date order. Its API queries only title, summary, date, slug, and image metadata; article bodies are excluded from both landing and news-list responses. A positive limit selects landing previews; zero selects the paginated index (12 cards per page). The `page` query parameter is validated and included in the frontend CMS cache key. Only the index requests a total count; landing previews do not.
+- `News Detail Widget` resolves one article by slug and publication state on the public `news-detail` route (`/news/:slug`, `/en/news/:slug`). It loads the full body, applies article SEO and breadcrumbs, and returns the CMS not-found page for missing or unpublished articles.
+- `Study Rhythm Widget` sits between reviews and news. Its text, decorative flashcard content, and action link are editable in CMS.
+- The seed creates both locales, three reviews, four extended articles, the news index and detail routes, and landing blocks. Re-running with reset disabled preserves edits and fills missing locales and slugs. Missing landing sections are inserted without publishing drafts or replacing existing component data.
+- Migration `2026.11.11T14.00.00.editorial-detail-content.js` removes suffixes from seed review authors and expands only unchanged single-paragraph seed articles, preserving edited articles.
+- Publishing, updating, or deleting editorial entries invalidates the frontend CMS cache. Response schema version 5 includes archive pagination. Article alternates include only available translations in the requested publication state, selected by document ID without loading their bodies. Missing articles and out-of-range archive pages reuse the already loaded not-found page. CMS media URLs are normalized to the public `/cms/uploads/` prefix before both rendering and SEO.

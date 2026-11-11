@@ -11,17 +11,14 @@ import type { Component } from "vue";
 const { component, componentProps, translations } = defineProps<{
   component: Component;
   componentProps: Record<string, unknown>;
-  translations: Array<{ key: string; value: string }>;
+  translations: Record<string, string>;
 }>();
 
 const { locale } = useI18n({ useScope: "global" });
-const messages = Object.fromEntries(
-  translations.map(({ key, value }) => [key, value]),
-);
 
 useI18n({
   useScope: "local",
   inheritLocale: true,
-  messages: { [locale.value]: messages },
+  messages: { [locale.value]: translations },
 });
 </script>

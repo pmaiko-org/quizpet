@@ -1,4 +1,14 @@
+import { normalizeCmsMedia as media } from "./cms-media";
+import {
+  globalTranslationKeys,
+  globalTranslationMessages,
+  translationMessages,
+  widgetTranslationKeys,
+} from "../contracts/translations";
+
 import type { Core } from "@strapi/strapi";
+
+import { resolveEditorialBlocks } from "./editorial-content";
 
 import { pageContractErrors } from "./cms-validation";
 import {
@@ -67,25 +77,14 @@ export const publicPath = (
   locale: TCmsLocale,
   path: string,
   defaultLocale: TCmsLocale,
-) => (locale === defaultLocale ? path : `/${locale}${path === "/" ? "" : path}`);
+) =>
+  locale === defaultLocale ? path : `/${locale}${path === "/" ? "" : path}`;
 
-const media = (value: unknown) => {
-  if (!value || typeof value !== "object") {
-    return null;
-  }
-
-  const item = value as TUnknownRecord;
-  return {
-    url: String(item.url ?? ""),
-    alternativeText:
-      typeof item.alternativeText === "string" ? item.alternativeText : null,
-    width: typeof item.width === "number" ? item.width : null,
-    height: typeof item.height === "number" ? item.height : null,
-  };
-};
 
 const seo = (value: unknown, forceNoIndex = false) => {
-  const item = (value && typeof value === "object" ? value : {}) as TUnknownRecord;
+  const item = (
+    value && typeof value === "object" ? value : {}
+  ) as TUnknownRecord;
 
   return {
     metaTitle: String(item.metaTitle ?? ""),
@@ -130,10 +129,14 @@ const withLinks = (
   locale: TCmsLocale,
   defaultLocale: TCmsLocale,
 ) => {
+  if (block.__component === "widgets.news-widget") {
+    return { ...block, allNewsLink: link(block.allNewsLink, locale, defaultLocale) };
+  }
   if (
     block.__component !== "widgets.callout-widget" &&
     block.__component !== "widgets.hero-widget" &&
-    block.__component !== "widgets.spotlight-widget"
+    block.__component !== "widgets.spotlight-widget" &&
+    block.__component !== "widgets.study-rhythm-widget"
   ) {
     return block;
   }
@@ -153,7 +156,14 @@ const normalizeBlocks = (
   defaultLocale: TCmsLocale,
 ) =>
   blocks.flatMap((block) => {
-    const normalized = withLinks(block, locale, defaultLocale);
+    const linked = withLinks(block, locale, defaultLocale);
+    const keys = widgetTranslationKeys[String(block.__component)];
+    const normalized = keys
+      ? {
+          ...linked,
+          translations: translationMessages(keys, block.translations),
+        }
+      : linked;
     const parsed = cmsBlockSchema.safeParse(normalized);
 
     if (!parsed.success) {
@@ -266,7 +276,9 @@ const getPages = async (
 };
 
 export const findPage = (pages: TPageDocument[], path: string) => {
-  const exact = pages.find((page) => page.path === path && !page.path.includes(":"));
+  const exact = pages.find(
+    (page) => page.path === path && !page.path.includes(":"),
+  );
   if (exact) {
     return { page: exact, params: {} };
   }
@@ -275,12 +287,15 @@ export const findPage = (pages: TPageDocument[], path: string) => {
     .filter((page) => page.path.includes(":"))
     .map((page) => ({ page, params: matchPath(page.path, path) }))
     .filter(
-      (candidate): candidate is { page: TPageDocument; params: Record<string, string> } =>
+      (
+        candidate,
+      ): candidate is { page: TPageDocument; params: Record<string, string> } =>
         candidate.params !== null,
     )
     .sort(
       (left, right) =>
-        staticSegmentCount(right.page.path) - staticSegmentCount(left.page.path) ||
+        staticSegmentCount(right.page.path) -
+          staticSegmentCount(left.page.path) ||
         (right.page.priority ?? 0) - (left.page.priority ?? 0),
     )[0];
 };
@@ -325,12 +340,11 @@ export const getBootstrap = async (
 ): Promise<TCmsBootstrapResponse> => {
   const [localeSettings, translations, pages, global] = await Promise.all([
     getLocaleSettings(strapi),
-    strapi.documents("api::translation.translation").findMany({
+    strapi.documents("api::translation.translation").findFirst({
       locale,
-      filters: {
-        namespace: { $in: ["common", "filePicker", "landing"] },
-      },
-      limit: -1,
+      populate: Object.fromEntries(
+        Object.keys(globalTranslationKeys).map((key) => [key, true]),
+      ) as never,
     }),
     getPages(strapi, locale, "published"),
     strapi.documents("api::global.global").findFirst({
@@ -363,12 +377,7 @@ export const getBootstrap = async (
   return cmsBootstrapResponseSchema.parse({
     locale,
     locales: localeSettings,
-    translations: Object.fromEntries(
-      (translations as unknown as TUnknownRecord[]).map((item) => [
-        String(item.key),
-        String(item.value),
-      ]),
-    ),
+    translations: globalTranslationMessages(translations),
     routes: pages.map((page) => ({
       routeName: page.routeName,
       path: page.path,
@@ -393,28 +402,36 @@ export const getBootstrap = async (
 
 const getAlternates = async (
   strapi: Core.Strapi,
-  routeName: string,
-  params: Record<string, string>,
-  status: "published" | "draft",
-  localeSettings: TCmsLocaleSetting[],
-  defaultLocale: TCmsLocale,
+  context: {
+    page: TPageDocument;
+    params: Record<string, string>;
+    status: "published" | "draft";
+    localeSettings: TCmsLocaleSetting[];
+    defaultLocale: TCmsLocale;
+    locale: TCmsLocale;
+    articleDocumentId?: string;
+    paginationPage: number;
+  },
 ) => {
-  const entries = await Promise.all(
-    localeSettings.map(async ({ code }) => {
-      const page = (await strapi.documents("api::page.page").findFirst({
-        locale: code,
-        status,
-        filters: { routeName },
-        fields: ["path"],
-      })) as { path: string } | null;
-
-      return page
-        ? ([code, publicPath(code, fillParams(page.path, params), defaultLocale)] as const)
-        : null;
-    }),
-  );
-
-  return Object.fromEntries(entries.filter((entry) => entry !== null));
+  const { page, params, status, localeSettings, defaultLocale, locale, articleDocumentId, paginationPage } = context;
+  const entries = await Promise.all(localeSettings.map(async ({ code }) => {
+    let translatedSlug = params.slug;
+    if (articleDocumentId && code !== locale) {
+      const translation = await strapi.documents("api::news-item.news-item").findOne({
+        documentId: articleDocumentId, locale: code, status, fields: ["slug"],
+      });
+      if (!translation?.slug) return null;
+      translatedSlug = translation.slug;
+    }
+    const localizedPage = code === locale ? page : await strapi.documents("api::page.page").findFirst({
+      locale: code, status, filters: { routeName: page.routeName }, fields: ["path"],
+    });
+    if (!localizedPage?.path) return null;
+    const localizedParams = articleDocumentId ? { ...params, slug: translatedSlug! } : params;
+    const path = publicPath(code, fillParams(localizedPage.path, localizedParams), defaultLocale);
+    return [code, paginationPage > 1 && code === locale ? `${path}?page=${paginationPage}` : path] as const;
+  }));
+  return Object.fromEntries(entries.filter(entry => entry !== null));
 };
 
 export const resolvePage = async (
@@ -422,6 +439,7 @@ export const resolvePage = async (
   path: string,
   locale: TCmsLocale,
   status: "published" | "draft",
+  paginationPage = 1,
 ): Promise<TCmsPageResolveResponse> => {
   const localeSettings = await getLocaleSettings(strapi);
   const defaultLocale = defaultOf(localeSettings);
@@ -435,14 +453,39 @@ export const resolvePage = async (
     throw new Error(`CMS not-found page is missing for locale ${locale}`);
   }
 
-  const { page, params } = match;
+  let { page, params } = match;
+  const editorialContext = {
+    newsPath: publicPath(locale, pages.find(item => item.routeName === "news")?.path ?? "/news", defaultLocale),
+    detailPath: publicPath(locale, pages.find(item => item.routeName === "news-detail")?.path ?? "/news/:slug", defaultLocale),
+  };
+  let editorialBlocks = await resolveEditorialBlocks(strapi, page.blocks ?? [], locale, status, {
+    ...editorialContext, params, page: paginationPage,
+  });
+  let detail = editorialBlocks.find(block => block.__component === "widgets.news-detail-widget");
+  const outsideArchive = editorialBlocks.some(block => {
+    const pagination = block.pagination as { page: number; pageSize: number; total: number } | null | undefined;
+    return pagination && pagination.page > 1 && (pagination.page - 1) * pagination.pageSize >= pagination.total;
+  });
+  if ((detail && !detail.article) || outsideArchive) {
+    if (!notFound) throw new Error("CMS not-found page is missing");
+    detail = undefined;
+    page = notFound;
+    params = {};
+    editorialBlocks = await resolveEditorialBlocks(strapi, page.blocks ?? [], locale, status, {
+      ...editorialContext, params, page: 1,
+    });
+  }
+  const article = detail?.article as { documentId: string; title: string; summary: string; image: unknown } | null | undefined;
+  const breadcrumbs = getBreadcrumbs(page, pages, locale, defaultLocale, params);
+  if (article && breadcrumbs.length) breadcrumbs[breadcrumbs.length - 1]!.title = article.title;
   const fallbackRedirectName =
     page.access === "authenticated"
       ? "login"
       : page.access === "guestOnly"
         ? "cabinet"
         : null;
-  const redirectPage = page.redirectTo ??
+  const redirectPage =
+    page.redirectTo ??
     (fallbackRedirectName
       ? pages.find((item) => item.routeName === fallbackRedirectName)
       : null);
@@ -454,30 +497,31 @@ export const resolvePage = async (
   return cmsPageResolveResponseSchema.parse({
     page: {
       routeName: page.routeName,
-      title: page.title,
+      title: article?.title ?? page.title,
       layout: page.layout,
       access: page.access,
       redirectTo: redirectPage
-        ? publicPath(locale, fillParams(redirectPage.path, params), defaultLocale)
+        ? publicPath(
+            locale,
+            fillParams(redirectPage.path, params),
+            defaultLocale,
+          )
         : null,
       showBreadcrumbs: page.showBreadcrumbs,
-      seo: seo(page.seo, forceNoIndex),
-      breadcrumbs: getBreadcrumbs(page, pages, locale, defaultLocale, params),
+      seo: seo(article ? { ...page.seo, metaTitle: `${article.title} | QuizPet`, metaDescription: article.summary, ogImage: article.image } : page.seo, forceNoIndex),
+      breadcrumbs,
       blocks: normalizeBlocks(
         strapi,
         page.routeName,
-        page.blocks ?? [],
+        editorialBlocks,
         locale,
         defaultLocale,
       ),
-      alternates: await getAlternates(
-        strapi,
-        page.routeName,
-        params,
-        status,
-        localeSettings,
-        defaultLocale,
-      ),
+      alternates: await getAlternates(strapi, {
+        page, params, status, localeSettings, defaultLocale, locale,
+        articleDocumentId: article?.documentId,
+        paginationPage: editorialBlocks.some(block => block.__component === "widgets.news-widget" && block.limit === 0) ? paginationPage : 1,
+      }),
     },
     params,
   });

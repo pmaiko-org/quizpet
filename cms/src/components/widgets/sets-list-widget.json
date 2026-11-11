@@ -1,12 +1,14 @@
 {
   "collectionName": "components_widgets_sets_list_widgets",
-  "info": { "displayName": "Sets List Widget" },
+  "info": {
+    "displayName": "Sets List Widget"
+  },
   "options": {},
   "attributes": {
     "translations": {
       "type": "component",
-      "component": "shared.translation",
-      "repeatable": true,
+      "component": "translations.sets-list",
+      "repeatable": false,
       "required": true
     }
   }

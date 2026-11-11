@@ -1,5 +1,5 @@
 {
-  "kind": "collectionType",
+  "kind": "singleType",
   "collectionName": "translations",
   "info": {
     "singularName": "translation",
@@ -10,29 +10,43 @@
     "draftAndPublish": false
   },
   "pluginOptions": {
-    "i18n": { "localized": true }
+    "i18n": {
+      "localized": true
+    }
   },
   "attributes": {
-    "key": {
-      "type": "string",
+    "common": {
+      "type": "component",
+      "component": "translations.common",
+      "repeatable": false,
       "required": true,
-      "unique": true,
-      "regex": "^[A-Za-z0-9]+(?:[._-][A-Za-z0-9]+)*$",
-      "pluginOptions": { "i18n": { "localized": false } }
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
     },
-    "value": {
-      "type": "text",
+    "landing": {
+      "type": "component",
+      "component": "translations.landing",
+      "repeatable": false,
       "required": true,
-      "pluginOptions": { "i18n": { "localized": true } }
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
     },
-    "context": {
-      "type": "string",
-      "pluginOptions": { "i18n": { "localized": false } }
-    },
-    "namespace": {
-      "type": "string",
+    "filePicker": {
+      "type": "component",
+      "component": "translations.file-picker",
+      "repeatable": false,
       "required": true,
-      "pluginOptions": { "i18n": { "localized": false } }
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
     }
   }
 }

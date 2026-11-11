@@ -7,9 +7,14 @@ import { randomToken, safeEqual } from "../auth.utils";
 export class GoogleOAuthStateService {
   constructor(@Inject(REDIS_CLIENT) private readonly redis: Redis) {}
 
-  async create() {
+  async create(returnTo: unknown = "/login") {
+    const path =
+      typeof returnTo === "string" &&
+      /^\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+$/.test(returnTo)
+        ? returnTo
+        : "/login";
     const state = randomToken();
-    await this.redis.set(`auth:oauth-state:${state}`, "1", "EX", 10 * 60);
+    await this.redis.set(`auth:oauth-state:${state}`, path, "EX", 10 * 60);
     return state;
   }
 
@@ -24,5 +29,6 @@ export class GoogleOAuthStateService {
 
     const consumed = await this.redis.getdel(`auth:oauth-state:${queryState}`);
     if (!consumed) throw new UnauthorizedException("OAuth state expired");
+    return consumed;
   }
 }

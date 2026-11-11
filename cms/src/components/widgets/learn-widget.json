@@ -1,12 +1,14 @@
 {
   "collectionName": "components_widgets_learn_widgets",
-  "info": { "displayName": "Learn Widget" },
+  "info": {
+    "displayName": "Learn Widget"
+  },
   "options": {},
   "attributes": {
     "translations": {
       "type": "component",
-      "component": "shared.translation",
-      "repeatable": true,
+      "component": "translations.learn",
+      "repeatable": false,
       "required": true
     }
   }

@@ -54,3 +54,27 @@ describe("AuthController session cookies", () => {
     );
   });
 });
+
+describe("AuthController OAuth redirect", () => {
+  it.each(["/en/login", "/login"])("returns the handoff to %s", async path => {
+    const controller = new AuthController(
+      {} as never,
+      { create: jest.fn().mockResolvedValue({}) } as never,
+      {} as never,
+      { create: jest.fn().mockResolvedValue("handoff-code") } as never,
+    );
+    const response = {
+      locals: { oauthReturnTo: path },
+      cookie: jest.fn(),
+      clearCookie: jest.fn(),
+      redirect: jest.fn(),
+    };
+    await controller.googleCallback(
+      { user: { id: "user-id" }, cookies: {} } as never,
+      response as unknown as Response,
+    );
+    expect(response.redirect).toHaveBeenCalledWith(
+      `${path}?handoff=handoff-code`,
+    );
+  });
+});

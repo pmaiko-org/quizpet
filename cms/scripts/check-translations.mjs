@@ -22,8 +22,11 @@ const collectFiles = async (directory) => {
   return files.flat();
 };
 
-const sourceFiles = (await collectFiles(frontendRoot)).filter((path) =>
-  [".ts", ".vue"].includes(extname(path)),
+const sourceFiles = (await collectFiles(frontendRoot)).filter(
+  (path) =>
+    [".ts", ".vue"].includes(extname(path)) &&
+    !path.includes(".generated.") &&
+    !path.endsWith(".d.ts"),
 );
 const globalKeys = new Set();
 const widgetKeys = new Set();
@@ -108,3 +111,80 @@ if (failures.length) {
 console.log(
   `Translation contract check passed for ${globalKeys.size} global and ${widgetKeys.size} widget keys in ${LOCALES.join(", ")}.`,
 );
+
+const { globalTranslationKeys, widgetTranslationKeys, translationField } =
+  await import("../src/contracts/translations.ts");
+const readJson = async (path) =>
+  JSON.parse(await readFile(join(root, "cms", path), "utf8"));
+const equalKeys = (label, expected, actual) => {
+  const missing = expected.filter((key) => !actual.includes(key));
+  const extra = actual.filter((key) => !expected.includes(key));
+  if (missing.length || extra.length) {
+    throw new Error(`${label}: missing [${missing}], extra [${extra}]`);
+  }
+};
+const checkFields = async (name, keys) => {
+  const schema = await readJson(`src/components/translations/${name}.json`);
+  const fields = keys.map(translationField);
+  if (new Set(fields).size !== fields.length)
+    throw new Error(`${name}: translation fields collide`);
+  equalKeys(name, fields, Object.keys(schema.attributes));
+  for (const [field, definition] of Object.entries(schema.attributes)) {
+    if (definition.type !== "text" || definition.required !== true) {
+      throw new Error(`${name}.${field}: must be required text`);
+    }
+  }
+};
+const singleton = await readJson(
+  "src/api/translation/content-types/translation/schema.json",
+);
+if (singleton.kind !== "singleType")
+  throw new Error("Translation must be a Single Type");
+equalKeys(
+  "Translation groups",
+  Object.keys(globalTranslationKeys),
+  Object.keys(singleton.attributes),
+);
+for (const [namespace, keys] of Object.entries(globalTranslationKeys)) {
+  const name = namespace.replace(
+    /[A-Z]/g,
+    (letter) => `-${letter.toLowerCase()}`,
+  );
+  const field = singleton.attributes[namespace];
+  if (
+    field.component !== `translations.${name}` ||
+    field.repeatable !== false ||
+    field.required !== true ||
+    field.pluginOptions?.i18n?.localized !== true
+  ) {
+    throw new Error(
+      `${namespace}: must be a localized non-repeatable component`,
+    );
+  }
+  await checkFields(name, keys);
+  const entries = globalTranslationEntries.filter(
+    (entry) => entry.namespace === namespace,
+  );
+  equalKeys(
+    namespace,
+    keys.map((key) => `${namespace}.${key}`),
+    entries.map(({ key }) => key),
+  );
+}
+equalKeys(
+  "Widget owners",
+  Object.keys(widgetTranslationKeys),
+  Object.keys(widgetTranslationValues),
+);
+for (const [uid, keys] of Object.entries(widgetTranslationKeys)) {
+  await checkFields(uid.replace("widgets.", "").replace(/-widget$/, ""), keys);
+  for (const locale of LOCALES) {
+    const values = widgetTranslationValues[uid]?.[locale] ?? {};
+    equalKeys(`${uid} ${locale}`, keys, Object.keys(values));
+    for (const key of keys) {
+      if (!values[key])
+        throw new Error(`${uid}.${key}: missing ${locale} translation`);
+    }
+  }
+}
+console.log("Fixed translation fields match schemas and both seed locales.");

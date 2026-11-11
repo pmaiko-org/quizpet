@@ -9,9 +9,9 @@ export const cmsRepository = (cmsApi: TApiFetch) => {
       });
     },
 
-    getPage: <TResponse>(path: string, options?: TRequestOptions) => {
+    getPage: <TResponse>(path: string, page = 1, options?: TRequestOptions) => {
       return cmsApi<TResponse>("/pages/resolve", {
-        query: { path },
+        query: { path, page },
         ...options,
       });
     },

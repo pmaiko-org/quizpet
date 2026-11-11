@@ -65,7 +65,7 @@ const widgets = computed(() =>
     }
 
     const { id, __component: uid, ...props } = block;
-    const translations = "translations" in props ? props.translations : [];
+    const translations = "translations" in props ? props.translations : {};
     const componentProps = Object.fromEntries(
       Object.entries(props).filter(([key]) => key !== "translations"),
     );

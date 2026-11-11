@@ -1,6 +1,6 @@
 import { ExecutionContext, Injectable } from "@nestjs/common";
 import { AuthGuard } from "@nestjs/passport";
-import type { Request } from "express";
+import type { Request, Response } from "express";
 import { OAUTH_STATE_COOKIE } from "../auth.constants";
 import { getCookie } from "../auth.utils";
 import { GoogleOAuthStateService } from "./google-oauth-state.service";
@@ -13,8 +13,9 @@ export class GoogleOAuthGuard extends AuthGuard("google") {
 
   async canActivate(context: ExecutionContext) {
     const request = context.switchToHttp().getRequest<Request>();
-    if (request.query.code) {
-      await this.stateService.consume(
+    if (request.query.code || request.query.error) {
+      const response = context.switchToHttp().getResponse<Response>();
+      response.locals.oauthReturnTo = await this.stateService.consume(
         request.query.state,
         getCookie(request, OAUTH_STATE_COOKIE),
       );

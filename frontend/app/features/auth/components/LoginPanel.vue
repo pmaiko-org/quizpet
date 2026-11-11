@@ -44,7 +44,7 @@
 
       <div class="mt-8 space-y-4">
         <a
-          href="/backend/auth/google"
+          :href="googleLoginUrl"
           class="
             flex w-full items-center justify-center gap-3 rounded-2xl
             bg-slate-950 px-5 py-4 text-base font-medium text-white transition
@@ -211,6 +211,10 @@
 
 <script setup lang="ts">
 const routes = usePageRoutes();
+const googleLoginUrl = computed(
+  () =>
+    `/backend/auth/google?returnTo=${encodeURIComponent(routes.resolve("login"))}`,
+);
 const { bootstrap } = useCmsBootstrap();
 const githubUrl = computed(
   () =>

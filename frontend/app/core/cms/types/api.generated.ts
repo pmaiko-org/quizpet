@@ -51,6 +51,7 @@ export interface paths {
     get: {
       parameters: {
         query: {
+          page?: number;
           path: string;
           locale?: string;
           status?: "published" | "draft";
@@ -127,7 +128,61 @@ export interface components {
         isDefault: boolean;
       }[];
       translations: {
-        [key: string]: string;
+        "common.menu": string;
+        "common.breadcrumbs": string;
+        "common.landing": string;
+        "common.people": string;
+        "common.sets": string;
+        "common.topics": string;
+        "common.profile": string;
+        "common.logout": string;
+        "common.newSet": string;
+        "common.createStudyCards": string;
+        "common.editProfile": string;
+        "common.openSidebar": string;
+        "common.studySpace": string;
+        "common.studyMode": string;
+        "common.flashcardLearning": string;
+        "common.projectLinks": string;
+        "common.cancel": string;
+        "common.retry": string;
+        "common.save": string;
+        "common.error": string;
+        "common.dataLoadError": string;
+        "common.retryAgain": string;
+        "common.color.choose": string;
+        "common.color.select": string;
+        "common.apply": string;
+        "common.clear": string;
+        "common.change": string;
+        "common.refresh": string;
+        "common.select": string;
+        "common.profileLoading": string;
+        "landing.start": string;
+        "landing.openCabinet": string;
+        "landing.ctaShort": string;
+        "filePicker.open": string;
+        "filePicker.notSelected": string;
+        "filePicker.title": string;
+        "filePicker.description": string;
+        "filePicker.upload.title": string;
+        "filePicker.upload.description": string;
+        "filePicker.upload.progress": string;
+        "filePicker.upload.label": string;
+        "filePicker.library.title": string;
+        "filePicker.library.description": string;
+        "filePicker.library.emptyTitle": string;
+        "filePicker.library.emptyDescription": string;
+        "filePicker.selected": string;
+        "filePicker.preview.empty": string;
+        "filePicker.preview.active": string;
+        "filePicker.preview.noFile": string;
+        "filePicker.preview.pathHint": string;
+        "filePicker.preview.usage": string;
+        "filePicker.error.list": string;
+        "filePicker.error.upload": string;
+        "filePicker.deleteConfirm": string;
+        "filePicker.error.delete": string;
       };
       routes: {
         routeName: string;
@@ -292,6 +347,94 @@ export interface components {
           | {
               id: number;
               /** @enum {string} */
+              __component: "widgets.reviews-widget";
+              title: string;
+              summary?: string | null;
+              emptyText: string;
+              limit: number;
+              items: {
+                documentId: string;
+                author: string;
+                role?: string | null;
+                quote: string;
+                rating: number;
+              }[];
+            }
+          | {
+              id: number;
+              /** @enum {string} */
+              __component: "widgets.news-widget";
+              title: string;
+              summary?: string | null;
+              emptyText: string;
+              limit: number;
+              allNewsLink?: {
+                label: string;
+                path: string;
+                isExternal: boolean;
+                icon?: string | null;
+              } | null;
+              pagination: {
+                page: number;
+                pageSize: number;
+                total: number;
+              } | null;
+              items: {
+                documentId: string;
+                title: string;
+                summary: string;
+                date: string;
+                path: string;
+                image: {
+                  url: string;
+                  alternativeText?: string | null;
+                  width?: number | null;
+                  height?: number | null;
+                } | null;
+              }[];
+            }
+          | {
+              id: number;
+              /** @enum {string} */
+              __component: "widgets.news-detail-widget";
+              backLabel: string;
+              backPath: string;
+              article: {
+                documentId: string;
+                title: string;
+                summary: string;
+                date: string;
+                image: {
+                  url: string;
+                  alternativeText?: string | null;
+                  width?: number | null;
+                  height?: number | null;
+                } | null;
+                body: {
+                  [key: string]: unknown;
+                }[];
+              };
+            }
+          | {
+              id: number;
+              /** @enum {string} */
+              __component: "widgets.study-rhythm-widget";
+              eyebrow: string;
+              title: string;
+              summary: string;
+              cardLabel: string;
+              cardFront: string;
+              cardBack: string;
+              primaryLink?: {
+                label: string;
+                path: string;
+                isExternal: boolean;
+                icon?: string | null;
+              } | null;
+            }
+          | {
+              id: number;
+              /** @enum {string} */
               __component: "widgets.heading-widget";
               eyebrow?: string | null;
               title: string;
@@ -338,110 +481,458 @@ export interface components {
               /** @enum {string} */
               __component: "widgets.home-widget";
               translations: {
-                id: number;
-                key: string;
-                value: string;
-              }[];
+                eyebrow: string;
+                "title.named": string;
+                "title.default": string;
+                summary: string;
+                startLearning: string;
+                quickAccess: string;
+                keepPace: string;
+                everythingNearby: string;
+                "metric.people": string;
+                "metric.sets": string;
+                "metric.topics": string;
+                "link.cards.title": string;
+                "link.cards.description": string;
+                "link.profile.title": string;
+                "link.profile.description": string;
+                "link.people.title": string;
+                "link.people.description": string;
+              };
             }
           | {
               id: number;
               /** @enum {string} */
               __component: "widgets.login-widget";
               translations: {
-                id: number;
-                key: string;
-                value: string;
-              }[];
+                eyebrow: string;
+                title: string;
+                description: string;
+                google: string;
+                secure: string;
+                "agreement.prefix": string;
+                "agreement.link": string;
+                openSource: string;
+                githubAria: string;
+                telegramAria: string;
+                "metric.quizzes": string;
+                "metric.live": string;
+                "metric.sync": string;
+                "showcase.title": string;
+                "showcase.description": string;
+              };
             }
           | {
               id: number;
               /** @enum {string} */
               __component: "widgets.people-hero-widget";
               translations: {
-                id: number;
-                key: string;
-                value: string;
-              }[];
+                eyebrow: string;
+                title: string;
+                description: string;
+              };
             }
           | {
               id: number;
               /** @enum {string} */
               __component: "widgets.people-grid-widget";
               translations: {
-                id: number;
-                key: string;
-                value: string;
-              }[];
+                eyebrow: string;
+                title: string;
+                count: string;
+                error: string;
+                empty: string;
+              };
             }
           | {
               id: number;
               /** @enum {string} */
               __component: "widgets.pitanyachka-widget";
               translations: {
-                id: number;
-                key: string;
-                value: string;
-              }[];
+                "hero.eyebrow": string;
+                "hero.title": string;
+                "hero.description": string;
+                "reading.title": string;
+                "reading.description": string;
+                "finished.title": string;
+                "finished.description": string;
+                "free.title": string;
+                "free.description": string;
+                generate: string;
+                player: string;
+                "category.title": string;
+                "category.description": string;
+                "category.all": string;
+                start: string;
+                connected: string;
+                connecting: string;
+                restart: string;
+                pass: string;
+              };
             }
           | {
               id: number;
               /** @enum {string} */
               __component: "widgets.profile-widget";
               translations: {
-                id: number;
-                key: string;
-                value: string;
-              }[];
+                "loadError.title": string;
+                "loadError.description": string;
+                eyebrow: string;
+                title: string;
+                description: string;
+                "firstName.label": string;
+                "firstName.description": string;
+                "firstName.placeholder": string;
+                "lastName.label": string;
+                "lastName.description": string;
+                "lastName.placeholder": string;
+                "email.description": string;
+                "avatar.label": string;
+                "avatar.description": string;
+                save: string;
+                "sessions.title": string;
+                "sessions.description": string;
+                "sessions.current": string;
+                "sessions.lastActivity": string;
+                "sessions.revoke": string;
+                "sessions.logout": string;
+                "sessions.revokeOthers": string;
+                "sessions.loadError": string;
+                "delete.sectionTitle": string;
+                "delete.sectionDescription": string;
+                "delete.action": string;
+                "delete.modalTitle": string;
+                "delete.modalDescription": string;
+                "delete.confirmPrompt": string;
+                "delete.confirmLabel": string;
+                "delete.confirmPlaceholder": string;
+                "delete.forever": string;
+                "validation.firstName": string;
+                "validation.lastName": string;
+                "toast.deleted": string;
+                "toast.deleteError": string;
+                "toast.updated": string;
+                "toast.updateError": string;
+              };
             }
           | {
               id: number;
               /** @enum {string} */
               __component: "widgets.sets-list-widget";
               translations: {
-                id: number;
-                key: string;
-                value: string;
-              }[];
+                "hero.eyebrow": string;
+                "hero.title": string;
+                "hero.description": string;
+                create: string;
+                "card.eyebrow": string;
+                "card.noDescription": string;
+                "card.noTopics": string;
+                "card.cards": string;
+                "card.topics": string;
+                "card.author": string;
+                "card.learn": string;
+                "card.edit": string;
+                "card.delete": string;
+                "grid.eyebrow": string;
+                "grid.errorTitle": string;
+                "grid.errorDescription": string;
+                "grid.createFirst": string;
+                "grid.mineTitle": string;
+                "grid.allTitle": string;
+                "grid.filteredEmptyTitle": string;
+                "grid.mineEmptyTitle": string;
+                "grid.allEmptyTitle": string;
+                "grid.filteredEmptyDescription": string;
+                "grid.mineEmptyDescription": string;
+                "grid.allEmptyDescription": string;
+                "scope.mine": string;
+                "scope.all": string;
+                "stats.mine": string;
+                "stats.all": string;
+                "stats.topics": string;
+                "stats.described": string;
+                "summary.filteredEmpty": string;
+                "summary.mineEmpty": string;
+                "summary.allEmpty": string;
+                "summary.mine": string;
+                "summary.all": string;
+                deleteConfirm: string;
+                "filters.clear": string;
+                "filters.title": string;
+                "filters.description": string;
+                "filters.clearShort": string;
+                "filters.name": string;
+                "filters.namePlaceholder": string;
+                "filters.topic": string;
+                "filters.allTopics": string;
+                "filters.topicSearch": string;
+                "filters.englishLevel": string;
+                "filters.allLevels": string;
+                "filters.levelSearch": string;
+                "filters.author": string;
+                "filters.allAuthors": string;
+                "filters.authorSearch": string;
+                "filters.error": string;
+              };
             }
           | {
               id: number;
               /** @enum {string} */
               __component: "widgets.create-set-widget";
               translations: {
-                id: number;
-                key: string;
-                value: string;
-              }[];
+                create: string;
+                "form.changesReady": string;
+                "form.draftSaved": string;
+                "form.name.label": string;
+                "form.name.description": string;
+                "form.name.placeholder": string;
+                "form.level.label": string;
+                "form.level.description": string;
+                "form.level.error": string;
+                "form.level.clear": string;
+                "form.topics.label": string;
+                "form.topics.description": string;
+                "form.topics.error": string;
+                "form.description.label": string;
+                "form.description.description": string;
+                "form.description.placeholder": string;
+                "form.tip": string;
+                "form.cards.eyebrow": string;
+                "form.cards.title": string;
+                "form.cards.count": string;
+                "form.cards.add": string;
+                "form.editEyebrow": string;
+                "form.newEyebrow": string;
+                "form.editTitle": string;
+                "form.newTitle": string;
+                "form.editDescription": string;
+                "form.newDescription": string;
+                "cardForm.number": string;
+                "cardForm.subtitle": string;
+                "cardForm.moveUp": string;
+                "cardForm.moveDown": string;
+                "cardForm.delete": string;
+                "cardForm.term.label": string;
+                "cardForm.term.description": string;
+                "cardForm.term.placeholder": string;
+                "cardForm.hint.label": string;
+                "cardForm.hint.description": string;
+                "cardForm.hint.placeholder": string;
+                "cardForm.definition.label": string;
+                "cardForm.definition.description": string;
+                "cardForm.definition.placeholder": string;
+                "cardForm.appearance": string;
+                "cardForm.termImage.label": string;
+                "cardForm.termImage.description": string;
+                "cardForm.definitionImage.label": string;
+                "cardForm.definitionImage.description": string;
+                "cardForm.textColor.label": string;
+                "cardForm.textColor.description": string;
+                "cardForm.backgroundColor.label": string;
+                "cardForm.backgroundColor.description": string;
+                "csv.title": string;
+                "csv.columnsPrefix": string;
+                "csv.and": string;
+                "csv.replaces": string;
+                "csv.export": string;
+                "csv.import": string;
+                "csv.error.empty": string;
+                "csv.toast.imported": string;
+                "csv.toast.count": string;
+                "csv.toast.error": string;
+                "csv.error.format": string;
+                "csv.error.headers": string;
+                "csv.error.quotes": string;
+                "toast.updated": string;
+                "toast.created": string;
+                "toast.saveError": string;
+                "toast.validationError": string;
+                "toast.retryError": string;
+                "filters.topicSearch": string;
+                "filters.levelSearch": string;
+              };
             }
           | {
               id: number;
               /** @enum {string} */
               __component: "widgets.set-edit-form-widget";
               translations: {
-                id: number;
-                key: string;
-                value: string;
-              }[];
+                create: string;
+                "edit.loadError.title": string;
+                "edit.loadError.description": string;
+                "form.changesReady": string;
+                "form.draftSaved": string;
+                "form.name.label": string;
+                "form.name.description": string;
+                "form.name.placeholder": string;
+                "form.level.label": string;
+                "form.level.description": string;
+                "form.level.error": string;
+                "form.level.clear": string;
+                "form.topics.label": string;
+                "form.topics.description": string;
+                "form.topics.error": string;
+                "form.description.label": string;
+                "form.description.description": string;
+                "form.description.placeholder": string;
+                "form.tip": string;
+                "form.cards.eyebrow": string;
+                "form.cards.title": string;
+                "form.cards.count": string;
+                "form.cards.add": string;
+                "form.editEyebrow": string;
+                "form.newEyebrow": string;
+                "form.editTitle": string;
+                "form.newTitle": string;
+                "form.editDescription": string;
+                "form.newDescription": string;
+                "form.loading": string;
+                "cardForm.number": string;
+                "cardForm.subtitle": string;
+                "cardForm.moveUp": string;
+                "cardForm.moveDown": string;
+                "cardForm.delete": string;
+                "cardForm.term.label": string;
+                "cardForm.term.description": string;
+                "cardForm.term.placeholder": string;
+                "cardForm.hint.label": string;
+                "cardForm.hint.description": string;
+                "cardForm.hint.placeholder": string;
+                "cardForm.definition.label": string;
+                "cardForm.definition.description": string;
+                "cardForm.definition.placeholder": string;
+                "cardForm.appearance": string;
+                "cardForm.termImage.label": string;
+                "cardForm.termImage.description": string;
+                "cardForm.definitionImage.label": string;
+                "cardForm.definitionImage.description": string;
+                "cardForm.textColor.label": string;
+                "cardForm.textColor.description": string;
+                "cardForm.backgroundColor.label": string;
+                "cardForm.backgroundColor.description": string;
+                "csv.title": string;
+                "csv.columnsPrefix": string;
+                "csv.and": string;
+                "csv.replaces": string;
+                "csv.export": string;
+                "csv.import": string;
+                "csv.error.empty": string;
+                "csv.toast.imported": string;
+                "csv.toast.count": string;
+                "csv.toast.error": string;
+                "csv.error.format": string;
+                "csv.error.headers": string;
+                "csv.error.quotes": string;
+                "toast.updated": string;
+                "toast.created": string;
+                "toast.saveError": string;
+                "toast.validationError": string;
+                "toast.retryError": string;
+                "filters.topicSearch": string;
+                "filters.levelSearch": string;
+              };
             }
           | {
               id: number;
               /** @enum {string} */
               __component: "widgets.learn-widget";
               translations: {
-                id: number;
-                key: string;
-                value: string;
-              }[];
+                "loadError.title": string;
+                "loadError.description": string;
+                empty: string;
+                missed: string;
+                known: string;
+                knownNext: string;
+                "progress.empty": string;
+                "progress.step": string;
+                "progress.learned": string;
+                "progress.repeats": string;
+                "progress.session": string;
+                "speech.stop": string;
+                "speech.start": string;
+                editCard: string;
+                "fullscreen.exit": string;
+                "fullscreen.enter": string;
+                showTerm: string;
+                showAnswer: string;
+                term: string;
+                answer: string;
+                "hints.controlsAria": string;
+                "hints.flip": string;
+                "hints.space": string;
+                "hints.flipCard": string;
+                "hints.swipe": string;
+                "hints.corner": string;
+                "hints.answerAria": string;
+                "hints.title": string;
+                "hints.description": string;
+                "results.eyebrow": string;
+                "results.restart": string;
+                "results.retryMistakes": string;
+                "results.reviewEyebrow": string;
+                "results.reviewTitle": string;
+                "results.cardCount": string;
+                "results.mistakes": string;
+                "results.noMistakes": string;
+                "results.attempts": string;
+                "results.time": string;
+                "results.average": string;
+                "results.headingEmpty": string;
+                "results.headingPerfect": string;
+                "results.headingReview": string;
+                "results.summaryEmpty": string;
+                "results.summaryPerfect": string;
+                "results.summaryReview": string;
+                "results.accuracy": string;
+                "results.firstTry": string;
+                "results.totalTime": string;
+                "results.averageTime": string;
+                "study.modes": string;
+                "study.backToSets": string;
+                "study.learn": string;
+                "study.match": string;
+                "cardForm.number": string;
+              };
             }
           | {
               id: number;
               /** @enum {string} */
               __component: "widgets.match-widget";
               translations: {
-                id: number;
-                key: string;
-                value: string;
-              }[];
+                round: string;
+                pairsProgress: string;
+                nextRound: string;
+                words: string;
+                definitions: string;
+                "feedback.error": string;
+                "feedback.success": string;
+                "feedback.roundComplete": string;
+                "feedback.choosePair": string;
+                "feedback.start": string;
+                tileMatched: string;
+                "results.title": string;
+                "results.playAgain": string;
+                "results.continueLearn": string;
+                "metrics.matched": string;
+                "metrics.time": string;
+                "metrics.mistakes": string;
+                "metrics.accuracy": string;
+                "loadError.title": string;
+                "loadError.description": string;
+                loading: string;
+                "empty.title": string;
+                "empty.description": string;
+                "empty.action": string;
+                eyebrow: string;
+                intro: string;
+                start: string;
+                keyboardHint: string;
+                restart: string;
+                "study.modes": string;
+                "study.backToSets": string;
+                "study.learn": string;
+                "study.match": string;
+              };
             }
         )[];
         alternates: {

@@ -1,12 +1,14 @@
 {
   "collectionName": "components_widgets_set_edit_form_widgets",
-  "info": { "displayName": "Set Edit Form Widget" },
+  "info": {
+    "displayName": "Set Edit Form Widget"
+  },
   "options": {},
   "attributes": {
     "translations": {
       "type": "component",
-      "component": "shared.translation",
-      "repeatable": true,
+      "component": "translations.set-edit-form",
+      "repeatable": false,
       "required": true
     }
   }

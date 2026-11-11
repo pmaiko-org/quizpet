@@ -36,7 +36,7 @@ export default {
     }
 
     ctx.body = cmsPageResolveResponseSchema.parse(
-      await resolvePage(strapi, request.path, locale, request.status),
+      await resolvePage(strapi, request.path, locale, request.status, request.page),
     );
   },
 };

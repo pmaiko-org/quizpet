@@ -38,9 +38,286 @@
           },
           "translations": {
             "type": "object",
-            "additionalProperties": {
-              "type": "string"
-            }
+            "properties": {
+              "common.menu": {
+                "type": "string",
+                "minLength": 1
+              },
+              "common.breadcrumbs": {
+                "type": "string",
+                "minLength": 1
+              },
+              "common.landing": {
+                "type": "string",
+                "minLength": 1
+              },
+              "common.people": {
+                "type": "string",
+                "minLength": 1
+              },
+              "common.sets": {
+                "type": "string",
+                "minLength": 1
+              },
+              "common.topics": {
+                "type": "string",
+                "minLength": 1
+              },
+              "common.profile": {
+                "type": "string",
+                "minLength": 1
+              },
+              "common.logout": {
+                "type": "string",
+                "minLength": 1
+              },
+              "common.newSet": {
+                "type": "string",
+                "minLength": 1
+              },
+              "common.createStudyCards": {
+                "type": "string",
+                "minLength": 1
+              },
+              "common.editProfile": {
+                "type": "string",
+                "minLength": 1
+              },
+              "common.openSidebar": {
+                "type": "string",
+                "minLength": 1
+              },
+              "common.studySpace": {
+                "type": "string",
+                "minLength": 1
+              },
+              "common.studyMode": {
+                "type": "string",
+                "minLength": 1
+              },
+              "common.flashcardLearning": {
+                "type": "string",
+                "minLength": 1
+              },
+              "common.projectLinks": {
+                "type": "string",
+                "minLength": 1
+              },
+              "common.cancel": {
+                "type": "string",
+                "minLength": 1
+              },
+              "common.retry": {
+                "type": "string",
+                "minLength": 1
+              },
+              "common.save": {
+                "type": "string",
+                "minLength": 1
+              },
+              "common.error": {
+                "type": "string",
+                "minLength": 1
+              },
+              "common.dataLoadError": {
+                "type": "string",
+                "minLength": 1
+              },
+              "common.retryAgain": {
+                "type": "string",
+                "minLength": 1
+              },
+              "common.color.choose": {
+                "type": "string",
+                "minLength": 1
+              },
+              "common.color.select": {
+                "type": "string",
+                "minLength": 1
+              },
+              "common.apply": {
+                "type": "string",
+                "minLength": 1
+              },
+              "common.clear": {
+                "type": "string",
+                "minLength": 1
+              },
+              "common.change": {
+                "type": "string",
+                "minLength": 1
+              },
+              "common.refresh": {
+                "type": "string",
+                "minLength": 1
+              },
+              "common.select": {
+                "type": "string",
+                "minLength": 1
+              },
+              "common.profileLoading": {
+                "type": "string",
+                "minLength": 1
+              },
+              "landing.start": {
+                "type": "string",
+                "minLength": 1
+              },
+              "landing.openCabinet": {
+                "type": "string",
+                "minLength": 1
+              },
+              "landing.ctaShort": {
+                "type": "string",
+                "minLength": 1
+              },
+              "filePicker.open": {
+                "type": "string",
+                "minLength": 1
+              },
+              "filePicker.notSelected": {
+                "type": "string",
+                "minLength": 1
+              },
+              "filePicker.title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "filePicker.description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "filePicker.upload.title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "filePicker.upload.description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "filePicker.upload.progress": {
+                "type": "string",
+                "minLength": 1
+              },
+              "filePicker.upload.label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "filePicker.library.title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "filePicker.library.description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "filePicker.library.emptyTitle": {
+                "type": "string",
+                "minLength": 1
+              },
+              "filePicker.library.emptyDescription": {
+                "type": "string",
+                "minLength": 1
+              },
+              "filePicker.selected": {
+                "type": "string",
+                "minLength": 1
+              },
+              "filePicker.preview.empty": {
+                "type": "string",
+                "minLength": 1
+              },
+              "filePicker.preview.active": {
+                "type": "string",
+                "minLength": 1
+              },
+              "filePicker.preview.noFile": {
+                "type": "string",
+                "minLength": 1
+              },
+              "filePicker.preview.pathHint": {
+                "type": "string",
+                "minLength": 1
+              },
+              "filePicker.preview.usage": {
+                "type": "string",
+                "minLength": 1
+              },
+              "filePicker.error.list": {
+                "type": "string",
+                "minLength": 1
+              },
+              "filePicker.error.upload": {
+                "type": "string",
+                "minLength": 1
+              },
+              "filePicker.deleteConfirm": {
+                "type": "string",
+                "minLength": 1
+              },
+              "filePicker.error.delete": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "common.menu",
+              "common.breadcrumbs",
+              "common.landing",
+              "common.people",
+              "common.sets",
+              "common.topics",
+              "common.profile",
+              "common.logout",
+              "common.newSet",
+              "common.createStudyCards",
+              "common.editProfile",
+              "common.openSidebar",
+              "common.studySpace",
+              "common.studyMode",
+              "common.flashcardLearning",
+              "common.projectLinks",
+              "common.cancel",
+              "common.retry",
+              "common.save",
+              "common.error",
+              "common.dataLoadError",
+              "common.retryAgain",
+              "common.color.choose",
+              "common.color.select",
+              "common.apply",
+              "common.clear",
+              "common.change",
+              "common.refresh",
+              "common.select",
+              "common.profileLoading",
+              "landing.start",
+              "landing.openCabinet",
+              "landing.ctaShort",
+              "filePicker.open",
+              "filePicker.notSelected",
+              "filePicker.title",
+              "filePicker.description",
+              "filePicker.upload.title",
+              "filePicker.upload.description",
+              "filePicker.upload.progress",
+              "filePicker.upload.label",
+              "filePicker.library.title",
+              "filePicker.library.description",
+              "filePicker.library.emptyTitle",
+              "filePicker.library.emptyDescription",
+              "filePicker.selected",
+              "filePicker.preview.empty",
+              "filePicker.preview.active",
+              "filePicker.preview.noFile",
+              "filePicker.preview.pathHint",
+              "filePicker.preview.usage",
+              "filePicker.error.list",
+              "filePicker.error.upload",
+              "filePicker.deleteConfirm",
+              "filePicker.error.delete"
+            ],
+            "additionalProperties": false
           },
           "routes": {
             "type": "array",
@@ -777,6 +1054,396 @@
                         "__component": {
                           "type": "string",
                           "enum": [
+                            "widgets.reviews-widget"
+                          ]
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "summary": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "emptyText": {
+                          "type": "string"
+                        },
+                        "limit": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 12
+                        },
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "documentId": {
+                                "type": "string"
+                              },
+                              "author": {
+                                "type": "string"
+                              },
+                              "role": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "quote": {
+                                "type": "string"
+                              },
+                              "rating": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 5
+                              }
+                            },
+                            "required": [
+                              "documentId",
+                              "author",
+                              "quote",
+                              "rating"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "__component",
+                        "title",
+                        "emptyText",
+                        "limit",
+                        "items"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "number"
+                        },
+                        "__component": {
+                          "type": "string",
+                          "enum": [
+                            "widgets.news-widget"
+                          ]
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "summary": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "emptyText": {
+                          "type": "string"
+                        },
+                        "limit": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 100
+                        },
+                        "allNewsLink": {
+                          "type": [
+                            "object",
+                            "null"
+                          ],
+                          "properties": {
+                            "label": {
+                              "type": "string"
+                            },
+                            "path": {
+                              "type": "string"
+                            },
+                            "isExternal": {
+                              "type": "boolean"
+                            },
+                            "icon": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "label",
+                            "path",
+                            "isExternal"
+                          ]
+                        },
+                        "pagination": {
+                          "type": [
+                            "object",
+                            "null"
+                          ],
+                          "properties": {
+                            "page": {
+                              "type": "integer",
+                              "exclusiveMinimum": 0
+                            },
+                            "pageSize": {
+                              "type": "integer",
+                              "exclusiveMinimum": 0
+                            },
+                            "total": {
+                              "type": "integer",
+                              "minimum": 0
+                            }
+                          },
+                          "required": [
+                            "page",
+                            "pageSize",
+                            "total"
+                          ]
+                        },
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "documentId": {
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "summary": {
+                                "type": "string"
+                              },
+                              "date": {
+                                "type": "string"
+                              },
+                              "path": {
+                                "type": "string"
+                              },
+                              "image": {
+                                "type": [
+                                  "object",
+                                  "null"
+                                ],
+                                "properties": {
+                                  "url": {
+                                    "type": "string"
+                                  },
+                                  "alternativeText": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "width": {
+                                    "type": [
+                                      "number",
+                                      "null"
+                                    ]
+                                  },
+                                  "height": {
+                                    "type": [
+                                      "number",
+                                      "null"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "url"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "documentId",
+                              "title",
+                              "summary",
+                              "date",
+                              "path",
+                              "image"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "__component",
+                        "title",
+                        "emptyText",
+                        "limit",
+                        "pagination",
+                        "items"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "number"
+                        },
+                        "__component": {
+                          "type": "string",
+                          "enum": [
+                            "widgets.news-detail-widget"
+                          ]
+                        },
+                        "backLabel": {
+                          "type": "string"
+                        },
+                        "backPath": {
+                          "type": "string"
+                        },
+                        "article": {
+                          "type": "object",
+                          "properties": {
+                            "documentId": {
+                              "type": "string"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "summary": {
+                              "type": "string"
+                            },
+                            "date": {
+                              "type": "string"
+                            },
+                            "image": {
+                              "type": [
+                                "object",
+                                "null"
+                              ],
+                              "properties": {
+                                "url": {
+                                  "type": "string"
+                                },
+                                "alternativeText": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "width": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ]
+                                },
+                                "height": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "url"
+                              ]
+                            },
+                            "body": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "additionalProperties": {}
+                              }
+                            }
+                          },
+                          "required": [
+                            "documentId",
+                            "title",
+                            "summary",
+                            "date",
+                            "image",
+                            "body"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "__component",
+                        "backLabel",
+                        "backPath",
+                        "article"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "number"
+                        },
+                        "__component": {
+                          "type": "string",
+                          "enum": [
+                            "widgets.study-rhythm-widget"
+                          ]
+                        },
+                        "eyebrow": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "summary": {
+                          "type": "string"
+                        },
+                        "cardLabel": {
+                          "type": "string"
+                        },
+                        "cardFront": {
+                          "type": "string"
+                        },
+                        "cardBack": {
+                          "type": "string"
+                        },
+                        "primaryLink": {
+                          "type": [
+                            "object",
+                            "null"
+                          ],
+                          "properties": {
+                            "label": {
+                              "type": "string"
+                            },
+                            "path": {
+                              "type": "string"
+                            },
+                            "isExternal": {
+                              "type": "boolean"
+                            },
+                            "icon": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "label",
+                            "path",
+                            "isExternal"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "__component",
+                        "eyebrow",
+                        "title",
+                        "summary",
+                        "cardLabel",
+                        "cardFront",
+                        "cardBack"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "number"
+                        },
+                        "__component": {
+                          "type": "string",
+                          "enum": [
                             "widgets.heading-widget"
                           ]
                         },
@@ -960,26 +1627,97 @@
                           ]
                         },
                         "translations": {
-                          "type": "array",
-                          "items": {
-                            "type": "object",
-                            "properties": {
-                              "id": {
-                                "type": "number"
-                              },
-                              "key": {
-                                "type": "string"
-                              },
-                              "value": {
-                                "type": "string"
-                              }
+                          "type": "object",
+                          "properties": {
+                            "eyebrow": {
+                              "type": "string",
+                              "minLength": 1
                             },
-                            "required": [
-                              "id",
-                              "key",
-                              "value"
-                            ]
-                          }
+                            "title.named": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "title.default": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "summary": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "startLearning": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "quickAccess": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "keepPace": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "everythingNearby": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "metric.people": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "metric.sets": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "metric.topics": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "link.cards.title": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "link.cards.description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "link.profile.title": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "link.profile.description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "link.people.title": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "link.people.description": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "eyebrow",
+                            "title.named",
+                            "title.default",
+                            "summary",
+                            "startLearning",
+                            "quickAccess",
+                            "keepPace",
+                            "everythingNearby",
+                            "metric.people",
+                            "metric.sets",
+                            "metric.topics",
+                            "link.cards.title",
+                            "link.cards.description",
+                            "link.profile.title",
+                            "link.profile.description",
+                            "link.people.title",
+                            "link.people.description"
+                          ],
+                          "additionalProperties": false
                         }
                       },
                       "required": [
@@ -1001,26 +1739,87 @@
                           ]
                         },
                         "translations": {
-                          "type": "array",
-                          "items": {
-                            "type": "object",
-                            "properties": {
-                              "id": {
-                                "type": "number"
-                              },
-                              "key": {
-                                "type": "string"
-                              },
-                              "value": {
-                                "type": "string"
-                              }
+                          "type": "object",
+                          "properties": {
+                            "eyebrow": {
+                              "type": "string",
+                              "minLength": 1
                             },
-                            "required": [
-                              "id",
-                              "key",
-                              "value"
-                            ]
-                          }
+                            "title": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "google": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "secure": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "agreement.prefix": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "agreement.link": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "openSource": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "githubAria": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "telegramAria": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "metric.quizzes": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "metric.live": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "metric.sync": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "showcase.title": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "showcase.description": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "eyebrow",
+                            "title",
+                            "description",
+                            "google",
+                            "secure",
+                            "agreement.prefix",
+                            "agreement.link",
+                            "openSource",
+                            "githubAria",
+                            "telegramAria",
+                            "metric.quizzes",
+                            "metric.live",
+                            "metric.sync",
+                            "showcase.title",
+                            "showcase.description"
+                          ],
+                          "additionalProperties": false
                         }
                       },
                       "required": [
@@ -1042,26 +1841,27 @@
                           ]
                         },
                         "translations": {
-                          "type": "array",
-                          "items": {
-                            "type": "object",
-                            "properties": {
-                              "id": {
-                                "type": "number"
-                              },
-                              "key": {
-                                "type": "string"
-                              },
-                              "value": {
-                                "type": "string"
-                              }
+                          "type": "object",
+                          "properties": {
+                            "eyebrow": {
+                              "type": "string",
+                              "minLength": 1
                             },
-                            "required": [
-                              "id",
-                              "key",
-                              "value"
-                            ]
-                          }
+                            "title": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "description": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "eyebrow",
+                            "title",
+                            "description"
+                          ],
+                          "additionalProperties": false
                         }
                       },
                       "required": [
@@ -1083,26 +1883,37 @@
                           ]
                         },
                         "translations": {
-                          "type": "array",
-                          "items": {
-                            "type": "object",
-                            "properties": {
-                              "id": {
-                                "type": "number"
-                              },
-                              "key": {
-                                "type": "string"
-                              },
-                              "value": {
-                                "type": "string"
-                              }
+                          "type": "object",
+                          "properties": {
+                            "eyebrow": {
+                              "type": "string",
+                              "minLength": 1
                             },
-                            "required": [
-                              "id",
-                              "key",
-                              "value"
-                            ]
-                          }
+                            "title": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "count": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "error": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "empty": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "eyebrow",
+                            "title",
+                            "count",
+                            "error",
+                            "empty"
+                          ],
+                          "additionalProperties": false
                         }
                       },
                       "required": [
@@ -1124,26 +1935,107 @@
                           ]
                         },
                         "translations": {
-                          "type": "array",
-                          "items": {
-                            "type": "object",
-                            "properties": {
-                              "id": {
-                                "type": "number"
-                              },
-                              "key": {
-                                "type": "string"
-                              },
-                              "value": {
-                                "type": "string"
-                              }
+                          "type": "object",
+                          "properties": {
+                            "hero.eyebrow": {
+                              "type": "string",
+                              "minLength": 1
                             },
-                            "required": [
-                              "id",
-                              "key",
-                              "value"
-                            ]
-                          }
+                            "hero.title": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "hero.description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "reading.title": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "reading.description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "finished.title": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "finished.description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "free.title": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "free.description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "generate": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "player": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "category.title": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "category.description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "category.all": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "start": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "connected": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "connecting": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "restart": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "pass": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "hero.eyebrow",
+                            "hero.title",
+                            "hero.description",
+                            "reading.title",
+                            "reading.description",
+                            "finished.title",
+                            "finished.description",
+                            "free.title",
+                            "free.description",
+                            "generate",
+                            "player",
+                            "category.title",
+                            "category.description",
+                            "category.all",
+                            "start",
+                            "connected",
+                            "connecting",
+                            "restart",
+                            "pass"
+                          ],
+                          "additionalProperties": false
                         }
                       },
                       "required": [
@@ -1165,26 +2057,202 @@
                           ]
                         },
                         "translations": {
-                          "type": "array",
-                          "items": {
-                            "type": "object",
-                            "properties": {
-                              "id": {
-                                "type": "number"
-                              },
-                              "key": {
-                                "type": "string"
-                              },
-                              "value": {
-                                "type": "string"
-                              }
+                          "type": "object",
+                          "properties": {
+                            "loadError.title": {
+                              "type": "string",
+                              "minLength": 1
                             },
-                            "required": [
-                              "id",
-                              "key",
-                              "value"
-                            ]
-                          }
+                            "loadError.description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "eyebrow": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "title": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "firstName.label": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "firstName.description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "firstName.placeholder": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "lastName.label": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "lastName.description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "lastName.placeholder": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "email.description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "avatar.label": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "avatar.description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "save": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "sessions.title": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "sessions.description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "sessions.current": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "sessions.lastActivity": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "sessions.revoke": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "sessions.logout": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "sessions.revokeOthers": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "sessions.loadError": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "delete.sectionTitle": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "delete.sectionDescription": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "delete.action": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "delete.modalTitle": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "delete.modalDescription": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "delete.confirmPrompt": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "delete.confirmLabel": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "delete.confirmPlaceholder": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "delete.forever": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "validation.firstName": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "validation.lastName": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "toast.deleted": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "toast.deleteError": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "toast.updated": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "toast.updateError": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "loadError.title",
+                            "loadError.description",
+                            "eyebrow",
+                            "title",
+                            "description",
+                            "firstName.label",
+                            "firstName.description",
+                            "firstName.placeholder",
+                            "lastName.label",
+                            "lastName.description",
+                            "lastName.placeholder",
+                            "email.description",
+                            "avatar.label",
+                            "avatar.description",
+                            "save",
+                            "sessions.title",
+                            "sessions.description",
+                            "sessions.current",
+                            "sessions.lastActivity",
+                            "sessions.revoke",
+                            "sessions.logout",
+                            "sessions.revokeOthers",
+                            "sessions.loadError",
+                            "delete.sectionTitle",
+                            "delete.sectionDescription",
+                            "delete.action",
+                            "delete.modalTitle",
+                            "delete.modalDescription",
+                            "delete.confirmPrompt",
+                            "delete.confirmLabel",
+                            "delete.confirmPlaceholder",
+                            "delete.forever",
+                            "validation.firstName",
+                            "validation.lastName",
+                            "toast.deleted",
+                            "toast.deleteError",
+                            "toast.updated",
+                            "toast.updateError"
+                          ],
+                          "additionalProperties": false
                         }
                       },
                       "required": [
@@ -1206,26 +2274,277 @@
                           ]
                         },
                         "translations": {
-                          "type": "array",
-                          "items": {
-                            "type": "object",
-                            "properties": {
-                              "id": {
-                                "type": "number"
-                              },
-                              "key": {
-                                "type": "string"
-                              },
-                              "value": {
-                                "type": "string"
-                              }
+                          "type": "object",
+                          "properties": {
+                            "hero.eyebrow": {
+                              "type": "string",
+                              "minLength": 1
                             },
-                            "required": [
-                              "id",
-                              "key",
-                              "value"
-                            ]
-                          }
+                            "hero.title": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "hero.description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "create": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "card.eyebrow": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "card.noDescription": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "card.noTopics": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "card.cards": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "card.topics": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "card.author": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "card.learn": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "card.edit": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "card.delete": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "grid.eyebrow": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "grid.errorTitle": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "grid.errorDescription": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "grid.createFirst": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "grid.mineTitle": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "grid.allTitle": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "grid.filteredEmptyTitle": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "grid.mineEmptyTitle": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "grid.allEmptyTitle": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "grid.filteredEmptyDescription": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "grid.mineEmptyDescription": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "grid.allEmptyDescription": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "scope.mine": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "scope.all": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "stats.mine": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "stats.all": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "stats.topics": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "stats.described": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "summary.filteredEmpty": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "summary.mineEmpty": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "summary.allEmpty": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "summary.mine": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "summary.all": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "deleteConfirm": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "filters.clear": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "filters.title": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "filters.description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "filters.clearShort": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "filters.name": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "filters.namePlaceholder": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "filters.topic": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "filters.allTopics": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "filters.topicSearch": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "filters.englishLevel": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "filters.allLevels": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "filters.levelSearch": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "filters.author": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "filters.allAuthors": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "filters.authorSearch": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "filters.error": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "hero.eyebrow",
+                            "hero.title",
+                            "hero.description",
+                            "create",
+                            "card.eyebrow",
+                            "card.noDescription",
+                            "card.noTopics",
+                            "card.cards",
+                            "card.topics",
+                            "card.author",
+                            "card.learn",
+                            "card.edit",
+                            "card.delete",
+                            "grid.eyebrow",
+                            "grid.errorTitle",
+                            "grid.errorDescription",
+                            "grid.createFirst",
+                            "grid.mineTitle",
+                            "grid.allTitle",
+                            "grid.filteredEmptyTitle",
+                            "grid.mineEmptyTitle",
+                            "grid.allEmptyTitle",
+                            "grid.filteredEmptyDescription",
+                            "grid.mineEmptyDescription",
+                            "grid.allEmptyDescription",
+                            "scope.mine",
+                            "scope.all",
+                            "stats.mine",
+                            "stats.all",
+                            "stats.topics",
+                            "stats.described",
+                            "summary.filteredEmpty",
+                            "summary.mineEmpty",
+                            "summary.allEmpty",
+                            "summary.mine",
+                            "summary.all",
+                            "deleteConfirm",
+                            "filters.clear",
+                            "filters.title",
+                            "filters.description",
+                            "filters.clearShort",
+                            "filters.name",
+                            "filters.namePlaceholder",
+                            "filters.topic",
+                            "filters.allTopics",
+                            "filters.topicSearch",
+                            "filters.englishLevel",
+                            "filters.allLevels",
+                            "filters.levelSearch",
+                            "filters.author",
+                            "filters.allAuthors",
+                            "filters.authorSearch",
+                            "filters.error"
+                          ],
+                          "additionalProperties": false
                         }
                       },
                       "required": [
@@ -1247,26 +2566,362 @@
                           ]
                         },
                         "translations": {
-                          "type": "array",
-                          "items": {
-                            "type": "object",
-                            "properties": {
-                              "id": {
-                                "type": "number"
-                              },
-                              "key": {
-                                "type": "string"
-                              },
-                              "value": {
-                                "type": "string"
-                              }
+                          "type": "object",
+                          "properties": {
+                            "create": {
+                              "type": "string",
+                              "minLength": 1
                             },
-                            "required": [
-                              "id",
-                              "key",
-                              "value"
-                            ]
-                          }
+                            "form.changesReady": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.draftSaved": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.name.label": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.name.description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.name.placeholder": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.level.label": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.level.description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.level.error": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.level.clear": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.topics.label": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.topics.description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.topics.error": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.description.label": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.description.description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.description.placeholder": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.tip": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.cards.eyebrow": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.cards.title": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.cards.count": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.cards.add": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.editEyebrow": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.newEyebrow": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.editTitle": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.newTitle": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.editDescription": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.newDescription": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.number": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.subtitle": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.moveUp": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.moveDown": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.delete": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.term.label": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.term.description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.term.placeholder": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.hint.label": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.hint.description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.hint.placeholder": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.definition.label": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.definition.description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.definition.placeholder": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.appearance": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.termImage.label": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.termImage.description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.definitionImage.label": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.definitionImage.description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.textColor.label": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.textColor.description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.backgroundColor.label": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.backgroundColor.description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "csv.title": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "csv.columnsPrefix": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "csv.and": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "csv.replaces": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "csv.export": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "csv.import": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "csv.error.empty": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "csv.toast.imported": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "csv.toast.count": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "csv.toast.error": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "csv.error.format": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "csv.error.headers": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "csv.error.quotes": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "toast.updated": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "toast.created": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "toast.saveError": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "toast.validationError": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "toast.retryError": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "filters.topicSearch": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "filters.levelSearch": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "create",
+                            "form.changesReady",
+                            "form.draftSaved",
+                            "form.name.label",
+                            "form.name.description",
+                            "form.name.placeholder",
+                            "form.level.label",
+                            "form.level.description",
+                            "form.level.error",
+                            "form.level.clear",
+                            "form.topics.label",
+                            "form.topics.description",
+                            "form.topics.error",
+                            "form.description.label",
+                            "form.description.description",
+                            "form.description.placeholder",
+                            "form.tip",
+                            "form.cards.eyebrow",
+                            "form.cards.title",
+                            "form.cards.count",
+                            "form.cards.add",
+                            "form.editEyebrow",
+                            "form.newEyebrow",
+                            "form.editTitle",
+                            "form.newTitle",
+                            "form.editDescription",
+                            "form.newDescription",
+                            "cardForm.number",
+                            "cardForm.subtitle",
+                            "cardForm.moveUp",
+                            "cardForm.moveDown",
+                            "cardForm.delete",
+                            "cardForm.term.label",
+                            "cardForm.term.description",
+                            "cardForm.term.placeholder",
+                            "cardForm.hint.label",
+                            "cardForm.hint.description",
+                            "cardForm.hint.placeholder",
+                            "cardForm.definition.label",
+                            "cardForm.definition.description",
+                            "cardForm.definition.placeholder",
+                            "cardForm.appearance",
+                            "cardForm.termImage.label",
+                            "cardForm.termImage.description",
+                            "cardForm.definitionImage.label",
+                            "cardForm.definitionImage.description",
+                            "cardForm.textColor.label",
+                            "cardForm.textColor.description",
+                            "cardForm.backgroundColor.label",
+                            "cardForm.backgroundColor.description",
+                            "csv.title",
+                            "csv.columnsPrefix",
+                            "csv.and",
+                            "csv.replaces",
+                            "csv.export",
+                            "csv.import",
+                            "csv.error.empty",
+                            "csv.toast.imported",
+                            "csv.toast.count",
+                            "csv.toast.error",
+                            "csv.error.format",
+                            "csv.error.headers",
+                            "csv.error.quotes",
+                            "toast.updated",
+                            "toast.created",
+                            "toast.saveError",
+                            "toast.validationError",
+                            "toast.retryError",
+                            "filters.topicSearch",
+                            "filters.levelSearch"
+                          ],
+                          "additionalProperties": false
                         }
                       },
                       "required": [
@@ -1288,26 +2943,377 @@
                           ]
                         },
                         "translations": {
-                          "type": "array",
-                          "items": {
-                            "type": "object",
-                            "properties": {
-                              "id": {
-                                "type": "number"
-                              },
-                              "key": {
-                                "type": "string"
-                              },
-                              "value": {
-                                "type": "string"
-                              }
+                          "type": "object",
+                          "properties": {
+                            "create": {
+                              "type": "string",
+                              "minLength": 1
                             },
-                            "required": [
-                              "id",
-                              "key",
-                              "value"
-                            ]
-                          }
+                            "edit.loadError.title": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "edit.loadError.description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.changesReady": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.draftSaved": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.name.label": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.name.description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.name.placeholder": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.level.label": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.level.description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.level.error": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.level.clear": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.topics.label": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.topics.description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.topics.error": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.description.label": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.description.description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.description.placeholder": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.tip": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.cards.eyebrow": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.cards.title": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.cards.count": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.cards.add": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.editEyebrow": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.newEyebrow": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.editTitle": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.newTitle": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.editDescription": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.newDescription": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "form.loading": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.number": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.subtitle": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.moveUp": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.moveDown": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.delete": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.term.label": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.term.description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.term.placeholder": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.hint.label": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.hint.description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.hint.placeholder": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.definition.label": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.definition.description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.definition.placeholder": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.appearance": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.termImage.label": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.termImage.description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.definitionImage.label": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.definitionImage.description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.textColor.label": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.textColor.description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.backgroundColor.label": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.backgroundColor.description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "csv.title": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "csv.columnsPrefix": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "csv.and": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "csv.replaces": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "csv.export": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "csv.import": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "csv.error.empty": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "csv.toast.imported": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "csv.toast.count": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "csv.toast.error": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "csv.error.format": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "csv.error.headers": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "csv.error.quotes": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "toast.updated": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "toast.created": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "toast.saveError": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "toast.validationError": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "toast.retryError": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "filters.topicSearch": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "filters.levelSearch": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "create",
+                            "edit.loadError.title",
+                            "edit.loadError.description",
+                            "form.changesReady",
+                            "form.draftSaved",
+                            "form.name.label",
+                            "form.name.description",
+                            "form.name.placeholder",
+                            "form.level.label",
+                            "form.level.description",
+                            "form.level.error",
+                            "form.level.clear",
+                            "form.topics.label",
+                            "form.topics.description",
+                            "form.topics.error",
+                            "form.description.label",
+                            "form.description.description",
+                            "form.description.placeholder",
+                            "form.tip",
+                            "form.cards.eyebrow",
+                            "form.cards.title",
+                            "form.cards.count",
+                            "form.cards.add",
+                            "form.editEyebrow",
+                            "form.newEyebrow",
+                            "form.editTitle",
+                            "form.newTitle",
+                            "form.editDescription",
+                            "form.newDescription",
+                            "form.loading",
+                            "cardForm.number",
+                            "cardForm.subtitle",
+                            "cardForm.moveUp",
+                            "cardForm.moveDown",
+                            "cardForm.delete",
+                            "cardForm.term.label",
+                            "cardForm.term.description",
+                            "cardForm.term.placeholder",
+                            "cardForm.hint.label",
+                            "cardForm.hint.description",
+                            "cardForm.hint.placeholder",
+                            "cardForm.definition.label",
+                            "cardForm.definition.description",
+                            "cardForm.definition.placeholder",
+                            "cardForm.appearance",
+                            "cardForm.termImage.label",
+                            "cardForm.termImage.description",
+                            "cardForm.definitionImage.label",
+                            "cardForm.definitionImage.description",
+                            "cardForm.textColor.label",
+                            "cardForm.textColor.description",
+                            "cardForm.backgroundColor.label",
+                            "cardForm.backgroundColor.description",
+                            "csv.title",
+                            "csv.columnsPrefix",
+                            "csv.and",
+                            "csv.replaces",
+                            "csv.export",
+                            "csv.import",
+                            "csv.error.empty",
+                            "csv.toast.imported",
+                            "csv.toast.count",
+                            "csv.toast.error",
+                            "csv.error.format",
+                            "csv.error.headers",
+                            "csv.error.quotes",
+                            "toast.updated",
+                            "toast.created",
+                            "toast.saveError",
+                            "toast.validationError",
+                            "toast.retryError",
+                            "filters.topicSearch",
+                            "filters.levelSearch"
+                          ],
+                          "additionalProperties": false
                         }
                       },
                       "required": [
@@ -1329,26 +3335,287 @@
                           ]
                         },
                         "translations": {
-                          "type": "array",
-                          "items": {
-                            "type": "object",
-                            "properties": {
-                              "id": {
-                                "type": "number"
-                              },
-                              "key": {
-                                "type": "string"
-                              },
-                              "value": {
-                                "type": "string"
-                              }
+                          "type": "object",
+                          "properties": {
+                            "loadError.title": {
+                              "type": "string",
+                              "minLength": 1
                             },
-                            "required": [
-                              "id",
-                              "key",
-                              "value"
-                            ]
-                          }
+                            "loadError.description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "empty": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "missed": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "known": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "knownNext": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "progress.empty": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "progress.step": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "progress.learned": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "progress.repeats": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "progress.session": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "speech.stop": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "speech.start": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "editCard": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "fullscreen.exit": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "fullscreen.enter": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "showTerm": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "showAnswer": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "term": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "answer": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "hints.controlsAria": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "hints.flip": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "hints.space": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "hints.flipCard": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "hints.swipe": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "hints.corner": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "hints.answerAria": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "hints.title": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "hints.description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "results.eyebrow": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "results.restart": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "results.retryMistakes": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "results.reviewEyebrow": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "results.reviewTitle": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "results.cardCount": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "results.mistakes": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "results.noMistakes": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "results.attempts": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "results.time": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "results.average": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "results.headingEmpty": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "results.headingPerfect": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "results.headingReview": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "results.summaryEmpty": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "results.summaryPerfect": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "results.summaryReview": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "results.accuracy": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "results.firstTry": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "results.totalTime": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "results.averageTime": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "study.modes": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "study.backToSets": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "study.learn": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "study.match": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cardForm.number": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "loadError.title",
+                            "loadError.description",
+                            "empty",
+                            "missed",
+                            "known",
+                            "knownNext",
+                            "progress.empty",
+                            "progress.step",
+                            "progress.learned",
+                            "progress.repeats",
+                            "progress.session",
+                            "speech.stop",
+                            "speech.start",
+                            "editCard",
+                            "fullscreen.exit",
+                            "fullscreen.enter",
+                            "showTerm",
+                            "showAnswer",
+                            "term",
+                            "answer",
+                            "hints.controlsAria",
+                            "hints.flip",
+                            "hints.space",
+                            "hints.flipCard",
+                            "hints.swipe",
+                            "hints.corner",
+                            "hints.answerAria",
+                            "hints.title",
+                            "hints.description",
+                            "results.eyebrow",
+                            "results.restart",
+                            "results.retryMistakes",
+                            "results.reviewEyebrow",
+                            "results.reviewTitle",
+                            "results.cardCount",
+                            "results.mistakes",
+                            "results.noMistakes",
+                            "results.attempts",
+                            "results.time",
+                            "results.average",
+                            "results.headingEmpty",
+                            "results.headingPerfect",
+                            "results.headingReview",
+                            "results.summaryEmpty",
+                            "results.summaryPerfect",
+                            "results.summaryReview",
+                            "results.accuracy",
+                            "results.firstTry",
+                            "results.totalTime",
+                            "results.averageTime",
+                            "study.modes",
+                            "study.backToSets",
+                            "study.learn",
+                            "study.match",
+                            "cardForm.number"
+                          ],
+                          "additionalProperties": false
                         }
                       },
                       "required": [
@@ -1370,26 +3637,177 @@
                           ]
                         },
                         "translations": {
-                          "type": "array",
-                          "items": {
-                            "type": "object",
-                            "properties": {
-                              "id": {
-                                "type": "number"
-                              },
-                              "key": {
-                                "type": "string"
-                              },
-                              "value": {
-                                "type": "string"
-                              }
+                          "type": "object",
+                          "properties": {
+                            "round": {
+                              "type": "string",
+                              "minLength": 1
                             },
-                            "required": [
-                              "id",
-                              "key",
-                              "value"
-                            ]
-                          }
+                            "pairsProgress": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "nextRound": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "words": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "definitions": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "feedback.error": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "feedback.success": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "feedback.roundComplete": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "feedback.choosePair": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "feedback.start": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "tileMatched": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "results.title": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "results.playAgain": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "results.continueLearn": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "metrics.matched": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "metrics.time": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "metrics.mistakes": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "metrics.accuracy": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "loadError.title": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "loadError.description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "loading": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "empty.title": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "empty.description": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "empty.action": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "eyebrow": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "intro": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "start": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "keyboardHint": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "restart": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "study.modes": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "study.backToSets": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "study.learn": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "study.match": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "round",
+                            "pairsProgress",
+                            "nextRound",
+                            "words",
+                            "definitions",
+                            "feedback.error",
+                            "feedback.success",
+                            "feedback.roundComplete",
+                            "feedback.choosePair",
+                            "feedback.start",
+                            "tileMatched",
+                            "results.title",
+                            "results.playAgain",
+                            "results.continueLearn",
+                            "metrics.matched",
+                            "metrics.time",
+                            "metrics.mistakes",
+                            "metrics.accuracy",
+                            "loadError.title",
+                            "loadError.description",
+                            "loading",
+                            "empty.title",
+                            "empty.description",
+                            "empty.action",
+                            "eyebrow",
+                            "intro",
+                            "start",
+                            "keyboardHint",
+                            "restart",
+                            "study.modes",
+                            "study.backToSets",
+                            "study.learn",
+                            "study.match"
+                          ],
+                          "additionalProperties": false
                         }
                       },
                       "required": [
@@ -1502,6 +3920,17 @@
     "/pages/resolve": {
       "get": {
         "parameters": [
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000,
+              "default": 1
+            },
+            "required": false,
+            "name": "page",
+            "in": "query"
+          },
           {
             "schema": {
               "type": "string"

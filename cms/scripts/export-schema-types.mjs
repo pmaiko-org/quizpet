@@ -8,11 +8,7 @@ const files = ["contentTypes.d.ts", "components.d.ts"];
 
 for (const file of files) {
   const source = readFileSync(resolve(cmsRoot, "types/generated", file), "utf8")
-    .replaceAll('from "@strapi/strapi"', 'from "@strapi/types"')
-    .replaceAll(
-      'declare module "@strapi/strapi"',
-      'declare module "@strapi/types"'
-    );
+    .replace(/(["'])@strapi\/strapi\1/g, '$1@strapi/types$1');
   const destination = resolve(
     frontendTypesRoot,
     file.replace(".d.ts", ".generated.d.ts")

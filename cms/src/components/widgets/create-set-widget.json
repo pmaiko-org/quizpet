@@ -1,12 +1,14 @@
 {
   "collectionName": "components_widgets_create_set_widgets",
-  "info": { "displayName": "Create Set Widget" },
+  "info": {
+    "displayName": "Create Set Widget"
+  },
   "options": {},
   "attributes": {
     "translations": {
       "type": "component",
-      "component": "shared.translation",
-      "repeatable": true,
+      "component": "translations.create-set",
+      "repeatable": false,
       "required": true
     }
   }

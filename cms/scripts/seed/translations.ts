@@ -1,3 +1,8 @@
+import {
+  translationFields,
+  widgetTranslationKeys,
+} from "../../src/contracts/translations";
+
 export type TLocale = "uk" | "en";
 
 type TLocalizedTranslation = Record<TLocale, string>;
@@ -17,7 +22,6 @@ type TFunctionalWidgetUid =
 type TWidgetTranslationValues = Partial<
   Record<TFunctionalWidgetUid, Record<TLocale, Record<string, string>>>
 >;
-type TWidgetTranslationSource = readonly [source: string, target: string];
 
 export const globalTranslationGroups = {
   common: {
@@ -1197,94 +1201,8 @@ export const widgetTranslationValues: TWidgetTranslationValues = {
   },
 };
 
-const legacyWidgetTranslationSources: Partial<
-  Record<TFunctionalWidgetUid, readonly TWidgetTranslationSource[]>
-> = {
-  "widgets.home-widget": [["home.", ""]],
-  "widgets.login-widget": [["login.", ""]],
-  "widgets.people-hero-widget": [["people.hero.", ""]],
-  "widgets.people-grid-widget": [["people.grid.", ""]],
-  "widgets.pitanyachka-widget": [["pitanyachka.", ""]],
-  "widgets.profile-widget": [["profile.", ""]],
-  "widgets.sets-list-widget": [
-    ["sets.hero.", "hero."],
-    ["sets.create", "create"],
-    ["sets.card.", "card."],
-    ["sets.grid.", "grid."],
-    ["sets.scope.", "scope."],
-    ["sets.stats.", "stats."],
-    ["sets.summary.", "summary."],
-    ["sets.deleteConfirm", "deleteConfirm"],
-    ["sets.filters.", "filters."],
-  ],
-  "widgets.create-set-widget": [
-    ["sets.create", "create"],
-    ["sets.form.", "form."],
-    ["sets.cardForm.", "cardForm."],
-    ["sets.csv.", "csv."],
-    ["sets.toast.", "toast."],
-    ["sets.filters.topicSearch", "filters.topicSearch"],
-    ["sets.filters.levelSearch", "filters.levelSearch"],
-  ],
-  "widgets.set-edit-form-widget": [
-    ["sets.create", "create"],
-    ["sets.edit.", "edit."],
-    ["sets.form.", "form."],
-    ["sets.cardForm.", "cardForm."],
-    ["sets.csv.", "csv."],
-    ["sets.toast.", "toast."],
-    ["sets.filters.topicSearch", "filters.topicSearch"],
-    ["sets.filters.levelSearch", "filters.levelSearch"],
-  ],
-  "widgets.learn-widget": [
-    ["learn.", ""],
-    ["study.", "study."],
-    ["sets.cardForm.number", "cardForm.number"],
-  ],
-  "widgets.match-widget": [
-    ["match.", ""],
-    ["study.", "study."],
-  ],
-};
-
-const legacyWidgetTranslationsFrom = (
-  uid: string,
-  values: Record<string, string>,
-) =>
-  (legacyWidgetTranslationSources[uid as TFunctionalWidgetUid] ?? []).flatMap(
-    ([sourceKey, target]) =>
-      Object.entries(values)
-        .filter(([key]) =>
-          sourceKey.endsWith(".")
-            ? key.startsWith(sourceKey)
-            : key === sourceKey,
-        )
-        .map(([key, value]) => ({
-          key: `${target}${key.slice(sourceKey.length)}`,
-          value,
-        })),
-  );
-
 export const widgetTranslations = (uid: string, locale: TLocale) =>
-  Object.entries(
+  translationFields(
+    widgetTranslationKeys[uid] ?? [],
     widgetTranslationValues[uid as TFunctionalWidgetUid]?.[locale] ?? {},
-  ).map(([key, value]) => ({ key, value }));
-
-export const widgetTranslationsWithLegacyValues = (
-  uid: string,
-  locale: TLocale,
-  legacyValues: Record<string, string>,
-) => {
-  const values = Object.fromEntries(
-    widgetTranslations(uid, locale).map(({ key, value }) => [key, value]),
   );
-
-  for (const { key, value } of legacyWidgetTranslationsFrom(
-    uid,
-    legacyValues,
-  )) {
-    values[key] = value;
-  }
-
-  return Object.entries(values).map(([key, value]) => ({ key, value }));
-};

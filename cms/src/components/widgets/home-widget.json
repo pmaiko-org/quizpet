@@ -1,12 +1,14 @@
 {
   "collectionName": "components_widgets_home_widgets",
-  "info": { "displayName": "Home Widget" },
+  "info": {
+    "displayName": "Home Widget"
+  },
   "options": {},
   "attributes": {
     "translations": {
       "type": "component",
-      "component": "shared.translation",
-      "repeatable": true,
+      "component": "translations.home",
+      "repeatable": false,
       "required": true
     }
   }

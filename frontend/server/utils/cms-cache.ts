@@ -11,6 +11,7 @@ import type {
 import { CMS_PREVIEW_TOKEN_HEADER } from "./cms-preview";
 
 const VERSION_KEY = "cms:content:version";
+const CACHE_SCHEMA_VERSION = "5";
 const CACHE_TTL_SECONDS = 60 * 60;
 const MEMORY_CACHE_LIMIT = 256;
 const REDIS_COOLDOWN_MS = 30_000;
@@ -182,7 +183,7 @@ const cached = async <T>(
 ): Promise<T> => {
   for (let attempt = 0; attempt < 2; attempt += 1) {
     const version = await getVersion(config);
-    const cacheKey = `cms:${version}:${baseKey}`;
+    const cacheKey = `cms:v${CACHE_SCHEMA_VERSION}:${version}:${baseKey}`;
     const memoryValue = readMemory<T>(cacheKey);
 
     if (memoryValue !== undefined) {
@@ -253,16 +254,24 @@ export const getCmsPage = (
   locale: TCmsLocale,
   path: string,
   previewToken?: string,
+  page = 1,
 ): Promise<TCmsPageResolveResponse> => {
   const load = (): Promise<TCmsPageResolveResponse> =>
     fetchCms<TCmsPageResolveResponse>(
       config,
       "/pages/resolve",
-      { locale, path, status: previewToken ? "draft" : "published" },
+      {
+        locale,
+        path,
+        page: String(page),
+        status: previewToken ? "draft" : "published",
+      },
       previewToken,
     );
 
-  return previewToken ? load() : cached(config, `page:${locale}:${path}`, load);
+  return previewToken
+    ? load()
+    : cached(config, `page:${locale}:${path}:${page}`, load);
 };
 
 export const getCmsRedirects = (

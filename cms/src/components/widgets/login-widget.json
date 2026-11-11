@@ -1,12 +1,14 @@
 {
   "collectionName": "components_widgets_login_widgets",
-  "info": { "displayName": "Login Widget" },
+  "info": {
+    "displayName": "Login Widget"
+  },
   "options": {},
   "attributes": {
     "translations": {
       "type": "component",
-      "component": "shared.translation",
-      "repeatable": true,
+      "component": "translations.login",
+      "repeatable": false,
       "required": true
     }
   }

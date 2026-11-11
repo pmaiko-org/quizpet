@@ -48,8 +48,8 @@
           item: 'basis-full',
           controls: 'mt-7 flex items-center justify-between gap-5',
           arrows: 'flex gap-2',
-          prev: 'relative inset-auto top-auto translate-y-0',
-          next: 'relative inset-auto top-auto translate-y-0',
+          prev: 'static translate-y-0',
+          next: 'static translate-y-0',
           dots: 'relative inset-auto bottom-auto justify-end',
         }"
       >

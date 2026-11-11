@@ -16,6 +16,21 @@ const widget = (
 });
 
 export const widgetRegistry = {
+  "widgets.news-detail-widget": widget(
+    () => import("../widgets/NewsDetailWidget.vue"),
+    "contained",
+  ),
+  "widgets.study-rhythm-widget": widget(
+    () => import("../widgets/StudyRhythmWidget.vue"),
+  ),
+  "widgets.reviews-widget": widget(
+    () => import("../widgets/ReviewsWidget.vue"),
+    "contained",
+  ),
+  "widgets.news-widget": widget(
+    () => import("../widgets/NewsWidget.vue"),
+    "contained",
+  ),
   "widgets.hero-widget": widget(() => import("../widgets/HeroWidget.vue")),
   "widgets.feature-grid-widget": widget(
     () => import("../widgets/FeatureGridWidget.vue"),

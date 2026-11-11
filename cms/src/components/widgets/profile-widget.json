@@ -1,12 +1,14 @@
 {
   "collectionName": "components_widgets_profile_widgets",
-  "info": { "displayName": "Profile Widget" },
+  "info": {
+    "displayName": "Profile Widget"
+  },
   "options": {},
   "attributes": {
     "translations": {
       "type": "component",
-      "component": "shared.translation",
-      "repeatable": true,
+      "component": "translations.profile",
+      "repeatable": false,
       "required": true
     }
   }
