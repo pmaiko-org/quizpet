@@ -38,13 +38,17 @@ export const createModalAutoShow = ({
   };
   const schedule = async () => {
     stop();
+    const context = parameters();
+    const currentRouteName = routeName();
+    if (!context.locale || !currentRouteName) return;
+
     const controller = new AbortController();
     request = controller;
     try {
       const candidates = await $fetch<TModalCandidate[]>(
         "/api/cms/modals/candidates",
         {
-          query: { ...parameters(), routeName: routeName() },
+          query: { ...context, routeName: currentRouteName },
           signal: controller.signal,
         },
       );

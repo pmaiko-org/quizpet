@@ -8,7 +8,10 @@ import type {
 } from "../app/core/cms/modal-types";
 import { createModalAutoShow } from "../app/core/cms/utils/modal-auto-show";
 
-const fixture = (context: TestContext) => {
+const fixture = (
+  context: TestContext,
+  { locale = "en", routeName = "index" } = {},
+) => {
   context.mock.timers.enable({ apis: ["setTimeout"] });
   let candidates: TModalCandidate[] = [
     {
@@ -77,8 +80,8 @@ const fixture = (context: TestContext) => {
     });
   const auto = createModalAutoShow({
     service,
-    parameters: () => ({ locale: "en", path: "/" }),
-    routeName: () => "index",
+    parameters: () => ({ locale, path: "/" }),
+    routeName: () => routeName,
     isLoggedIn: () => true,
   });
   context.after(() => {
@@ -103,6 +106,17 @@ const fixture = (context: TestContext) => {
     },
   };
 };
+
+test("automatic opening skips an incomplete CMS page context", async (context) => {
+  for (const options of [{ locale: "" }, { routeName: "" }]) {
+    await context.test(JSON.stringify(options), async (subtest) => {
+      const { auto, opened, tick } = fixture(subtest, options);
+      await auto.schedule();
+      await tick();
+      assert.deepEqual(opened, []);
+    });
+  }
+});
 
 test("automatic opening waits for its delay and records a view only when content resolves", async (context) => {
   const { auto, service, opened, tick } = fixture(context);

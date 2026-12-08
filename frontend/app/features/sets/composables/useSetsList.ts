@@ -66,7 +66,7 @@ export const useSetsList = (currentUserEmail?: Ref<string | undefined>) => {
     error,
     refresh,
   } = usePaginatedData<ISetListItemResponse, ISetListResponse>({
-    key: "sets",
+    key: `sets:${useId()}`,
     request: async (query) => {
       const scope = activeScope.value;
       const response = await $repository.sets.getSets({

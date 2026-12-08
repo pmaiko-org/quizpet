@@ -267,11 +267,10 @@ const handleDeleteAccount = async () => {
 
     deleteModalOpen.value = false;
     clearAuth();
-    clearNuxtData();
 
     toast.add({ title: t("toast.deleted"), description: "" });
 
-    await navigateTo(routes.resolve("login"));
+    await navigateTo(routes.resolve("login"), { replace: true });
   } catch {
     toast.add({
       title: t("toast.deleteError"),
