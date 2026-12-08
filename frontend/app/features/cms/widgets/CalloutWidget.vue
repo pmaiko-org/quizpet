@@ -30,31 +30,29 @@
             />
           </div>
           <div
-            v-if="primaryLink || secondaryLink"
+            v-if="primaryLink || secondaryLink || feedbackLink"
             class="mt-5 flex flex-wrap gap-3"
           >
-            <UButton
+            <CmsActionButton
               v-if="primaryLink"
-              :to="primaryLink.path"
-              :target="primaryLink.isExternal ? '_blank' : undefined"
-              :rel="primaryLink.isExternal ? 'noopener noreferrer' : undefined"
-              :icon="primaryLink.icon ?? undefined"
+              :link="primaryLink"
             >
               {{ primaryLink.label }}
-            </UButton>
-            <UButton
+            </CmsActionButton>
+            <CmsActionButton
               v-if="secondaryLink"
-              :to="secondaryLink.path"
-              :target="secondaryLink.isExternal ? '_blank' : undefined"
-              :rel="
-                secondaryLink.isExternal ? 'noopener noreferrer' : undefined
-              "
-              :icon="secondaryLink.icon ?? undefined"
+              :link="secondaryLink"
               color="neutral"
               variant="outline"
             >
               {{ secondaryLink.label }}
-            </UButton>
+            </CmsActionButton>
+            <CmsActionButton
+              v-if="feedbackLink"
+              :link="feedbackLink"
+              color="neutral"
+              variant="outline"
+            />
           </div>
         </div>
       </div>
@@ -65,14 +63,16 @@
 <script setup lang="ts">
 import type { TCmsBlocksNode, TCmsLink } from "~/core/cms/types";
 
-const { title, body, variant, icon, primaryLink, secondaryLink } = defineProps<{
-  title: string;
-  body: TCmsBlocksNode[];
-  variant: "info" | "success" | "warning" | "error";
-  icon?: string | null;
-  primaryLink?: TCmsLink | null;
-  secondaryLink?: TCmsLink | null;
-}>();
+const { title, body, variant, icon, primaryLink, secondaryLink, feedbackLink } =
+  defineProps<{
+    title: string;
+    body: TCmsBlocksNode[];
+    variant: "info" | "success" | "warning" | "error";
+    icon?: string | null;
+    primaryLink?: TCmsLink | null;
+    secondaryLink?: TCmsLink | null;
+    feedbackLink?: TCmsLink | null;
+  }>();
 
 const variantClass = computed(() => ({
   "border-info/30 bg-info/5 text-info": variant === "info",

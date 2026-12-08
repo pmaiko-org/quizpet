@@ -23,6 +23,7 @@
         {{ $t("common.landing") }}
       </UButton>
       <UColorModeSwitch />
+      <LocaleSwitcher />
     </div>
 
     <div

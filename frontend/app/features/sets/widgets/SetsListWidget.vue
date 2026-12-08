@@ -9,10 +9,6 @@
     <SetsGrid
       :page="page"
       :scope="activeScope"
-      :search="search"
-      :topicIds="topicIds"
-      :englishLevelIds="englishLevelIds"
-      :authorIds="authorIds"
       :sets="sets"
       :meta="meta"
       :summaryText="summaryText"
@@ -20,20 +16,11 @@
       :error="error"
       :deletingId="deletingSetId"
       :canDelete="canDelete"
-      :topics="topics"
-      :englishLevels="englishLevels"
-      :authors="authors"
       :hasActiveFilters="hasActiveFilters"
-      :filterOptionsReady="filterOptionsReady"
-      :filterOptionsError="filterOptionsError"
       @update:page="page = $event"
       @update:scope="selectScope"
-      @update:search="search = $event"
-      @update:topicIds="topicIds = $event"
-      @update:englishLevelIds="englishLevelIds = $event"
-      @update:authorIds="authorIds = $event"
       @clearFilters="clearFilters"
-      @retryFilterOptions="refreshFilterOptions"
+      @openFilters="handleOpenFilters"
       @refresh="handleRefresh"
       @delete="handleDeleteSet"
     />
@@ -41,34 +28,52 @@
 </template>
 
 <script setup lang="ts">
+import type { TModalDisplay } from "~/core/cms/modal-types";
+
+const { instanceKey = "sets-list", filterDisplay } = defineProps<{
+  instanceKey?: string;
+  filterDisplay?: Partial<TModalDisplay> | null;
+}>();
+const { t } = useCmsWidgetI18n();
+const modals = useCmsModal();
+const key = `widget:${instanceKey}:filters`;
 const { email } = useCurrentUser();
 
+const state = useSetsList(email);
 const {
   sets,
   meta,
   page,
   activeScope,
-  search,
-  topicIds,
-  englishLevelIds,
-  authorIds,
-  topics,
-  englishLevels,
-  authors,
   hasActiveFilters,
-  filterOptionsReady,
   stats,
   summaryText,
   pending,
   heroPending,
   error,
-  filterOptionsError,
   deletingSetId,
   canDelete,
   selectScope,
   clearFilters,
-  refreshFilterOptions,
   deleteSet: handleDeleteSet,
   refresh: handleRefresh,
-} = useSetsList(email);
+} = state;
+const controller = reactive(state);
+let unregister: (() => void) | undefined;
+onMounted(() => {
+  unregister = modals.register(key, {
+    title: () => t("filters.title"),
+    display: () => filterDisplay,
+    load: () =>
+      import("../components/SetsFiltersPanel.vue").then(
+        module => module.default,
+      ),
+    props: () => ({
+      controller,
+      instanceKey,
+    }),
+  });
+});
+onUnmounted(() => unregister?.());
+const handleOpenFilters = () => modals.open(key);
 </script>

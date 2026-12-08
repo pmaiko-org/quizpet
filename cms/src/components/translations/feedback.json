@@ -1,0 +1,44 @@
+{
+  "collectionName": "components_translations_feedback",
+  "info": {
+    "displayName": "Feedback Translations"
+  },
+  "attributes": {
+    "name": {
+      "type": "text",
+      "required": true
+    },
+    "email": {
+      "type": "text",
+      "required": true
+    },
+    "message": {
+      "type": "text",
+      "required": true
+    },
+    "submit": {
+      "type": "text",
+      "required": true
+    },
+    "success": {
+      "type": "text",
+      "required": true
+    },
+    "error": {
+      "type": "text",
+      "required": true
+    },
+    "invalid": {
+      "type": "text",
+      "required": true
+    },
+    "discard": {
+      "type": "text",
+      "required": true
+    },
+    "sending": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

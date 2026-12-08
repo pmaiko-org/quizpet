@@ -16,9 +16,14 @@ const { component, componentProps, translations } = defineProps<{
 
 const { locale } = useI18n({ useScope: "global" });
 
-useI18n({
+const local = useI18n({
   useScope: "local",
   inheritLocale: true,
   messages: { [locale.value]: translations },
 });
+watch(
+  () => [locale.value, translations] as const,
+  ([code, messages]) => local.setLocaleMessage(code, messages),
+  { deep: true },
+);
 </script>

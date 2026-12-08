@@ -31,12 +31,13 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Admin => 
     config: {
       allowedOrigins: [env('APP_ORIGIN')!],
       async handler(uid, { documentId, locale }) {
-        if (uid !== 'api::page.page') {
+        if (uid !== 'api::page.page' && uid !== 'api::modal.modal') {
           return null;
         }
 
         const resolved = resolveLocale(await getLocaleSettings(strapi), locale);
-        const page = await strapi.documents('api::page.page').findOne({
+        const modal = uid === 'api::modal.modal' ? await strapi.documents('api::modal.modal').findOne({ documentId, locale: resolved, status: 'draft', fields: ['key'] }) : null;
+        const page = modal ? { path: '/' } : await strapi.documents('api::page.page').findOne({
           documentId,
           locale: resolved,
           status: 'draft',
@@ -60,6 +61,7 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Admin => 
           }),
         ).toString('base64url');
         const query = new URLSearchParams({ token });
+        if (modal) query.set("modal", `cms:${modal.key}`);
 
         return `${env('APP_ORIGIN')}/api/preview?${query}`;
       },

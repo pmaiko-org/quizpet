@@ -30,9 +30,18 @@
       "change",
       "refresh",
       "select",
-      "profileLoading"
+      "profileLoading",
+      "modalLoading",
+      "modalDescription",
+      "modalClose",
+      "modalError",
+      "modalRetry"
     ],
-    "landing": ["start", "openCabinet", "ctaShort"],
+    "landing": [
+      "start",
+      "openCabinet",
+      "ctaShort"
+    ],
     "filePicker": [
       "open",
       "notSelected",
@@ -95,7 +104,11 @@
       "showcase.title",
       "showcase.description"
     ],
-    "widgets.people-hero-widget": ["eyebrow", "title", "description"],
+    "widgets.people-hero-widget": [
+      "eyebrow",
+      "title",
+      "description"
+    ],
     "widgets.people-grid-widget": [
       "eyebrow",
       "title",
@@ -203,6 +216,7 @@
       "summary.all",
       "deleteConfirm",
       "filters.clear",
+      "filters.apply",
       "filters.title",
       "filters.description",
       "filters.clearShort",
@@ -457,6 +471,17 @@
       "study.backToSets",
       "study.learn",
       "study.match"
+    ],
+    "widgets.feedback-widget": [
+      "name",
+      "email",
+      "message",
+      "submit",
+      "success",
+      "error",
+      "invalid",
+      "discard",
+      "sending"
     ]
   }
 }

@@ -116,6 +116,179 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/modals/content": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: {
+      parameters: {
+        query: {
+          key: string;
+          locale: string;
+          path: string;
+          status?: "published" | "draft";
+        };
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description CmsModalResponse */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "application/json": components["schemas"]["CmsModalResponse"];
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/modals/candidates": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: {
+      parameters: {
+        query: {
+          locale: string;
+          path: string;
+          status?: "published" | "draft";
+          routeName: string;
+        };
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description CmsModalCandidates */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "application/json": components["schemas"]["CmsModalCandidates"];
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/modals/panel": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: {
+      parameters: {
+        query: {
+          locale: string;
+          path: string;
+          status?: "published" | "draft";
+          routeName: string;
+          instanceKey: string;
+        };
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description CmsPanelResponse */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "application/json": components["schemas"]["CmsPanelResponse"];
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/feedback/submit": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: {
+        content: {
+          "application/json": {
+            /** Format: uuid */
+            submissionId: string;
+            /** @default  */
+            name?: string;
+            /** Format: email */
+            email: string;
+            message: string;
+            locale: string;
+            sourcePath: string;
+          };
+        };
+      };
+      responses: {
+        /** @description Feedback accepted */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "application/json": {
+              /** @enum {boolean} */
+              accepted: true;
+            };
+          };
+        };
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -158,6 +331,11 @@ export interface components {
         "common.refresh": string;
         "common.select": string;
         "common.profileLoading": string;
+        "common.modalLoading": string;
+        "common.modalDescription": string;
+        "common.modalClose": string;
+        "common.modalError": string;
+        "common.modalRetry": string;
         "landing.start": string;
         "landing.openCabinet": string;
         "landing.ctaShort": string;
@@ -222,18 +400,21 @@ export interface components {
           path: string;
           isExternal: boolean;
           icon?: string | null;
+          modalKey?: string | null;
         }[];
         footerLinks: {
           label: string;
           path: string;
           isExternal: boolean;
           icon?: string | null;
+          modalKey?: string | null;
         }[];
         socialLinks: {
           label: string;
           path: string;
           isExternal: boolean;
           icon?: string | null;
+          modalKey?: string | null;
         }[];
         footerTagline?: string | null;
       };
@@ -279,12 +460,21 @@ export interface components {
                 path: string;
                 isExternal: boolean;
                 icon?: string | null;
+                modalKey?: string | null;
               } | null;
               secondaryLink?: {
                 label: string;
                 path: string;
                 isExternal: boolean;
                 icon?: string | null;
+                modalKey?: string | null;
+              } | null;
+              feedbackLink?: {
+                label: string;
+                path: string;
+                isExternal: boolean;
+                icon?: string | null;
+                modalKey?: string | null;
               } | null;
             }
           | {
@@ -324,6 +514,7 @@ export interface components {
                 path: string;
                 isExternal: boolean;
                 icon?: string | null;
+                modalKey?: string | null;
               } | null;
             }
           | {
@@ -373,6 +564,7 @@ export interface components {
                 path: string;
                 isExternal: boolean;
                 icon?: string | null;
+                modalKey?: string | null;
               } | null;
               pagination: {
                 page: number;
@@ -430,6 +622,7 @@ export interface components {
                 path: string;
                 isExternal: boolean;
                 icon?: string | null;
+                modalKey?: string | null;
               } | null;
             }
           | {
@@ -468,12 +661,21 @@ export interface components {
                 path: string;
                 isExternal: boolean;
                 icon?: string | null;
+                modalKey?: string | null;
               } | null;
               secondaryLink?: {
                 label: string;
                 path: string;
                 isExternal: boolean;
                 icon?: string | null;
+                modalKey?: string | null;
+              } | null;
+              feedbackLink?: {
+                label: string;
+                path: string;
+                isExternal: boolean;
+                icon?: string | null;
+                modalKey?: string | null;
               } | null;
             }
           | {
@@ -619,6 +821,48 @@ export interface components {
               id: number;
               /** @enum {string} */
               __component: "widgets.sets-list-widget";
+              /** @default sets-list */
+              instanceKey: string;
+              /**
+               * @default [
+               *       "filters"
+               *     ]
+               */
+              panels: ["filters"];
+              filterDisplay?: {
+                /**
+                 * @default md
+                 * @enum {string}
+                 */
+                desktopSize: "sm" | "md" | "lg" | "fullscreen";
+                /**
+                 * @default fullscreen
+                 * @enum {string}
+                 */
+                mobileSize: "sm" | "md" | "lg" | "fullscreen";
+                /**
+                 * @default fade
+                 * @enum {string}
+                 */
+                desktopAnimation:
+                  | "none"
+                  | "fade"
+                  | "slide-up"
+                  | "slide-down"
+                  | "slide-left"
+                  | "slide-right";
+                /**
+                 * @default slide-up
+                 * @enum {string}
+                 */
+                mobileAnimation:
+                  | "none"
+                  | "fade"
+                  | "slide-up"
+                  | "slide-down"
+                  | "slide-left"
+                  | "slide-right";
+              } | null;
               translations: {
                 "hero.eyebrow": string;
                 "hero.title": string;
@@ -659,20 +903,6 @@ export interface components {
                 deleteConfirm: string;
                 "filters.clear": string;
                 "filters.title": string;
-                "filters.description": string;
-                "filters.clearShort": string;
-                "filters.name": string;
-                "filters.namePlaceholder": string;
-                "filters.topic": string;
-                "filters.allTopics": string;
-                "filters.topicSearch": string;
-                "filters.englishLevel": string;
-                "filters.allLevels": string;
-                "filters.levelSearch": string;
-                "filters.author": string;
-                "filters.allAuthors": string;
-                "filters.authorSearch": string;
-                "filters.error": string;
               };
             }
           | {
@@ -948,6 +1178,131 @@ export interface components {
       to: string;
       statusCode: 301 | 302;
     }[];
+    CmsModalResponse: {
+      key: string;
+      title: string;
+      updatedAt: string;
+      display: {
+        /**
+         * @default md
+         * @enum {string}
+         */
+        desktopSize: "sm" | "md" | "lg" | "fullscreen";
+        /**
+         * @default fullscreen
+         * @enum {string}
+         */
+        mobileSize: "sm" | "md" | "lg" | "fullscreen";
+        /**
+         * @default fade
+         * @enum {string}
+         */
+        desktopAnimation:
+          | "none"
+          | "fade"
+          | "slide-up"
+          | "slide-down"
+          | "slide-left"
+          | "slide-right";
+        /**
+         * @default slide-up
+         * @enum {string}
+         */
+        mobileAnimation:
+          | "none"
+          | "fade"
+          | "slide-up"
+          | "slide-down"
+          | "slide-left"
+          | "slide-right";
+      };
+      blocks: (
+        | {
+            id: number;
+            /** @enum {string} */
+            __component: "widgets.heading-widget";
+            eyebrow?: string | null;
+            title: string;
+            summary?: string | null;
+            /** @enum {string} */
+            align: "left" | "center";
+          }
+        | {
+            id: number;
+            /** @enum {string} */
+            __component: "widgets.rich-text-widget";
+            body: {
+              [key: string]: unknown;
+            }[];
+            /** @enum {string} */
+            width: "narrow" | "default" | "full";
+          }
+        | {
+            id: number;
+            /** @enum {string} */
+            __component: "widgets.callout-widget";
+            title: string;
+            body: {
+              [key: string]: unknown;
+            }[];
+            /** @enum {string} */
+            variant: "info" | "success" | "warning" | "error";
+            icon?: string | null;
+            primaryLink?: {
+              label: string;
+              path: string;
+              isExternal: boolean;
+              icon?: string | null;
+              modalKey?: string | null;
+            } | null;
+            secondaryLink?: {
+              label: string;
+              path: string;
+              isExternal: boolean;
+              icon?: string | null;
+              modalKey?: string | null;
+            } | null;
+            feedbackLink?: {
+              label: string;
+              path: string;
+              isExternal: boolean;
+              icon?: string | null;
+              modalKey?: string | null;
+            } | null;
+          }
+        | {
+            id: number;
+            /** @enum {string} */
+            __component: "widgets.feedback-widget";
+            translations: {
+              name: string;
+              email: string;
+              message: string;
+              submit: string;
+              success: string;
+              error: string;
+              invalid: string;
+              discard: string;
+              sending: string;
+            };
+          }
+      )[];
+    };
+    CmsModalCandidates: {
+      key: string;
+      /** @enum {string} */
+      audience: "all" | "guest" | "authenticated";
+      delaySeconds: number;
+      autoShowPriority: number;
+      /** @enum {string} */
+      frequency: "page" | "session" | "device";
+      campaignVersion: number;
+    }[];
+    CmsPanelResponse: {
+      translations: {
+        [key: string]: string;
+      };
+    };
   };
   responses: never;
   parameters: never;

@@ -8,6 +8,7 @@ export type TLocale = "uk" | "en";
 type TLocalizedTranslation = Record<TLocale, string>;
 type TTranslationGroup = Record<string, TLocalizedTranslation>;
 type TFunctionalWidgetUid =
+  | "widgets.feedback-widget"
   | "widgets.home-widget"
   | "widgets.login-widget"
   | "widgets.people-hero-widget"
@@ -25,6 +26,12 @@ type TWidgetTranslationValues = Partial<
 
 export const globalTranslationGroups = {
   common: {
+    modalLoading: { uk: "Завантаження…", en: "Loading\u2026" },
+    modalDescription: { uk: "Діалогове вікно", en: "Dialog" },
+    modalClose: { uk: "Закрити", en: "Close" },
+    modalError: { uk: "Не вдалося завантажити вміст.", en: "Unable to load content." },
+    modalRetry: { uk: "Спробувати ще раз", en: "Try again" },
+
     menu: {
       uk: "Меню",
       en: "Menu",
@@ -577,6 +584,7 @@ export const widgetTranslationValues: TWidgetTranslationValues = {
         "{count} набір уже доступний для повторення. | {count} набори доступні в бібліотеці для швидкого повторення. | {count} наборів доступно в бібліотеці для швидкого повторення.",
       deleteConfirm: "Видалити набір «{name}»? Цю дію не можна скасувати.",
       "filters.clear": "Очистити фільтри",
+      "filters.apply": "Застосувати",
       "filters.title": "Фільтри",
       "filters.description": "Звузьте бібліотеку за потрібними параметрами.",
       "filters.clearShort": "Очистити",
@@ -641,6 +649,7 @@ export const widgetTranslationValues: TWidgetTranslationValues = {
         "{count} set is available for review. | {count} sets are available for review.",
       deleteConfirm: "Delete the set “{name}”? This action cannot be undone.",
       "filters.clear": "Clear filters",
+      "filters.apply": "Apply",
       "filters.title": "Filters",
       "filters.description": "Narrow the library using the options you need.",
       "filters.clearShort": "Clear",
@@ -1199,6 +1208,11 @@ export const widgetTranslationValues: TWidgetTranslationValues = {
       "study.match": "Match",
     },
   },
+};
+
+widgetTranslationValues["widgets.feedback-widget"] = {
+  uk: { name: "Ім’я (необов’язково)", email: "Email", message: "Повідомлення", submit: "Надіслати", success: "Дякуємо! Ваше повідомлення отримано.", error: "Не вдалося надіслати. Спробуйте ще раз.", invalid: "Вкажіть коректний email і повідомлення від 1 до 5000 символів.", discard: "Закрити форму та втратити введений текст?", sending: "Надсилання…" },
+  en: { name: "Name (optional)", email: "Email", message: "Message", submit: "Send message", success: "Thank you! Your message has been received.", error: "Unable to send. Please try again.", invalid: "Enter a valid email and a message between 1 and 5000 characters.", discard: "Close the form and discard your message?", sending: "Sending…" },
 };
 
 export const widgetTranslations = (uid: string, locale: TLocale) =>

@@ -16,7 +16,8 @@
     "format:fix": "prettier --write .",
     "type-check": "nuxi typecheck",
     "precommit": "npm run generate:api-types && npm run type-check && npm run test && npm run format:fix && npm run lint:fix",
-    "test": "node --import tsx --test tests/*.test.ts"
+    "test": "node --import tsx --test tests/*.test.ts",
+    "check:modal-bundle": "node scripts/check-modal-bundle.mjs"
   },
   "dependencies": {
     "@microsoft/clarity": "^1.0.2",

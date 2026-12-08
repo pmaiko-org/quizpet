@@ -24,6 +24,11 @@
     "icon": {
       "type": "string",
       "customField": "global::icon"
+    },
+    "modal": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::modal.modal"
     }
   }
 }

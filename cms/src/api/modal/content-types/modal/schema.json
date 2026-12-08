@@ -1,0 +1,180 @@
+{
+  "kind": "collectionType",
+  "collectionName": "modals",
+  "info": {
+    "singularName": "modal",
+    "pluralName": "modals",
+    "displayName": "Modal"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "key": {
+      "type": "string",
+      "required": true,
+      "regex": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "display": {
+      "type": "component",
+      "component": "shared.modal-display",
+      "repeatable": false,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "blocks": {
+      "type": "dynamiczone",
+      "components": [
+        "widgets.heading-widget",
+        "widgets.rich-text-widget",
+        "widgets.callout-widget",
+        "widgets.feedback-widget"
+      ],
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "autoShow": {
+      "type": "boolean",
+      "default": false
+    },
+    "allPages": {
+      "type": "boolean",
+      "default": false,
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "autoShow"
+            },
+            true
+          ]
+        }
+      }
+    },
+    "pages": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::page.page",
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "autoShow"
+            },
+            true
+          ]
+        }
+      }
+    },
+    "audience": {
+      "type": "enumeration",
+      "enum": [
+        "all",
+        "guest",
+        "authenticated"
+      ],
+      "default": "all",
+      "required": true,
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "autoShow"
+            },
+            true
+          ]
+        }
+      }
+    },
+    "delaySeconds": {
+      "type": "integer",
+      "min": 0,
+      "max": 3600,
+      "default": 0,
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "autoShow"
+            },
+            true
+          ]
+        }
+      }
+    },
+    "autoShowPriority": {
+      "type": "integer",
+      "default": 0,
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "autoShow"
+            },
+            true
+          ]
+        }
+      }
+    },
+    "frequency": {
+      "type": "enumeration",
+      "enum": [
+        "page",
+        "session",
+        "device"
+      ],
+      "default": "session",
+      "required": true,
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "autoShow"
+            },
+            true
+          ]
+        }
+      }
+    },
+    "campaignVersion": {
+      "type": "integer",
+      "min": 1,
+      "default": 1,
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "autoShow"
+            },
+            true
+          ]
+        }
+      }
+    }
+  }
+}

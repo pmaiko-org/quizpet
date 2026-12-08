@@ -80,18 +80,15 @@
           <p class="mt-6 text-lg/8 text-pretty text-toned">
             {{ summary }}
           </p>
-          <UButton
+          <CmsActionButton
             v-if="primaryLink"
-            :to="primaryLink.path"
-            :target="primaryLink.isExternal ? '_blank' : undefined"
-            :rel="primaryLink.isExternal ? 'noopener noreferrer' : undefined"
-            :icon="primaryLink.icon ?? 'i-lucide-arrow-up-right'"
+            :link="primaryLink"
             size="xl"
             variant="soft"
             class="mt-8"
           >
             {{ primaryLink.label }}
-          </UButton>
+          </CmsActionButton>
         </div>
       </div>
     </UContainer>

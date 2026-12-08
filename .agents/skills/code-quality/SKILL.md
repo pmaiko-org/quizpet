@@ -1,5 +1,5 @@
 ---
-name: quizpet-code-quality
+name: code-quality
 description: Design, implement, or refactor non-trivial QuizPet code with clear boundaries, Nuxt and existing-library reuse, and evidence-based dependency research. Use for feature work, architectural changes, shared abstractions, integrations, or custom utilities; do not use for review-only requests.
 ---
 
@@ -40,6 +40,6 @@ Before a broad refactor, summarize the intended boundaries and reuse choices. Ke
 
 - Reuse existing contracts rather than duplicating types or constants. Regenerate frontend API types after backend contract changes.
 - A CMS-managed page or widget change must update every required Strapi and frontend contract, both locales, and the seed or migration path described by the repository.
-- Add focused tests for extracted business logic and regressions. Do not claim runtime success from type-checks alone.
+- Add focused tests when behavior, risk or a regression warrants them; avoid tests that merely mirror a trivial implementation. Do not claim runtime success from type-checks alone.
 - Run the repository-mandated checks from `CLAUDE.md`. Browser-test the affected flow when UI, routing, auth, hydration, responsive behavior, or CMS rendering changes.
 - Report any validation that could not be run and the precise reason.

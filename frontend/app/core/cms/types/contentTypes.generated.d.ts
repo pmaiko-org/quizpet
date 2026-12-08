@@ -443,6 +443,56 @@ export interface AdminUser extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiFeedbackFeedback extends Struct.CollectionTypeSchema {
+  collectionName: "feedback_submissions";
+  info: {
+    displayName: "Feedback";
+    pluralName: "feedbacks";
+    singularName: "feedback";
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
+      Schema.Attribute.Private;
+    email: Schema.Attribute.Email &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 254;
+      }>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      "oneToMany",
+      "api::feedback.feedback"
+    > &
+      Schema.Attribute.Private;
+    message: Schema.Attribute.Text &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 5000;
+      }>;
+    name: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 100;
+      }>;
+    publishedAt: Schema.Attribute.DateTime;
+    senderHash: Schema.Attribute.String & Schema.Attribute.Private;
+    sourcePath: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 512;
+      }>;
+    submissionId: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Private &
+      Schema.Attribute.Unique;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiGlobalGlobal extends Struct.SingleTypeSchema {
   collectionName: "globals";
   info: {
@@ -513,6 +563,94 @@ export interface ApiGlobalGlobal extends Struct.SingleTypeSchema {
       Schema.Attribute.SetPluginOptions<{
         i18n: {
           localized: false;
+        };
+      }>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiModalModal extends Struct.CollectionTypeSchema {
+  collectionName: "modals";
+  info: {
+    displayName: "Modal";
+    pluralName: "modals";
+    singularName: "modal";
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  pluginOptions: {
+    i18n: {
+      localized: true;
+    };
+  };
+  attributes: {
+    allPages: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    audience: Schema.Attribute.Enumeration<["all", "guest", "authenticated"]> &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<"all">;
+    autoShow: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    autoShowPriority: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
+    blocks: Schema.Attribute.DynamicZone<
+      [
+        "widgets.heading-widget",
+        "widgets.rich-text-widget",
+        "widgets.callout-widget",
+        "widgets.feedback-widget",
+      ]
+    > &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    campaignVersion: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      > &
+      Schema.Attribute.DefaultTo<1>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
+      Schema.Attribute.Private;
+    delaySeconds: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 3600;
+          min: 0;
+        },
+        number
+      > &
+      Schema.Attribute.DefaultTo<0>;
+    display: Schema.Attribute.Component<"shared.modal-display", false> &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    frequency: Schema.Attribute.Enumeration<["page", "session", "device"]> &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<"session">;
+    key: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
+    locale: Schema.Attribute.String;
+    localizations: Schema.Attribute.Relation<"oneToMany", "api::modal.modal">;
+    pages: Schema.Attribute.Relation<"manyToMany", "api::page.page">;
+    publishedAt: Schema.Attribute.DateTime;
+    title: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
         };
       }>;
     updatedAt: Schema.Attribute.DateTime;
@@ -1428,7 +1566,9 @@ declare module "@strapi/types" {
       "admin::transfer-token": AdminTransferToken;
       "admin::transfer-token-permission": AdminTransferTokenPermission;
       "admin::user": AdminUser;
+      "api::feedback.feedback": ApiFeedbackFeedback;
       "api::global.global": ApiGlobalGlobal;
+      "api::modal.modal": ApiModalModal;
       "api::news-item.news-item": ApiNewsItemNewsItem;
       "api::page.page": ApiPagePage;
       "api::redirect.redirect": ApiRedirectRedirect;

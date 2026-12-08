@@ -36,6 +36,7 @@ export const cmsLinkSchema = z.object({
   path: z.string(),
   isExternal: z.boolean(),
   icon: z.string().nullable().optional(),
+  modalKey: z.string().nullable().optional(),
 });
 
 const blocksBodySchema = z.array(z.record(z.string(), z.unknown()));
@@ -50,6 +51,7 @@ const heroWidgetSchema = z.object({
   imageAlt: z.string(),
   primaryLink: cmsLinkSchema.nullable().optional(),
   secondaryLink: cmsLinkSchema.nullable().optional(),
+  feedbackLink: cmsLinkSchema.nullable().optional(),
 });
 
 const featureGridWidgetSchema = z.object({
@@ -130,7 +132,13 @@ const newsWidgetSchema = z.object({
   emptyText: z.string(),
   limit: z.number().int().min(0).max(100),
   allNewsLink: cmsLinkSchema.nullable().optional(),
-  pagination: z.object({ page: z.number().int().positive(), pageSize: z.number().int().positive(), total: z.number().int().nonnegative() }).nullable(),
+  pagination: z
+    .object({
+      page: z.number().int().positive(),
+      pageSize: z.number().int().positive(),
+      total: z.number().int().nonnegative(),
+    })
+    .nullable(),
   items: z.array(
     z.object({
       documentId: z.string(),
@@ -195,6 +203,39 @@ const calloutWidgetSchema = z.object({
   icon: z.string().nullable().optional(),
   primaryLink: cmsLinkSchema.nullable().optional(),
   secondaryLink: cmsLinkSchema.nullable().optional(),
+  feedbackLink: cmsLinkSchema.nullable().optional(),
+});
+
+export const cmsModalDisplaySchema = z.object({
+  desktopSize: z.enum(["sm", "md", "lg", "fullscreen"]).default("md"),
+  mobileSize: z.enum(["sm", "md", "lg", "fullscreen"]).default("fullscreen"),
+  desktopAnimation: z
+    .enum([
+      "none",
+      "fade",
+      "slide-up",
+      "slide-down",
+      "slide-left",
+      "slide-right",
+    ])
+    .default("fade"),
+  mobileAnimation: z
+    .enum([
+      "none",
+      "fade",
+      "slide-up",
+      "slide-down",
+      "slide-left",
+      "slide-right",
+    ])
+    .default("slide-up"),
+});
+export const feedbackWidgetSchema = z.object({
+  id: z.number(),
+  __component: z.literal("widgets.feedback-widget"),
+  translations: translationMessagesSchema(
+    widgetTranslationKeys["widgets.feedback-widget"]!
+  ),
 });
 
 const functionalWidgetSchema = z.discriminatedUnion("__component", [
@@ -243,8 +284,15 @@ const functionalWidgetSchema = z.discriminatedUnion("__component", [
   z.object({
     id: z.number(),
     __component: z.literal("widgets.sets-list-widget"),
+    instanceKey: z.string().default("sets-list"),
+    panels: z.tuple([z.literal("filters")]).default(["filters"]),
+    filterDisplay: cmsModalDisplaySchema.nullish(),
     translations: translationMessagesSchema(
-      widgetTranslationKeys["widgets.sets-list-widget"]!
+      widgetTranslationKeys["widgets.sets-list-widget"]!.filter(
+        key =>
+          !key.startsWith("filters.") ||
+          ["filters.title", "filters.clear"].includes(key)
+      )
     ),
   }),
   z.object({
@@ -358,3 +406,53 @@ export type TCmsPageResolveResponse = z.infer<
   typeof cmsPageResolveResponseSchema
 >;
 export type TCmsRedirectsResponse = z.infer<typeof cmsRedirectsResponseSchema>;
+
+export const cmsModalRequestSchema = z.object({
+  key: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+  locale: cmsLocaleSchema,
+  path: z.string().startsWith("/"),
+  status: z.enum(["published", "draft"]).default("published"),
+});
+export const cmsModalResponseSchema = z.object({
+  key: z.string(),
+  title: z.string(),
+  updatedAt: z.string(),
+  display: cmsModalDisplaySchema,
+  blocks: z.array(
+    z.union([
+      headingWidgetSchema,
+      richTextWidgetSchema,
+      calloutWidgetSchema,
+      feedbackWidgetSchema,
+    ])
+  ),
+});
+export const cmsModalCandidatesSchema = z.array(
+  z.object({
+    key: z.string(),
+    audience: z.enum(["all", "guest", "authenticated"]),
+    delaySeconds: z.number(),
+    autoShowPriority: z.number(),
+    frequency: z.enum(["page", "session", "device"]),
+    campaignVersion: z.number(),
+  })
+);
+export const cmsPanelResponseSchema = z.object({
+  translations: z.record(z.string(), z.string()),
+});
+export const feedbackRequestSchema = z.object({
+  submissionId: z.uuid(),
+  name: z.string().trim().max(100).default(""),
+  email: z.email().max(254),
+  message: z.string().trim().min(1).max(5000),
+  locale: z.string().min(2).max(10),
+  sourcePath: z.string().startsWith("/").max(512),
+});
+export const feedbackResponseSchema = z.object({ accepted: z.literal(true) });
+
+export const cmsModalCandidatesRequestSchema = cmsModalRequestSchema
+  .omit({ key: true })
+  .extend({ routeName: z.string().min(1).max(100) });
+export const cmsPanelRequestSchema = cmsModalCandidatesRequestSchema.extend({
+  instanceKey: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+});

@@ -1,4 +1,3 @@
-import { watchDebounced } from "@vueuse/core";
 import type { Ref } from "vue";
 
 import type {
@@ -33,7 +32,14 @@ export const useSetFilters = (activeScope: Readonly<Ref<TSetListScope>>) => {
   const { $repository } = useNuxtApp();
   const route = useRoute();
 
+  const { page: cmsPage } = useCmsPage();
+  const owningRoute = cmsPage.value?.routeName;
+  let disposed = false;
+  onScopeDispose(() => {
+    disposed = true;
+  });
   const updateFilterQuery = (updates: ISetFilterQueryUpdates) => {
+    if (disposed || cmsPage.value?.routeName !== owningRoute) return;
     const hasChanges = Object.entries(updates).some(([key, value]) => {
       const currentValues = getQueryValues(route.query[key]);
       const nextValues = getQueryValues(value);
@@ -45,7 +51,7 @@ export const useSetFilters = (activeScope: Readonly<Ref<TSetListScope>>) => {
       return;
     }
 
-    void navigateTo(
+    return navigateTo(
       {
         query: {
           ...route.query,
@@ -85,23 +91,22 @@ export const useSetFilters = (activeScope: Readonly<Ref<TSetListScope>>) => {
     },
   );
 
-  watchDebounced(
-    search,
-    value => updateFilterQuery({ search: value.trim() || undefined }),
-    { debounce: 300, maxWait: 800 },
-  );
-
-  const apiQuery = computed<Partial<ISetListQuery>>(() => ({
-    search: getQueryValue(route.query.search),
-    topicIds: topicIds.value.length ? topicIds.value : undefined,
-    englishLevelIds: englishLevelIds.value.length
-      ? englishLevelIds.value
-      : undefined,
-    authorIds:
-      activeScope.value === "all" && authorIds.value.length
-        ? authorIds.value
+  const apiQuery = computed<Partial<ISetListQuery>>((previous) => {
+    const next: Partial<ISetListQuery> = {
+      search: getQueryValue(route.query.search),
+      topicIds: topicIds.value.length ? topicIds.value : undefined,
+      englishLevelIds: englishLevelIds.value.length
+        ? englishLevelIds.value
         : undefined,
-  }));
+      authorIds:
+        activeScope.value === "all" && authorIds.value.length
+          ? authorIds.value
+          : undefined,
+    };
+    return previous && JSON.stringify(previous) === JSON.stringify(next)
+      ? previous
+      : next;
+  });
 
   const hasActiveFilters = computed(() => {
     return Boolean(
@@ -122,24 +127,26 @@ export const useSetFilters = (activeScope: Readonly<Ref<TSetListScope>>) => {
     });
   };
 
+  let optionsController: AbortController | undefined;
   const {
     data: filterOptions,
     status: filterOptionsStatus,
     error: filterOptionsError,
-    refresh: refreshFilterOptions,
+    refresh: executeFilterOptions,
   } = useAsyncData(
     "set-filter-options",
-    async () => {
+    async (_app, { signal }) => {
       const [topics, englishLevels, authors] = await Promise.all([
-        $repository.sets.getTopics(),
-        $repository.sets.getEnglishLevels(),
-        $repository.sets.getAuthors(),
+        $repository.sets.getTopics({ signal }),
+        $repository.sets.getEnglishLevels({ signal }),
+        $repository.sets.getAuthors({ signal }),
       ]);
 
       return { topics, englishLevels, authors };
     },
     {
       server: false,
+      immediate: false,
       default: () => ({
         topics: [] as ITopicResponse[],
         englishLevels: [] as IEnglishLevelResponse[],
@@ -148,6 +155,13 @@ export const useSetFilters = (activeScope: Readonly<Ref<TSetListScope>>) => {
       dedupe: "defer",
     },
   );
+  const cancelFilterOptions = () => optionsController?.abort();
+  const refreshFilterOptions = () => {
+    cancelFilterOptions();
+    optionsController = new AbortController();
+    return executeFilterOptions({ signal: optionsController.signal });
+  };
+  onScopeDispose(cancelFilterOptions);
   const filterOptionsPending = useClientAsyncDataPending(filterOptionsStatus);
 
   const authors = computed<ISetAuthorOption[]>(() => {
@@ -181,5 +195,23 @@ export const useSetFilters = (activeScope: Readonly<Ref<TSetListScope>>) => {
     ),
     filterOptionsError,
     refreshFilterOptions,
+    cancelFilterOptions,
+    applyFilters: (filters: {
+      search: string;
+      topicIds: string[];
+      englishLevelIds: string[];
+      authorIds: string[];
+    }) =>
+      updateFilterQuery({
+        search: filters.search.trim() || undefined,
+        topic: filters.topicIds.length ? filters.topicIds : undefined,
+        level: filters.englishLevelIds.length
+          ? filters.englishLevelIds
+          : undefined,
+        author:
+          activeScope.value === "all" && filters.authorIds.length
+            ? filters.authorIds
+            : undefined,
+      }),
   };
 };

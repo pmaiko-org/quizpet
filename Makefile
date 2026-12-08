@@ -12,6 +12,7 @@ BUILD_TIMEOUT = 30m
 LOCK_FILE = /tmp/quizpet-prod.lock
 LOCK_TIMEOUT = 1800
 LOCK_BUSY_CODE = 9
+NODE ?= node
 
 PROD_BUILD_SERVICES = backend cms frontend nginx
 BUILD_CACHE_KEEP = 2GB
@@ -20,6 +21,23 @@ SEQUENTIAL_ENV = COMPOSE_BAKE=false COMPOSE_PARALLEL_LIMIT=1 DOCKER_BUILDKIT=1
 .PHONY: dev prod prod-deploy prod-build prune down reset rebuild logs ps \
 	precommit generate-cms-types check-rclone rclone-auth \
 	cms-uploads-migrate create-network remove-network list-networks
+
+.PHONY: skills-setup skills-check skills-list skills-add skills-remove
+
+skills-setup:
+	$(NODE) scripts/skills.mjs setup
+
+skills-check:
+	$(NODE) scripts/skills.mjs check
+
+skills-list:
+	$(NODE) scripts/skills.mjs list
+
+skills-add:
+	$(NODE) scripts/skills.mjs add "$(SOURCE)"
+
+skills-remove:
+	$(NODE) scripts/skills.mjs remove "$(NAME)"
 
 
 # Development
@@ -82,7 +100,7 @@ ps:
 
 
 # Precommit
-precommit:
+precommit: skills-check
 	npm --prefix ./backend run precommit
 	$(MAKE) generate-cms-types
 	npm --prefix ./frontend run precommit

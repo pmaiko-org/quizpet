@@ -14,21 +14,12 @@
       :ui="{ list: 'w-full sm:w-fit', trigger: 'flex-1 sm:flex-none' }"
     />
 
-    <SetsFilters
-      v-model:search="search"
-      v-model:topicIds="topicIds"
-      v-model:englishLevelIds="englishLevelIds"
-      v-model:authorIds="authorIds"
-      :scope="scope"
-      :topics="topics"
-      :englishLevels="englishLevels"
-      :authors="authors"
-      :hasActiveFilters="hasActiveFilters"
-      :optionsReady="filterOptionsReady"
-      :optionsError="filterOptionsError"
-      @clear="emit('clearFilters')"
-      @retryOptions="emit('retryFilterOptions')"
-    />
+    <UButton
+      icon="i-lucide-sliders-horizontal"
+      @click="emit('openFilters')"
+    >
+      {{ $wt("filters.title") }}
+    </UButton>
 
     <BaseDataBoundary
       :pending="pending"
@@ -177,13 +168,11 @@
 import type { TabsItem } from "@nuxt/ui";
 
 import type {
-  IEnglishLevelResponse,
   IPaginationMeta,
   ISetListItemResponse,
-  ITopicResponse,
 } from "~/shared/types/api.generated";
 
-import type { ISetAuthorOption, TSetListScope } from "../types";
+import type { TSetListScope } from "../types";
 
 const routes = usePageRoutes();
 const { t } = useCmsWidgetI18n();
@@ -196,12 +185,7 @@ const {
   error = null,
   deletingId = null,
   canDelete,
-  topics,
-  englishLevels,
-  authors,
   hasActiveFilters = false,
-  filterOptionsReady = false,
-  filterOptionsError = null,
 } = defineProps<{
   sets: ISetListItemResponse[];
   meta?: IPaginationMeta | null;
@@ -210,23 +194,11 @@ const {
   error?: unknown;
   deletingId?: string | null;
   canDelete: (set: ISetListItemResponse) => boolean;
-  topics: ITopicResponse[];
-  englishLevels: IEnglishLevelResponse[];
-  authors: ISetAuthorOption[];
   hasActiveFilters?: boolean;
-  filterOptionsReady?: boolean;
-  filterOptionsError?: unknown;
 }>();
 
 const page = defineModel<number>("page", { required: true });
 const scope = defineModel<TSetListScope>("scope", { required: true });
-const search = defineModel<string>("search", { required: true });
-const topicIds = defineModel<string[]>("topicIds", { required: true });
-const englishLevelIds = defineModel<string[]>("englishLevelIds", {
-  required: true,
-});
-const authorIds = defineModel<string[]>("authorIds", { required: true });
-
 const scopeTabs = computed(
   () =>
     [
@@ -267,7 +239,7 @@ const emit = defineEmits<{
   refresh: [];
   delete: [set: ISetListItemResponse];
   clearFilters: [];
-  retryFilterOptions: [];
+  openFilters: [];
 }>();
 const $wt = t;
 </script>

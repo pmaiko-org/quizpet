@@ -13,9 +13,18 @@ export const useLocaleSwitch = () => {
     })),
   );
 
+  const route = useRoute();
   const switchLocale = (code: string) => {
     const target = options.value.find(option => option.code === code);
-    return target ? navigateTo(target.path, { external: true }) : undefined;
+    if (!target || target.isCurrent) return;
+    return navigateTo(
+      {
+        path: target.path,
+        query: route.query,
+        hash: route.hash,
+      },
+      { external: true },
+    );
   };
 
   return { options, switchLocale };

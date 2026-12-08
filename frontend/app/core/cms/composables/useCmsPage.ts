@@ -57,6 +57,7 @@ export const useCmsPage = () => {
   };
 
   return {
+    isPreview,
     data: asyncData.data,
     status: asyncData.status,
     error: asyncData.error,

@@ -1,0 +1,14 @@
+{
+  "collectionName": "components_widgets_feedback_widgets",
+  "info": {
+    "displayName": "Feedback Widget"
+  },
+  "attributes": {
+    "translations": {
+      "type": "component",
+      "component": "translations.feedback",
+      "repeatable": false,
+      "required": true
+    }
+  }
+}

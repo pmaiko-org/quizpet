@@ -1,5 +1,5 @@
 ---
-name: quizpet-code-review
+name: code-review
 description: Review QuizPet changes for concrete correctness, spaghetti code, misplaced responsibilities, architectural violations, missed Nuxt or installed-library capabilities, and unjustified custom implementations. Use for review, audit, or refactoring assessment; do not silently implement fixes.
 ---
 
@@ -15,7 +15,9 @@ Perform an evidence-based review of the requested diff or scope. Diagnose first;
 
 ## Review for behavior and structure
 
-Prioritize user-visible bugs, data loss, security issues, contract drift, SSR/hydration failures, stale reactive state, concurrency problems, and missing cleanup. Then assess maintainability:
+Prioritize user-visible bugs, data loss, security issues, contract drift, SSR/hydration failures, stale reactive state, concurrency problems, and missing cleanup. For backend changes, trace authentication and resource ownership, DTO validation, entity relations and cascades, persistence assumptions, file access, cleanup and secret handling. For frontend changes, trace session refresh, async races, SSR, form validation and loading/error/empty states. Check generated API and CMS contracts against their owning sources. Enforce current repository naming and layer rules from CLAUDE.md.
+
+Then assess maintainability:
 
 - mixed rendering, fetching, mutation, navigation, and business logic in one Vue component;
 - composables or services with unrelated responsibilities or hidden shared state;
@@ -41,3 +43,7 @@ When alleging that code should use a framework feature or library, verify the re
 - Separate confirmed defects from optional improvements. Do not inflate style preferences into blockers.
 - Re-check each claim against the full auth, navigation, remount, async, and CMS-content lifecycle before keeping it.
 - If there are no findings, say so and note material coverage gaps or tests that were not run.
+
+## Validation scope
+
+Prefer read-only inspection and targeted checks that establish a finding. Review authorization does not authorize fixes, formatting, generated-file rewrites, login flows or data mutations. Some project commands, including make precommit, write files: inspect them before running and do not run them during a read-only review. Report relevant checks not run and any limits this places on the findings.

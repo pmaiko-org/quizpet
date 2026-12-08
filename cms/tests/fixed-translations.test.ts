@@ -1,3 +1,4 @@
+import { cmsSchemas } from "./helpers/cms-schemas";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { describe, it } from "node:test";
@@ -37,10 +38,10 @@ const globalFields = (locale: TLocale) =>
       translationFields(
         globalTranslationKeys[namespace as keyof typeof globalTranslationKeys],
         Object.fromEntries(
-          Object.entries(entries).map(([key, values]) => [key, values[locale]]),
-        ),
+          Object.entries(entries).map(([key, values]) => [key, values[locale]])
+        )
       ),
-    ]),
+    ])
   );
 
 describe("fixed translation contract", () => {
@@ -48,6 +49,7 @@ describe("fixed translation contract", () => {
     it(`reads the localized Single Type through bootstrap in ${locale}`, async () => {
       const fields = globalFields(locale);
       const strapi = {
+        ...cmsSchemas,
         plugin,
         documents: (uid: string) => {
           if (uid === "api::translation.translation")
@@ -59,7 +61,7 @@ describe("fixed translation contract", () => {
                 assert.equal(params.locale, locale);
                 assert.deepEqual(
                   Object.keys(params.populate).sort(),
-                  Object.keys(globalTranslationKeys).sort(),
+                  Object.keys(globalTranslationKeys).sort()
                 );
                 return { ...fields, obsolete: "not exported" };
               },
@@ -74,20 +76,22 @@ describe("fixed translation contract", () => {
       assert.deepEqual(result.translations, globalTranslationMessages(fields));
       assert.equal(
         result.translations["common.cancel"],
-        globalTranslationGroups.common.cancel[locale],
+        globalTranslationGroups.common.cancel[locale]
       );
       assert.equal("obsolete" in result.translations, false);
     });
 
     it(`resolves every functional widget with only its declared messages in ${locale}`, async () => {
-      const blocks = Object.keys(widgetTranslationKeys).map((uid, index) => ({
-        id: index + 1,
-        __component: uid,
-        translations: {
-          ...widgetTranslations(uid, locale),
-          obsolete: "not exported",
-        },
-      }));
+      const blocks = Object.keys(widgetTranslationKeys)
+        .filter(uid => uid !== "widgets.feedback-widget")
+        .map((uid, index) => ({
+          id: index + 1,
+          __component: uid,
+          translations: {
+            ...widgetTranslations(uid, locale),
+            obsolete: "not exported",
+          },
+        }));
       const page = {
         documentId: "page",
         title: "Test",
@@ -99,6 +103,7 @@ describe("fixed translation contract", () => {
         blocks,
       };
       const strapi = {
+        ...cmsSchemas,
         plugin,
         log: { error: (message: string) => assert.fail(message) },
         documents: () => ({
@@ -114,7 +119,18 @@ describe("fixed translation contract", () => {
           widgetTranslationValues[
             block.__component as keyof typeof widgetTranslationValues
           ]?.[locale];
-        assert.deepEqual(block.translations, values);
+        assert.deepEqual(
+          block.translations,
+          block.__component === "widgets.sets-list-widget"
+            ? Object.fromEntries(
+                Object.entries(values ?? {}).filter(
+                  ([key]) =>
+                    !key.startsWith("filters.") ||
+                    ["filters.title", "filters.clear"].includes(key)
+                )
+              )
+            : values
+        );
       }
     });
   }
@@ -123,17 +139,17 @@ describe("fixed translation contract", () => {
     const uid = "widgets.people-hero-widget";
     const messages = translationMessages(
       widgetTranslationKeys[uid]!,
-      widgetTranslations(uid, "en"),
+      widgetTranslations(uid, "en")
     );
     const schema = translationMessagesSchema(widgetTranslationKeys[uid]!);
     assert.equal(schema.safeParse(messages).success, true);
     assert.equal(
       schema.safeParse({ ...messages, garbage: "unused" }).success,
-      false,
+      false
     );
     assert.equal(
       schema.safeParse({ ...messages, title: undefined }).success,
-      false,
+      false
     );
     assert.equal(schema.safeParse({ ...messages, title: "" }).success, false);
     assert.equal(
@@ -142,7 +158,7 @@ describe("fixed translation contract", () => {
         __component: uid,
         translations: [{ key: "title", value: "legacy" }],
       }).success,
-      false,
+      false
     );
   });
 
@@ -153,7 +169,7 @@ describe("fixed translation contract", () => {
         formNameLabel: "Name",
         garbage: "unused",
       }),
-      { "form.name.label": "Name" },
+      { "form.name.label": "Name" }
     );
   });
 });
@@ -174,7 +190,7 @@ describe("legacy translation migration", () => {
           del: async () => {
             rows.set(
               table,
-              rows.get(table)!.filter((row) => row[field] !== value),
+              rows.get(table)!.filter(row => row[field] !== value)
             );
           },
         }),
@@ -187,7 +203,7 @@ describe("legacy translation migration", () => {
             rows.delete(table);
           },
         },
-      },
+      }
     );
     return {
       knex,
@@ -202,7 +218,9 @@ describe("legacy translation migration", () => {
     const { knex, rows, upgraded } = fixture();
     rows.set("translations", [{ key: "common.cancel" }, { key: "garbage" }]);
     rows.set("components_shared_translations", [{ key: "garbage" }]);
-    for (const uid of Object.keys(widgetTranslationKeys)) {
+    for (const uid of Object.keys(widgetTranslationKeys).filter(
+      uid => uid !== "widgets.feedback-widget"
+    )) {
       const name = uid
         .replace("widgets.", "")
         .replace(/-widget$/, "")
@@ -246,6 +264,7 @@ describe("widget translation backfill", () => {
     }> = [];
     const queries: Array<{ locale: string; status: string }> = [];
     const strapi = {
+      ...cmsSchemas,
       documents: () => ({
         findMany: async (params: { locale: string; status: string }) => {
           queries.push(params);
@@ -285,14 +304,14 @@ describe("widget translation backfill", () => {
         ["uk", "published"],
         ["en", "draft"],
         ["en", "published"],
-      ],
+      ]
     );
     assert.equal(writes.length, 6);
     for (const locale of ["uk", "en"] as const) {
       const index = locale === "uk" ? 0 : 3;
       const { title, ...missing } = widgetTranslations(
         "widgets.people-hero-widget",
-        locale,
+        locale
       );
       assert.deepEqual(writes[index], {
         uid: "translations.people-hero",

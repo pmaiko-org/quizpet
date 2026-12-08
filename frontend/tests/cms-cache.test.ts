@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { once } from "node:events";
 import { createServer, type Server } from "node:http";
 import { after, before, describe, it } from "node:test";
 
@@ -26,7 +27,8 @@ before(async () => {
     response.end(JSON.stringify(content));
   });
 
-  await new Promise<void>(resolve => server.listen(0, "127.0.0.1", resolve));
+  server.listen(0, "127.0.0.1");
+  await once(server, "listening");
 
   const address = server.address();
   const port = typeof address === "object" && address ? address.port : 0;

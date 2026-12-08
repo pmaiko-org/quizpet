@@ -36,9 +36,9 @@
           {{ summary }}
         </p>
       </div>
-      <UButton
+      <CmsActionButton
         v-if="allNewsLink"
-        :to="allNewsLink.path"
+        :link="allNewsLink"
         :external="allNewsLink.isExternal"
         trailing
         icon="i-lucide-arrow-up-right"
@@ -48,7 +48,7 @@
         class="rounded-full px-6"
       >
         {{ allNewsLink.label }}
-      </UButton>
+      </CmsActionButton>
     </div>
     <div
       v-if="items.length"

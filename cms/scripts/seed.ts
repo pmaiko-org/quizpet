@@ -6,6 +6,7 @@ import {
   widgetTranslations,
 } from "./seed/translations";
 import type { TLocale } from "./seed/translations";
+import { seedModals } from "./seed/modals";
 import { backfillEditorialBlocks } from "./seed/backfill-editorial";
 import { backfillNewsSlugs, seedEditorial } from "./seed/editorial";
 import { backfillWidgetTranslations } from "./seed/backfill-translations";
@@ -1330,6 +1331,7 @@ const seedGlobal = async (
 
 const clearContent = async (strapi: Core.Strapi) => {
   const contentTypes = [
+    "api::modal.modal",
     "api::global.global",
     "api::redirect.redirect",
     "api::page.page",
@@ -1372,6 +1374,7 @@ export const seed = async (strapi: Core.Strapi) => {
   await seedGlobal(strapi, pageIds);
   await seedEditorial(strapi);
   await backfillNewsSlugs(strapi);
+  await seedModals(strapi);
 };
 
 const main = async () => {

@@ -45,9 +45,9 @@
         <p class="mt-6 max-w-xl text-lg/8 text-slate-400">
           {{ summary }}
         </p>
-        <UButton
+        <CmsActionButton
           v-if="primaryLink"
-          :to="primaryLink.path"
+          :link="primaryLink"
           :external="primaryLink.isExternal"
           trailing
           icon="i-lucide-arrow-up-right"
@@ -55,7 +55,7 @@
           class="mt-9 rounded-full px-7"
         >
           {{ primaryLink.label }}
-        </UButton>
+        </CmsActionButton>
       </div>
       <div
         class="relative mx-auto w-full max-w-md py-8"

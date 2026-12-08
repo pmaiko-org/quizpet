@@ -8,6 +8,14 @@ This is a Docker Compose monorepo with three apps. The product apps have their o
 - **[`backend/CLAUDE.md`](backend/CLAUDE.md)** — NestJS feature layout, DTO naming convention, commands.
 - **`cms/`** — Strapi 5 for editorial content. It uses the `cms` database in the shared PostgreSQL container and must never connect to the NestJS `db` database.
 
+## Project skills
+
+Store all project skills in `.agents/skills/<name>/SKILL.md`, including supporting
+resources and upstream licenses. Codex discovers this directory directly;
+`.claude/skills` links to it. Do not create a separate `.codex/skills` directory or
+duplicate skills in `.claude`. See `README.md` for `make skills-setup`,
+`skills-list`, `skills-add`, `skills-remove`, and `skills-check`.
+
 ## After every task
 
 Always run `make precommit` from the project root before reporting done.

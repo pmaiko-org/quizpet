@@ -117,6 +117,14 @@
         {{ $wt("common.retry") }}
       </UButton>
     </div>
+    <div class="mt-4 flex justify-end">
+      <UButton
+        :loading="applying"
+        @click="emit('apply')"
+      >
+        {{ $wt("filters.apply") }}
+      </UButton>
+    </div>
   </div>
 </template>
 
@@ -135,6 +143,7 @@ const {
   authors,
   hasActiveFilters = false,
   optionsReady = false,
+  applying = false,
   optionsError = null,
 } = defineProps<{
   scope: TSetListScope;
@@ -143,6 +152,7 @@ const {
   authors: ISetAuthorOption[];
   hasActiveFilters?: boolean;
   optionsReady?: boolean;
+  applying?: boolean;
   optionsError?: unknown;
 }>();
 
@@ -159,6 +169,7 @@ const filtersGridClass = computed(() => [
 ]);
 
 const emit = defineEmits<{
+  apply: [];
   clear: [];
   retryOptions: [];
 }>();

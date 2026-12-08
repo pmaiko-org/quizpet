@@ -6,6 +6,14 @@ import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 import {
+  cmsModalCandidatesRequestSchema,
+  cmsPanelRequestSchema,
+  cmsModalRequestSchema,
+  cmsModalResponseSchema,
+  cmsModalCandidatesSchema,
+  cmsPanelResponseSchema,
+  feedbackRequestSchema,
+  feedbackResponseSchema,
   cmsBootstrapRequestSchema,
   cmsBootstrapResponseSchema,
   cmsPageResolveRequestSchema,
@@ -55,6 +63,45 @@ registry.registerPath({
     200: {
       description: "CMS redirects",
       content: { "application/json": { schema: redirectsResponseSchema } },
+    },
+  },
+});
+
+for (const [path, name, schema] of [
+  ["/modals/content", "CmsModalResponse", cmsModalResponseSchema],
+  ["/modals/candidates", "CmsModalCandidates", cmsModalCandidatesSchema],
+  ["/modals/panel", "CmsPanelResponse", cmsPanelResponseSchema],
+] as const)
+  registry.registerPath({
+    method: "get",
+    path,
+    request: {
+      query:
+        path === "/modals/content"
+          ? cmsModalRequestSchema
+          : path === "/modals/panel"
+            ? cmsPanelRequestSchema
+            : cmsModalCandidatesRequestSchema,
+    },
+    responses: {
+      200: {
+        description: name,
+        content: { "application/json": { schema: schema.meta({ id: name }) } },
+      },
+    },
+  });
+registry.registerPath({
+  method: "post",
+  path: "/feedback/submit",
+  request: {
+    body: {
+      content: { "application/json": { schema: feedbackRequestSchema } },
+    },
+  },
+  responses: {
+    200: {
+      description: "Feedback accepted",
+      content: { "application/json": { schema: feedbackResponseSchema } },
     },
   },
 });

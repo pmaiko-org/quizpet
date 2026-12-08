@@ -10,6 +10,17 @@
       "component": "translations.sets-list",
       "repeatable": false,
       "required": true
+    },
+    "instanceKey": {
+      "type": "string",
+      "default": "sets-list",
+      "required": true,
+      "regex": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "filterDisplay": {
+      "type": "component",
+      "component": "shared.modal-display",
+      "repeatable": false
     }
   }
 }

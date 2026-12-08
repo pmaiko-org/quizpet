@@ -1,3 +1,71 @@
+## Shared AI skills (Codex and Claude Code)
+
+All project skills live in `.agents/skills/` and are checked into Git with their
+supporting files and licenses. Codex reads this directory directly;
+`.claude/skills` is a relative symlink to it. There is no separate `.codex/skills`
+copy to keep synchronized. This setup targets local Codex and Claude Code sessions.
+
+After cloning the repository, run from its root (Node.js 22+ and Make required):
+
+```bash
+make skills-setup
+make skills-list
+```
+
+No application dependencies, Docker, account credentials or network downloads
+are needed for these commands. Git normally restores the link automatically;
+setup verifies it and can recreate a missing link or a link checked out as text.
+It refuses to overwrite an existing directory containing skills. On Windows,
+use WSL and clone the repository inside its Linux filesystem.
+
+Manage skills from the project root:
+
+```bash
+make skills-add SOURCE=/path/to/my-skill
+make skills-remove NAME=my-skill
+make skills-check
+```
+
+`SOURCE` is a local directory named after the skill, containing `SKILL.md` and
+any supporting resources. Add copies the entire folder and refuses to overwrite
+an existing skill. Remove deletes that skill for both agents. You can also create,
+edit or delete folders directly in `.agents/skills/`; no synchronization command
+is needed. Restart the agent session if its skill list has not refreshed.
+
+To import a skill from GitHub, download or clone its repository, review the skill,
+then pass its directory to `skills-add`. For example:
+
+```bash
+git clone https://github.com/anthropics/skills.git /tmp/anthropic-skills
+make skills-add SOURCE=/tmp/anthropic-skills/skills/frontend-design
+```
+
+`frontend-design` is already included, so importing it again will be rejected.
+For an update, check out the desired upstream commit in the downloaded repository,
+then replace the vendored folder and review the diff. Keep upstream license files.
+External skills are versioned snapshots: pulling this project never silently
+updates them or runs an installer. Commit additions, edits and deletions together
+with any associated documentation; a colleague receives the same files with Git.
+
+| Skill | Purpose |
+| --- | --- |
+| `designer` | QuizPet UX, layouts, accessibility and UI architecture |
+| `frontend-design` | Anthropic's imported visual-design guidance; keep its license and original files |
+| `code-quality` | Implementation and refactoring within the project architecture |
+| `code-review` | Review correctness, security, architecture and reuse without silently editing code |
+| `update-privacy` | Synchronize privacy disclosures and consent text with verified behavior |
+
+The former `code-reviewer` skill is consolidated into `code-review`.
+Use `designer` for product UX and project constraints, adding `frontend-design`
+when defining a visual direction. Repository rules and the user's brief govern
+implementation; imported aesthetic guidance does not replace them.
+
+Project workflows, including the former `update-privacy` command, are shared skills
+in `.agents/skills/`. Invoke it as `/update-privacy` in Claude Code or
+`$update-privacy` in Codex, followed by a description of what changed. Add future
+shared workflows here instead of `.claude/commands/`. Personal permissions remain
+in the ignored `.claude/settings.local.json`.
+
 ## Storage (Google Drive)
 
 Both the backend and Strapi keep their files on Google Drive, mounted with rclone inside the containers:

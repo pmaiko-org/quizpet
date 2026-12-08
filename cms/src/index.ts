@@ -1,5 +1,7 @@
 import type { Core } from "@strapi/strapi";
 
+import { restoreModalLinks } from "../scripts/seed/restore-modal-links";
+import { configureModalAdmin } from "./utils/modal-admin-configuration";
 import { seed } from "../scripts/seed";
 import { registerContentValidation } from "./utils/cms-validation";
 
@@ -34,7 +36,9 @@ export default {
     registerContentValidation(strapi);
   },
   async bootstrap({ strapi }: { strapi: Core.Strapi }) {
+    await restoreModalLinks(strapi);
     await seed(strapi);
+    await configureModalAdmin(strapi);
 
     let timer: NodeJS.Timeout | undefined;
     const revalidate = () => {
@@ -47,15 +51,12 @@ export default {
       if (timer) clearTimeout(timer);
       timer = setTimeout(async () => {
         try {
-          const response = await fetch(
-            `${appOrigin}/api/_revalidate`,
-            {
-              method: "POST",
-              headers: {
-                "x-revalidate-secret": revalidateSecret,
-              },
+          const response = await fetch(`${appOrigin}/api/_revalidate`, {
+            method: "POST",
+            headers: {
+              "x-revalidate-secret": revalidateSecret,
             },
-          );
+          });
 
           if (!response.ok) {
             throw new Error(`Revalidation returned ${response.status}`);
@@ -69,6 +70,7 @@ export default {
     strapi.db.lifecycles.subscribe({
       models: [
         "api::page.page",
+        "api::modal.modal",
         "api::translation.translation",
         "api::redirect.redirect",
         "api::global.global",
@@ -80,5 +82,6 @@ export default {
       afterUpdate: revalidate,
       afterDelete: revalidate,
     });
+    revalidate();
   },
 };

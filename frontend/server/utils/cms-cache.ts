@@ -11,7 +11,7 @@ import type {
 import { CMS_PREVIEW_TOKEN_HEADER } from "./cms-preview";
 
 const VERSION_KEY = "cms:content:version";
-const CACHE_SCHEMA_VERSION = "5";
+const CACHE_SCHEMA_VERSION = "9";
 const CACHE_TTL_SECONDS = 60 * 60;
 const MEMORY_CACHE_LIMIT = 256;
 const REDIS_COOLDOWN_MS = 30_000;
@@ -180,6 +180,7 @@ const cached = async <T>(
   config: TCmsRuntimeConfig,
   baseKey: string,
   load: () => Promise<T>,
+  allowStale = true,
 ): Promise<T> => {
   for (let attempt = 0; attempt < 2; attempt += 1) {
     const version = await getVersion(config);
@@ -215,7 +216,7 @@ const cached = async <T>(
     } catch (error) {
       const stale = staleCache.get(baseKey) as T | undefined;
 
-      if (stale) {
+      if (stale && allowStale) {
         console.warn(
           `Strapi unavailable, using stale CMS snapshot for ${baseKey}`,
           error,
@@ -296,6 +297,7 @@ export const revalidateCms = async (
   const redis = await useRedis(config);
 
   memoryCache.clear();
+  staleCache.clear();
 
   if (redis) {
     try {
@@ -308,3 +310,18 @@ export const revalidateCms = async (
 
   return LOCAL_VERSION;
 };
+
+export const getCmsResource = <T>(
+  config: TCmsRuntimeConfig,
+  path: string,
+  query: Record<string, string>,
+  token?: string,
+): Promise<T> =>
+  token
+    ? fetchCms<T>(config, path, query, token)
+    : cached<T>(
+        config,
+        `${path}:${JSON.stringify(query)}`,
+        () => fetchCms<T>(config, path, query),
+        false,
+      );

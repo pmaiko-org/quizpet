@@ -24,8 +24,36 @@ export interface SharedLink extends Struct.ComponentSchema {
       Schema.Attribute.CustomField<"global::icon">;
     isExternal: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     label: Schema.Attribute.String & Schema.Attribute.Required;
+    modal: Schema.Attribute.Relation<"manyToOne", "api::modal.modal">;
     page: Schema.Attribute.Relation<"oneToOne", "api::page.page">;
     url: Schema.Attribute.String;
+  };
+}
+
+export interface SharedModalDisplay extends Struct.ComponentSchema {
+  collectionName: "components_shared_modal_displays";
+  info: {
+    displayName: "Modal Display";
+  };
+  attributes: {
+    desktopAnimation: Schema.Attribute.Enumeration<
+      ["none", "fade", "slide-up", "slide-down", "slide-left", "slide-right"]
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<"fade">;
+    desktopSize: Schema.Attribute.Enumeration<
+      ["sm", "md", "lg", "fullscreen"]
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<"md">;
+    mobileAnimation: Schema.Attribute.Enumeration<
+      ["none", "fade", "slide-up", "slide-down", "slide-left", "slide-right"]
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<"slide-up">;
+    mobileSize: Schema.Attribute.Enumeration<["sm", "md", "lg", "fullscreen"]> &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<"fullscreen">;
   };
 }
 
@@ -89,6 +117,11 @@ export interface TranslationsCommon extends Struct.ComponentSchema {
     landing: Schema.Attribute.Text & Schema.Attribute.Required;
     logout: Schema.Attribute.Text & Schema.Attribute.Required;
     menu: Schema.Attribute.Text & Schema.Attribute.Required;
+    modalClose: Schema.Attribute.Text & Schema.Attribute.Required;
+    modalDescription: Schema.Attribute.Text & Schema.Attribute.Required;
+    modalError: Schema.Attribute.Text & Schema.Attribute.Required;
+    modalLoading: Schema.Attribute.Text & Schema.Attribute.Required;
+    modalRetry: Schema.Attribute.Text & Schema.Attribute.Required;
     newSet: Schema.Attribute.Text & Schema.Attribute.Required;
     openSidebar: Schema.Attribute.Text & Schema.Attribute.Required;
     people: Schema.Attribute.Text & Schema.Attribute.Required;
@@ -193,6 +226,24 @@ export interface TranslationsCreateSet extends Struct.ComponentSchema {
     toastSaveError: Schema.Attribute.Text & Schema.Attribute.Required;
     toastUpdated: Schema.Attribute.Text & Schema.Attribute.Required;
     toastValidationError: Schema.Attribute.Text & Schema.Attribute.Required;
+  };
+}
+
+export interface TranslationsFeedback extends Struct.ComponentSchema {
+  collectionName: "components_translations_feedback";
+  info: {
+    displayName: "Feedback Translations";
+  };
+  attributes: {
+    discard: Schema.Attribute.Text & Schema.Attribute.Required;
+    email: Schema.Attribute.Text & Schema.Attribute.Required;
+    error: Schema.Attribute.Text & Schema.Attribute.Required;
+    invalid: Schema.Attribute.Text & Schema.Attribute.Required;
+    message: Schema.Attribute.Text & Schema.Attribute.Required;
+    name: Schema.Attribute.Text & Schema.Attribute.Required;
+    sending: Schema.Attribute.Text & Schema.Attribute.Required;
+    submit: Schema.Attribute.Text & Schema.Attribute.Required;
+    success: Schema.Attribute.Text & Schema.Attribute.Required;
   };
 }
 
@@ -608,6 +659,7 @@ export interface TranslationsSetsList extends Struct.ComponentSchema {
     filtersAllAuthors: Schema.Attribute.Text & Schema.Attribute.Required;
     filtersAllLevels: Schema.Attribute.Text & Schema.Attribute.Required;
     filtersAllTopics: Schema.Attribute.Text & Schema.Attribute.Required;
+    filtersApply: Schema.Attribute.Text & Schema.Attribute.Required;
     filtersAuthor: Schema.Attribute.Text & Schema.Attribute.Required;
     filtersAuthorSearch: Schema.Attribute.Text & Schema.Attribute.Required;
     filtersClear: Schema.Attribute.Text & Schema.Attribute.Required;
@@ -658,6 +710,7 @@ export interface WidgetsCalloutWidget extends Struct.ComponentSchema {
   };
   attributes: {
     body: Schema.Attribute.Blocks & Schema.Attribute.Required;
+    feedbackLink: Schema.Attribute.Component<"shared.link", false>;
     icon: Schema.Attribute.String &
       Schema.Attribute.CustomField<"global::icon">;
     primaryLink: Schema.Attribute.Component<"shared.link", false>;
@@ -703,6 +756,17 @@ export interface WidgetsFeatureGridWidget extends Struct.ComponentSchema {
   };
 }
 
+export interface WidgetsFeedbackWidget extends Struct.ComponentSchema {
+  collectionName: "components_widgets_feedback_widgets";
+  info: {
+    displayName: "Feedback Widget";
+  };
+  attributes: {
+    translations: Schema.Attribute.Component<"translations.feedback", false> &
+      Schema.Attribute.Required;
+  };
+}
+
 export interface WidgetsHeadingWidget extends Struct.ComponentSchema {
   collectionName: "components_widgets_heading_widgets";
   info: {
@@ -725,6 +789,7 @@ export interface WidgetsHeroWidget extends Struct.ComponentSchema {
   };
   attributes: {
     eyebrow: Schema.Attribute.String;
+    feedbackLink: Schema.Attribute.Component<"shared.link", false>;
     imageAlt: Schema.Attribute.String & Schema.Attribute.Required;
     imageUrl: Schema.Attribute.String & Schema.Attribute.Required;
     primaryLink: Schema.Attribute.Component<"shared.link", false>;
@@ -919,6 +984,10 @@ export interface WidgetsSetsListWidget extends Struct.ComponentSchema {
     displayName: "Sets List Widget";
   };
   attributes: {
+    filterDisplay: Schema.Attribute.Component<"shared.modal-display", false>;
+    instanceKey: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<"sets-list">;
     translations: Schema.Attribute.Component<"translations.sets-list", false> &
       Schema.Attribute.Required;
   };
@@ -983,10 +1052,12 @@ declare module "@strapi/types" {
     export interface ComponentSchemas {
       "shared.feature-item": SharedFeatureItem;
       "shared.link": SharedLink;
+      "shared.modal-display": SharedModalDisplay;
       "shared.seo": SharedSeo;
       "shared.slide-item": SharedSlideItem;
       "translations.common": TranslationsCommon;
       "translations.create-set": TranslationsCreateSet;
+      "translations.feedback": TranslationsFeedback;
       "translations.file-picker": TranslationsFilePicker;
       "translations.home": TranslationsHome;
       "translations.landing": TranslationsLanding;
@@ -1002,6 +1073,7 @@ declare module "@strapi/types" {
       "widgets.callout-widget": WidgetsCalloutWidget;
       "widgets.create-set-widget": WidgetsCreateSetWidget;
       "widgets.feature-grid-widget": WidgetsFeatureGridWidget;
+      "widgets.feedback-widget": WidgetsFeedbackWidget;
       "widgets.heading-widget": WidgetsHeadingWidget;
       "widgets.hero-widget": WidgetsHeroWidget;
       "widgets.home-widget": WidgetsHomeWidget;

@@ -1,0 +1,56 @@
+{
+  "collectionName": "components_shared_modal_displays",
+  "info": {
+    "displayName": "Modal Display"
+  },
+  "attributes": {
+    "desktopSize": {
+      "type": "enumeration",
+      "enum": [
+        "sm",
+        "md",
+        "lg",
+        "fullscreen"
+      ],
+      "default": "md",
+      "required": true
+    },
+    "mobileSize": {
+      "type": "enumeration",
+      "enum": [
+        "sm",
+        "md",
+        "lg",
+        "fullscreen"
+      ],
+      "default": "fullscreen",
+      "required": true
+    },
+    "desktopAnimation": {
+      "type": "enumeration",
+      "enum": [
+        "none",
+        "fade",
+        "slide-up",
+        "slide-down",
+        "slide-left",
+        "slide-right"
+      ],
+      "default": "fade",
+      "required": true
+    },
+    "mobileAnimation": {
+      "type": "enumeration",
+      "enum": [
+        "none",
+        "fade",
+        "slide-up",
+        "slide-down",
+        "slide-left",
+        "slide-right"
+      ],
+      "default": "slide-up",
+      "required": true
+    }
+  }
+}

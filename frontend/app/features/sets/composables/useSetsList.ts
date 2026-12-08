@@ -40,6 +40,8 @@ export const useSetsList = (currentUserEmail?: Ref<string | undefined>) => {
     filterOptionsReady,
     filterOptionsError,
     refreshFilterOptions,
+    cancelFilterOptions,
+    applyFilters,
   } = useSetFilters(activeScope);
 
   const hasRequestedFilters = computed(() => {
@@ -226,6 +228,8 @@ export const useSetsList = (currentUserEmail?: Ref<string | undefined>) => {
     filterOptionsReady,
     filterOptionsError,
     refreshFilterOptions,
+    cancelFilterOptions,
+    applyFilters,
     stats,
     summaryText,
     canDelete,

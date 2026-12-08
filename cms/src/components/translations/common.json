@@ -124,6 +124,26 @@
     "profileLoading": {
       "type": "text",
       "required": true
+    },
+    "modalLoading": {
+      "type": "text",
+      "required": true
+    },
+    "modalDescription": {
+      "type": "text",
+      "required": true
+    },
+    "modalClose": {
+      "type": "text",
+      "required": true
+    },
+    "modalError": {
+      "type": "text",
+      "required": true
+    },
+    "modalRetry": {
+      "type": "text",
+      "required": true
     }
   }
 }

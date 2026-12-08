@@ -17,7 +17,7 @@ type TDocumentContext = {
 
 const pathParams = (path: string) =>
   new Set(
-    [...path.matchAll(/:([A-Za-z][A-Za-z0-9]*)/g)].map((match) => match[1]!),
+    [...path.matchAll(/:([A-Za-z][A-Za-z0-9]*)/g)].map(match => match[1]!)
   );
 
 export const pageContractErrors = (page: {
@@ -31,7 +31,7 @@ export const pageContractErrors = (page: {
 
   const own = pathParams(page.path);
   const missing = [...pathParams(page.parentPath)].filter(
-    (name) => !own.has(name),
+    name => !own.has(name)
   );
 
   return missing.length
@@ -42,6 +42,16 @@ export const pageContractErrors = (page: {
 };
 
 const validatePage = async (strapi: Core.Strapi, ctx: TDocumentContext) => {
+  const blocks = ctx.params.data?.blocks;
+  if (Array.isArray(blocks)) {
+    const keys = blocks
+      .filter(block => block.__component === "widgets.sets-list-widget")
+      .map(block => block.instanceKey ?? "sets-list");
+    if (new Set(keys).size !== keys.length)
+      throw new errors.ApplicationError(
+        "Widget instance keys must be unique on a page"
+      );
+  }
   const path = ctx.params.data?.path;
 
   if (typeof path !== "string" || !ctx.params.locale) {
@@ -56,19 +66,19 @@ const validatePage = async (strapi: Core.Strapi, ctx: TDocumentContext) => {
   })) as unknown as { documentId: string; routeName: string }[];
 
   const clash = siblings.find(
-    (item) => item.documentId !== ctx.params.documentId,
+    item => item.documentId !== ctx.params.documentId
   );
 
   if (clash) {
     throw new errors.ApplicationError(
-      `Path "${path}" is already used by page "${clash.routeName}" in locale ${ctx.params.locale}`,
+      `Path "${path}" is already used by page "${clash.routeName}" in locale ${ctx.params.locale}`
     );
   }
 };
 
 export const redirectChainError = (
   links: Map<string, string>,
-  start: string,
+  start: string
 ): string | null => {
   const chain = [start];
   let current = start;
@@ -106,9 +116,7 @@ const validateRedirect = async (strapi: Core.Strapi, ctx: TDocumentContext) => {
   }
 
   if (from === to) {
-    throw new errors.ApplicationError(
-      `Redirect "${from}" points to itself`,
-    );
+    throw new errors.ApplicationError(`Redirect "${from}" points to itself`);
   }
 
   const all = (await strapi.documents(REDIRECT_UID).findMany({
@@ -118,8 +126,8 @@ const validateRedirect = async (strapi: Core.Strapi, ctx: TDocumentContext) => {
 
   const links = new Map(
     all
-      .filter((item) => item.documentId !== ctx.params.documentId)
-      .map((item) => [item.from, item.to] as const),
+      .filter(item => item.documentId !== ctx.params.documentId)
+      .map(item => [item.from, item.to] as const)
   );
   links.set(from, to);
 
@@ -137,6 +145,23 @@ export const registerContentValidation = (strapi: Core.Strapi) => {
     if (ctx.action === "create" || ctx.action === "update") {
       if (ctx.uid === PAGE_UID) {
         await validatePage(strapi, ctx);
+      }
+      if (
+        ctx.uid === "api::modal.modal" &&
+        typeof ctx.params.data?.key === "string"
+      ) {
+        const matches = await strapi
+          .documents("api::modal.modal")
+          .findMany({
+            locale: ctx.params.locale,
+            status: "draft",
+            filters: { key: ctx.params.data.key },
+            fields: ["key"],
+          });
+        if (matches.some(item => item.documentId !== ctx.params.documentId))
+          throw new errors.ApplicationError(
+            "Modal key is already used in this locale"
+          );
       }
       if (ctx.uid === REDIRECT_UID) {
         await validateRedirect(strapi, ctx);

@@ -58,29 +58,23 @@
           {{ summary }}
         </p>
         <div
-          v-if="primaryLink || secondaryLink"
+          v-if="primaryLink || secondaryLink || feedbackLink"
           class="
             mt-9 flex flex-col gap-3
             sm:flex-row
           "
         >
-          <UButton
+          <CmsActionButton
             v-if="primaryLink"
-            :to="primaryLink.path"
-            :target="primaryLink.isExternal ? '_blank' : undefined"
-            :rel="primaryLink.isExternal ? 'noopener noreferrer' : undefined"
-            :icon="primaryLink.icon ?? undefined"
+            :link="primaryLink"
             size="xl"
             class="justify-center"
           >
             {{ primaryLink.label }}
-          </UButton>
-          <UButton
+          </CmsActionButton>
+          <CmsActionButton
             v-if="secondaryLink"
-            :to="secondaryLink.path"
-            :target="secondaryLink.isExternal ? '_blank' : undefined"
-            :rel="secondaryLink.isExternal ? 'noopener noreferrer' : undefined"
-            :icon="secondaryLink.icon ?? undefined"
+            :link="secondaryLink"
             size="xl"
             color="neutral"
             variant="soft"
@@ -90,7 +84,13 @@
             "
           >
             {{ secondaryLink.label }}
-          </UButton>
+          </CmsActionButton>
+          <CmsActionButton
+            v-if="feedbackLink"
+            :link="feedbackLink"
+            color="neutral"
+            variant="outline"
+          />
         </div>
       </div>
     </UContainer>
@@ -108,6 +108,7 @@ const {
   imageAlt,
   primaryLink,
   secondaryLink,
+  feedbackLink,
 } = defineProps<{
   eyebrow?: string | null;
   title: string;
@@ -116,5 +117,6 @@ const {
   imageAlt: string;
   primaryLink?: TCmsLink | null;
   secondaryLink?: TCmsLink | null;
+  feedbackLink?: TCmsLink | null;
 }>();
 </script>

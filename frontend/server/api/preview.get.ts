@@ -23,8 +23,13 @@ export default defineEventHandler(async (event) => {
 
   const locales = await getCmsLocales(useRuntimeConfig(event));
 
+  const modal = getQuery(event).modal;
+  const suffix
+    = typeof modal === "string" && /^cms:[a-z0-9]+(?:-[a-z0-9]+)*$/.test(modal)
+      ? `?modal=${encodeURIComponent(modal)}`
+      : "";
   return sendRedirect(
     event,
-    localizeCmsPath(locales, payload.path, payload.locale),
+    localizeCmsPath(locales, payload.path, payload.locale) + suffix,
   );
 });

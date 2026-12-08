@@ -33,6 +33,7 @@ test("seed clears only CMS content across all locales before seeding", async () 
     assert.deepEqual(
       deleted,
       [
+        "api::modal.modal",
         "api::global.global",
         "api::redirect.redirect",
         "api::page.page",

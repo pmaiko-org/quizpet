@@ -7,55 +7,73 @@ const widgetsRoot = resolve(cmsRoot, "src/components/widgets");
 const pageSchema = JSON.parse(
   readFileSync(
     resolve(cmsRoot, "src/api/page/content-types/page/schema.json"),
-    "utf8",
-  ),
+    "utf8"
+  )
 );
 const contract = readFileSync(resolve(cmsRoot, "src/contracts/cms.ts"), "utf8");
 const registry = readFileSync(
   resolve(projectRoot, "frontend/app/features/cms/registry/widgetRegistry.ts"),
-  "utf8",
+  "utf8"
 );
-const seed = readFileSync(resolve(cmsRoot, "scripts/seed.ts"), "utf8");
+const modalRegistry = readFileSync(
+  resolve(
+    projectRoot,
+    "frontend/app/features/cms/registry/modalWidgetRegistry.ts"
+  ),
+  "utf8"
+);
+const seed =
+  readFileSync(resolve(cmsRoot, "scripts/seed.ts"), "utf8") +
+  readFileSync(resolve(cmsRoot, "scripts/seed/modals.ts"), "utf8");
 
-const schemaFiles = readdirSync(widgetsRoot).filter((file) =>
-  file.endsWith(".json"),
+const schemaFiles = readdirSync(widgetsRoot).filter(file =>
+  file.endsWith(".json")
 );
 const schemaUids = new Set(
-  schemaFiles.map((file) => `widgets.${file.slice(0, -5)}`),
+  schemaFiles.map(file => `widgets.${file.slice(0, -5)}`)
 );
-const allowedUids = new Set(pageSchema.attributes.blocks.components);
+const modalSchema = JSON.parse(
+  readFileSync(
+    resolve(cmsRoot, "src/api/modal/content-types/modal/schema.json"),
+    "utf8"
+  )
+);
+const allowedUids = new Set([
+  ...pageSchema.attributes.blocks.components,
+  ...modalSchema.attributes.blocks.components,
+]);
 const contractUids = new Set(
   [...contract.matchAll(/z\.literal\("(widgets\.[a-z0-9-]+-widget)"\)/g)].map(
-    (match) => match[1],
-  ),
+    match => match[1]
+  )
 );
 const registryRoot = resolve(projectRoot, "frontend/app/features/cms/registry");
 const registryWidgets = new Map(
   [
-    ...registry.matchAll(
-      /"(widgets\.[a-z0-9-]+-widget)": widget\(\s*\(\) => import\("([^"]+)"\)/g,
+    ...(registry + modalRegistry).matchAll(
+      /"(widgets\.[a-z0-9-]+-widget)": widget\(\s*\(\) => import\("([^"]+)"\)/g
     ),
   ].map(([, uid, path]) => [
     uid,
     path.startsWith("~/")
       ? resolve(projectRoot, "frontend/app", path.slice(2))
       : resolve(registryRoot, path),
-  ]),
+  ])
 );
 const registryUids = new Set(registryWidgets.keys());
 const seedUids = new Set([
   ...[...seed.matchAll(/__component: "(widgets\.[a-z0-9-]+-widget)"/g)].map(
-    (match) => match[1],
+    match => match[1]
   ),
   ...[...seed.matchAll(/functionalBlock\("([a-z0-9-]+)"\)/g)].map(
-    (match) => `widgets.${match[1]}-widget`,
+    match => `widgets.${match[1]}-widget`
   ),
 ]);
 
 const failures = [];
 const compare = (label, actual) => {
-  const missing = [...schemaUids].filter((uid) => !actual.has(uid));
-  const extra = [...actual].filter((uid) => !schemaUids.has(uid));
+  const missing = [...schemaUids].filter(uid => !actual.has(uid));
+  const extra = [...actual].filter(uid => !schemaUids.has(uid));
   if (missing.length || extra.length) {
     failures.push(`${label}: missing [${missing}], extra [${extra}]`);
   }
@@ -73,7 +91,7 @@ for (const file of schemaFiles) {
   const words = apiId
     .replace(/-widget$/, "")
     .split("-")
-    .map((word) => word[0].toUpperCase() + word.slice(1))
+    .map(word => word[0].toUpperCase() + word.slice(1))
     .join(" ");
   const expectedDisplayName = `${words} Widget`;
 
@@ -82,12 +100,12 @@ for (const file of schemaFiles) {
   }
   if (schema.info.displayName !== expectedDisplayName) {
     failures.push(
-      `${uid}: displayName must be ${expectedDisplayName}, got ${schema.info.displayName}`,
+      `${uid}: displayName must be ${expectedDisplayName}, got ${schema.info.displayName}`
     );
   }
   if (!registryWidgets.has(uid) || !existsSync(registryWidgets.get(uid))) {
     failures.push(
-      `${uid}: Vue component referenced by the registry is missing`,
+      `${uid}: Vue component referenced by the registry is missing`
     );
   }
   if (
@@ -97,7 +115,7 @@ for (const file of schemaFiles) {
       schema.attributes.translations.repeatable !== false)
   ) {
     failures.push(
-      `${uid}: functional widget must own fixed non-repeatable translations`,
+      `${uid}: functional widget must own fixed non-repeatable translations`
     );
   }
 }

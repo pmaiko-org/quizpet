@@ -153,6 +153,10 @@
       "type": "text",
       "required": true
     },
+    "filtersApply": {
+      "type": "text",
+      "required": true
+    },
     "filtersClear": {
       "type": "text",
       "required": true

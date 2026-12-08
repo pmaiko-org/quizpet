@@ -1,0 +1,45 @@
+{
+  "kind": "collectionType",
+  "collectionName": "feedback_submissions",
+  "info": {
+    "singularName": "feedback",
+    "pluralName": "feedbacks",
+    "displayName": "Feedback"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "submissionId": {
+      "type": "string",
+      "required": true,
+      "unique": true,
+      "private": true
+    },
+    "name": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "email": {
+      "type": "email",
+      "required": true,
+      "maxLength": 254
+    },
+    "message": {
+      "type": "text",
+      "required": true,
+      "maxLength": 5000
+    },
+    "locale": {
+      "type": "string"
+    },
+    "sourcePath": {
+      "type": "string",
+      "maxLength": 512
+    },
+    "senderHash": {
+      "type": "string",
+      "private": true
+    }
+  }
+}

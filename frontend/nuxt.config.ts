@@ -82,6 +82,32 @@ export default defineNuxtConfig({
     inlineStyles: true,
   },
   compatibilityDate: "2025-07-15",
+  hooks: {
+    "build:manifest"(manifest) {
+      const visited = new Set<string>();
+      const disablePrefetch = (id: string) => {
+        const resource = manifest[id];
+        if (!resource || visited.has(id)) return;
+        visited.add(id);
+        resource.prefetch = false;
+        for (const dependency of [
+          ...(resource.imports ?? []),
+          ...(resource.css ?? []),
+          ...(resource.assets ?? []),
+        ])
+          disablePrefetch(dependency);
+      };
+      for (const id of Object.keys(manifest)) {
+        if (
+          /\/(?:TheModalHost\.client|ModalBlocks|SetsFiltersPanel|FeedbackWidget)\.vue$/.test(
+            id,
+          )
+        ) {
+          disablePrefetch(id);
+        }
+      }
+    },
+  },
   eslint: {
     config: {
       stylistic: {

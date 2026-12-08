@@ -35,6 +35,11 @@
     "secondaryLink": {
       "type": "component",
       "component": "shared.link"
+    },
+    "feedbackLink": {
+      "type": "component",
+      "component": "shared.link",
+      "repeatable": false
     }
   }
 }
