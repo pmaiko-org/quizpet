@@ -43,6 +43,11 @@
       </p>
 
       <div class="mt-8 space-y-4">
+        <UAlert
+          v-if="googleLoginError"
+          color="error"
+          :title="googleLoginError"
+        />
         <a
           :href="googleLoginUrl"
           class="
@@ -210,11 +215,25 @@
 </template>
 
 <script setup lang="ts">
+const route = useRoute();
 const routes = usePageRoutes();
-const googleLoginUrl = computed(
-  () =>
-    `/backend/auth/google?returnTo=${encodeURIComponent(routes.resolve("login"))}`,
-);
+const { t: $wt } = useCmsWidgetI18n();
+const googleLoginError = computed(() => {
+  switch (route.query.error) {
+    case "google_auth_failed":
+      return $wt("googleAuthFailed");
+    case "google_auth_state_invalid":
+      return $wt("googleStateInvalid");
+    default:
+      return undefined;
+  }
+});
+const googleLoginUrl = computed(() => {
+  const returnTo = routes.resolve("login");
+  const state = new URLSearchParams({ returnTo });
+  const query = new URLSearchParams({ state: state.toString() });
+  return `/backend/auth/google?${query}`;
+});
 const { bootstrap } = useCmsBootstrap();
 const githubUrl = computed(
   () =>
@@ -226,5 +245,4 @@ const telegramUrl = computed(
     bootstrap.value?.global.socialLinks.find(link => link.label === "Telegram")
       ?.path ?? "",
 );
-const { t: $wt } = useCmsWidgetI18n();
 </script>

@@ -392,6 +392,8 @@ export interface TranslationsLogin extends Struct.ComponentSchema {
     eyebrow: Schema.Attribute.Text & Schema.Attribute.Required;
     githubAria: Schema.Attribute.Text & Schema.Attribute.Required;
     google: Schema.Attribute.Text & Schema.Attribute.Required;
+    googleAuthFailed: Schema.Attribute.Text & Schema.Attribute.Required;
+    googleStateInvalid: Schema.Attribute.Text & Schema.Attribute.Required;
     metricLive: Schema.Attribute.Text & Schema.Attribute.Required;
     metricQuizzes: Schema.Attribute.Text & Schema.Attribute.Required;
     metricSync: Schema.Attribute.Text & Schema.Attribute.Required;

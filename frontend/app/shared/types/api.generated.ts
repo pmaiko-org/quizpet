@@ -575,7 +575,9 @@ export type $defs = Record<string, never>;
 export interface operations {
   AuthController_googleStart: {
     parameters: {
-      query?: never;
+      query: {
+        state: string;
+      };
       header?: never;
       path?: never;
       cookie?: never;

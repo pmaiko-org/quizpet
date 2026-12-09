@@ -64,7 +64,7 @@ describe("AuthController OAuth redirect", () => {
       { create: jest.fn().mockResolvedValue("handoff-code") } as never,
     );
     const response = {
-      locals: { oauthReturnTo: path },
+      locals: { oauthState: { returnTo: path } },
       cookie: jest.fn(),
       clearCookie: jest.fn(),
       redirect: jest.fn(),

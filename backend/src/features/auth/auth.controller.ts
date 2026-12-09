@@ -9,13 +9,14 @@ import {
   Param,
   ParseUUIDPipe,
   Post,
+  Query,
   Req,
   Res,
   UnauthorizedException,
   UseFilters,
   UseGuards,
 } from "@nestjs/common";
-import { ApiExtraModels } from "@nestjs/swagger";
+import { ApiExtraModels, ApiQuery } from "@nestjs/swagger";
 import type { CookieOptions, Request, Response } from "express";
 import { SuccessResponseDto } from "../../common/dto/success.response.dto";
 import { UserResponseDto } from "../users/dto/user.response.dto";
@@ -34,12 +35,16 @@ import { OAuthHandoffDto } from "./dto/oauth-handoff.dto";
 import { SessionResponseDto } from "./dto/session.response.dto";
 import { GoogleOAuthExceptionFilter } from "./oauth/google-oauth-exception.filter";
 import { GoogleOAuthGuard } from "./oauth/google-oauth.guard";
-import { GoogleOAuthStateService } from "./oauth/google-oauth-state.service";
+import {
+  GOOGLE_OAUTH_STATE_TTL_MS,
+  GoogleOAuthStateService,
+} from "./oauth/google-oauth-state.service";
 import { OAuthHandoffService } from "./oauth/oauth-handoff.service";
 import type {
   IAuthenticatedRequest,
   IGoogleAuthRequest,
 } from "./interfaces/authenticated-request.interface";
+import type { TGoogleOAuthResponse } from "./interfaces/google-oauth-response.interface";
 import { JwtAuthGuard } from "./security/jwt-auth.guard";
 import type { ISessionTokens } from "./session/interfaces/session-tokens.interface";
 import { SessionService } from "./session/session.service";
@@ -60,17 +65,20 @@ export class AuthController {
   ) {}
 
   @Get("google")
-  async googleStart(@Req() request: Request, @Res() response: Response) {
-    const state = await this.googleStateService.create(request.query.returnTo);
-    response.cookie(OAUTH_STATE_COOKIE, state, {
+  @ApiQuery({ name: "state", type: String, example: "returnTo=%2Fen%2Flogin" })
+  async googleStart(
+    @Query("state") stateInput: unknown,
+    @Res() response: Response,
+  ) {
+    const stateId = await this.googleStateService.create(stateInput);
+    response.cookie(OAUTH_STATE_COOKIE, stateId, {
       ...this.baseCookieOptions(),
       httpOnly: true,
-      maxAge: 10 * 60 * 1000,
+      maxAge: GOOGLE_OAUTH_STATE_TTL_MS,
       path: "/backend/auth/google",
     });
-    return response.redirect(
-      `/backend/auth/google/authorize?state=${encodeURIComponent(state)}`,
-    );
+    const query = new URLSearchParams({ state: stateId });
+    return response.redirect(`/backend/auth/google/authorize?${query}`);
   }
 
   @Get("google/authorize")
@@ -82,8 +90,12 @@ export class AuthController {
   @UseFilters(GoogleOAuthExceptionFilter)
   async googleCallback(
     @Req() request: IGoogleAuthRequest,
-    @Res() response: Response,
+    @Res() response: TGoogleOAuthResponse,
   ) {
+    const oauthState = response.locals.oauthState;
+    if (!oauthState) throw new UnauthorizedException("Invalid OAuth state");
+    const { returnTo } = oauthState;
+
     const tokens = await this.sessionService.create(
       request.user,
       request,
@@ -106,7 +118,7 @@ export class AuthController {
       path: "/backend/auth/google",
     });
     return response.redirect(
-      `${response.locals.oauthReturnTo ?? "/login"}?handoff=${encodeURIComponent(handoffCode)}`,
+      `${returnTo}?handoff=${encodeURIComponent(handoffCode)}`,
     );
   }
 

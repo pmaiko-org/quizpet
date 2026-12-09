@@ -324,6 +324,8 @@ export const widgetTranslationValues: TWidgetTranslationValues = {
       description:
         "Авторизуйся через Google, щоб зберегти прогрес, результати та персональні добірки квізів на будь-якому пристрої.",
       google: "Продовжити з Google",
+      googleAuthFailed: "Не вдалося увійти через Google. Спробуйте ще раз.",
+      googleStateInvalid: "Сеанс входу завершився. Спробуйте увійти ще раз.",
       secure: "Без паролів. Безпечний вхід через Google.",
       "agreement.prefix":
         "Реєструючись або продовжуючи через Google, ви підтверджуєте, що ознайомилися з",
@@ -345,6 +347,8 @@ export const widgetTranslationValues: TWidgetTranslationValues = {
       description:
         "Sign in with Google to keep your progress, results, and personal quiz collections on every device.",
       google: "Continue with Google",
+      googleAuthFailed: "Couldn’t sign in with Google. Please try again.",
+      googleStateInvalid: "Your sign-in session expired. Please try signing in again.",
       secure: "No passwords. Secure sign-in with Google.",
       "agreement.prefix":
         "By registering or continuing with Google, you confirm that you have read the",

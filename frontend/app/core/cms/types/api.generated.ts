@@ -711,6 +711,8 @@ export interface components {
                 title: string;
                 description: string;
                 google: string;
+                googleAuthFailed: string;
+                googleStateInvalid: string;
                 secure: string;
                 "agreement.prefix": string;
                 "agreement.link": string;

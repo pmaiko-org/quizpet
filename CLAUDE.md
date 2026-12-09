@@ -22,6 +22,10 @@ Always run `make precommit` from the project root before reporting done.
 It runs type-check, format, and lint for backend and frontend, then type-checks the CMS.
 Fix all errors before replying.
 
+## Data format changes
+
+When changing a data format, trace the full flow from input to the last consumer. Verify what gets written to storage, what reads return, and what callers receive. Check how the change handles existing records and verify the affected flow with tests. Before reporting completion, compare the final diff against the requested behavior.
+
 ## Commands (from project root)
 
 | Command | Description |
@@ -70,6 +74,10 @@ enum ApprovalStatus {
   REJECTED = 'rejected',
 }
 ```
+
+## Array length checks
+
+For a non-empty array check, use `if (items.length)` instead of `if (items.length > 0)`.
 
 ## Code comments
 

@@ -1910,6 +1910,14 @@
                               "type": "string",
                               "minLength": 1
                             },
+                            "googleAuthFailed": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "googleStateInvalid": {
+                              "type": "string",
+                              "minLength": 1
+                            },
                             "secure": {
                               "type": "string",
                               "minLength": 1
@@ -1960,6 +1968,8 @@
                             "title",
                             "description",
                             "google",
+                            "googleAuthFailed",
+                            "googleStateInvalid",
                             "secure",
                             "agreement.prefix",
                             "agreement.link",

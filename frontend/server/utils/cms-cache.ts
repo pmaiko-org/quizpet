@@ -11,7 +11,7 @@ import type {
 import { CMS_PREVIEW_TOKEN_HEADER } from "./cms-preview";
 
 const VERSION_KEY = "cms:content:version";
-const CACHE_SCHEMA_VERSION = "9";
+const CACHE_SCHEMA_VERSION = "10";
 const CACHE_TTL_SECONDS = 60 * 60;
 const MEMORY_CACHE_LIMIT = 256;
 const REDIS_COOLDOWN_MS = 30_000;

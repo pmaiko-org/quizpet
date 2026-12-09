@@ -92,6 +92,8 @@
       "title",
       "description",
       "google",
+      "googleAuthFailed",
+      "googleStateInvalid",
       "secure",
       "agreement.prefix",
       "agreement.link",
