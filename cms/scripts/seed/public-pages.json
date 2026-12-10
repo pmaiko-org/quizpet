@@ -1,0 +1,28 @@
+{
+  "en": {
+    "title": "Study with QuizPet flashcards",
+    "summary": "Create sets of questions and answers, review them in Learn, and pair terms with definitions in Match. When you sign in, QuizPet uses your Google account ID and email to find your sets and your name and photo to create your profile.",
+    "policy": [
+      "QuizPet is a flashcard app. When you choose Sign in with Google, Google sends us your account ID, email address, name and profile picture, if available. We use the ID and email to find or create your QuizPet account and associate it with your study materials. We copy the name and picture to your profile. Google handles your password. QuizPet does not retain Google access or refresh tokens.",
+      "Your name, email address and avatar are available through the public member directory API. Anyone can retrieve them without signing in. Your Google account ID is used internally. QuizPet does not sell your Google account data or use it to train AI models or generate images.",
+      "QuizPet stores account records and flashcard sets in its database. Profile images and database backups are stored in the app operator’s Google Drive. Signing in does not grant QuizPet access to files in your own Drive.",
+      "QuizPet uses its own cookies and browser storage to maintain your session. It records IP addresses, browser and device information, and sign-in activity so you can review and revoke sessions. QuizPet uses HTTPS for data in transit and requires an authenticated session to change or delete your profile.",
+      "QuizPet uses Microsoft Clarity to understand how visitors interact with pages. Clarity receives usage and session recording data, the page path, sign-in status and, for signed-in users, an internal QuizPet user ID.",
+      "You can edit your name and picture in your profile. To remove your account from the active database, open your profile, choose Delete account and confirm your email address. Older database copies can still contain your data until backup rotation replaces them. QuizPet keeps the two newest database backups.",
+      "For privacy questions or help with deletion, choose Contact us on the home page. QuizPet stores your message, the name and email you submit, the page and the language so the operator can respond. Changes to this policy will appear on this page. QuizPet is provided as is."
+    ]
+  },
+  "uk": {
+    "title": "Навчайтеся з картками QuizPet",
+    "summary": "Створюйте набори запитань і відповідей, повторюйте картки в режимі Learn і добирайте пари в Match. Під час входу QuizPet використовує ідентифікатор та email вашого облікового запису Google, щоб знайти ваші набори, а ім’я та фото — щоб створити профіль.",
+    "policy": [
+      "QuizPet — застосунок для навчання за картками. Коли ви обираєте вхід через Google, ми отримуємо ідентифікатор вашого облікового запису, електронну адресу, ім’я, прізвище та фото профілю, якщо воно є. За ідентифікатором та адресою ми знаходимо або створюємо ваш акаунт QuizPet і пов’язуємо його з навчальними матеріалами. Ім’я та фото копіюємо до профілю. Пароль обробляє Google. QuizPet не зберігає токени доступу й оновлення Google.",
+      "Ваше ім’я, прізвище, електронна адреса та аватар доступні через публічний API каталогу учасників. Їх може отримати будь-хто без входу. Ідентифікатор Google використовується всередині застосунку. QuizPet не продає дані вашого облікового запису Google та не використовує їх для навчання моделей ШІ чи генерування зображень.",
+      "QuizPet зберігає облікові записи та набори карток у базі даних. Зображення профілю й резервні копії бази зберігаються на Google Диску оператора застосунку. Вхід через Google не надає QuizPet доступу до файлів на вашому особистому Диску.",
+      "QuizPet використовує власні файли cookie та сховище браузера для підтримки сеансу. Ми записуємо IP-адресу, відомості про браузер і пристрій та події входу, щоб ви могли переглядати й завершувати сеанси. Дані передаються через HTTPS. Для зміни або видалення профілю потрібен вхід до акаунта.",
+      "За допомогою Microsoft Clarity ми аналізуємо, як відвідувачі взаємодіють зі сторінками. Clarity отримує дані про використання сайту, записи сеансів, шлях сторінки, статус входу та внутрішній ідентифікатор QuizPet для користувачів, які увійшли.",
+      "Ви можете змінити ім’я та фото у профілі. Щоб видалити акаунт з активної бази, відкрийте профіль, оберіть «Видалити акаунт» і підтвердьте електронну адресу. Ваші дані можуть залишатися в попередніх резервних копіях до їх заміни. QuizPet зберігає дві найновіші копії бази.",
+      "З питаннями про конфіденційність або видалення даних звертайтеся через форму «Написати нам» на головній сторінці. QuizPet зберігає повідомлення, вказані вами ім’я та електронну адресу, сторінку й мову звернення, щоб оператор міг відповісти. Зміни до цієї політики публікуються на цій сторінці. Сервіс надається як є."
+    ]
+  }
+}

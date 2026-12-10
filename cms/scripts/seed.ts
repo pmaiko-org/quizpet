@@ -6,6 +6,7 @@ import {
   widgetTranslations,
 } from "./seed/translations";
 import type { TLocale } from "./seed/translations";
+import publicPages from "./seed/public-pages.json";
 import { seedModals } from "./seed/modals";
 import { backfillEditorialBlocks } from "./seed/backfill-editorial";
 import { backfillNewsSlugs, seedEditorial } from "./seed/editorial";
@@ -258,9 +259,8 @@ const pages: TPageSeed[] = [
         {
           __component: "widgets.hero-widget",
           eyebrow: "QuizPet · навчання у власному ритмі",
-          title: "Перетворюйте цікавість на знання",
-          summary:
-            "Створюйте картки, тренуйте пам’ять у Learn і Match та повертайтеся до важливого саме тоді, коли це потрібно.",
+          title: publicPages.uk.title,
+          summary: publicPages.uk.summary,
           imageUrl: "/2FPjlAyMQTA.jpg",
           imageAlt: "Друзі навчаються разом за ноутбуком",
           primaryLink: {
@@ -510,9 +510,8 @@ const pages: TPageSeed[] = [
         {
           __component: "widgets.hero-widget",
           eyebrow: "QuizPet · learning at your pace",
-          title: "Turn curiosity into knowledge",
-          summary:
-            "Create flashcards, train your memory with Learn and Match, and return to important ideas exactly when you need them.",
+          title: publicPages.en.title,
+          summary: publicPages.en.summary,
           imageUrl: "/2FPjlAyMQTA.jpg",
           imageAlt: "Friends learning together around a laptop",
           primaryLink: {
@@ -797,12 +796,7 @@ const pages: TPageSeed[] = [
         {
           __component: "widgets.rich-text-widget",
           width: "narrow",
-          body: richText([
-            "QuizPet — невеликий некомерційний навчальний застосунок. Ми збираємо лише дані, необхідні для входу, профілю та створеного вами контенту.",
-            "Вхід відбувається через Google. Ми отримуємо Google ID, email, ім’я, прізвище й аватар, але не зберігаємо пароль або Google access і refresh tokens.",
-            "Дані використовуються для автентифікації, показу профілю, збереження наборів карток і навчального прогресу. Ми не продаємо їх третім сторонам.",
-            "Акаунт і пов’язані дані можна видалити в налаштуваннях профілю. Сервіс надається як є та може змінюватися.",
-          ]),
+          body: richText(publicPages.uk.policy),
         },
       ],
       en: [
@@ -817,12 +811,7 @@ const pages: TPageSeed[] = [
         {
           __component: "widgets.rich-text-widget",
           width: "narrow",
-          body: richText([
-            "QuizPet is a small non-commercial learning app. We collect only the data needed for sign-in, your profile, and the content you create.",
-            "You sign in with Google. We receive your Google ID, email, first and last name, and avatar, but we do not store your password or Google access and refresh tokens.",
-            "The data is used for authentication, profile display, flashcard sets, and learning progress. We do not sell it to third parties.",
-            "You can delete your account and related data in profile settings. The service is provided as is and may change.",
-          ]),
+          body: richText(publicPages.en.policy),
         },
       ],
     },

@@ -2,6 +2,7 @@ import { useLocalStorage } from "@vueuse/core";
 import { FetchError } from "ofetch";
 import { skipHydrate } from "pinia";
 
+import type { TCmsPageResolveResponse } from "~/core/cms/types";
 import type {
   IAccessTokenResponse,
   IAuthStatusResponse,
@@ -23,6 +24,8 @@ type TRefreshLease = {
 export const useAuthStore = defineStore("auth", () => {
   const backendApiUrl = useBackendApiUrl();
   const routes = usePageRoutes();
+  const { data: currentPage } =
+    useNuxtData<TCmsPageResolveResponse>("cms:page");
   const requestHeaders = import.meta.server
     ? useRequestHeaders(["cookie"])
     : undefined;
@@ -97,7 +100,8 @@ export const useAuthStore = defineStore("auth", () => {
       ) {
         clearAuth();
         post({ type: "logout", at: Date.now() });
-        await redirectToLogin();
+        if (currentPage.value?.page.access === "authenticated")
+          await redirectToLogin();
       }
       return null;
     }
@@ -274,7 +278,8 @@ export const useAuthStore = defineStore("auth", () => {
       }
 
       clearAuth();
-      void redirectToLogin();
+      if (currentPage.value?.page.access === "authenticated")
+        void redirectToLogin();
     });
   }
 
