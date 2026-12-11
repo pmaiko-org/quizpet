@@ -340,6 +340,8 @@ export const cmsBlockSchema = z.union([
   functionalWidgetSchema,
 ]);
 
+export const cmsNewsSlugsResponseSchema = z.array(z.string().min(1));
+
 export const cmsBootstrapRequestSchema = z.object({
   locale: cmsLocaleSchema.optional(),
 });

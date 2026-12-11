@@ -15,6 +15,7 @@ import {
   feedbackRequestSchema,
   feedbackResponseSchema,
   cmsBootstrapRequestSchema,
+  cmsNewsSlugsResponseSchema,
   cmsBootstrapResponseSchema,
   cmsPageResolveRequestSchema,
   cmsPageResolveResponseSchema,
@@ -40,6 +41,18 @@ registry.registerPath({
     200: {
       description: "CMS bootstrap data",
       content: { "application/json": { schema: bootstrapResponseSchema } },
+    },
+  },
+});
+
+registry.registerPath({
+  method: "get",
+  path: "/news-slugs",
+  request: { query: cmsBootstrapRequestSchema },
+  responses: {
+    200: {
+      description: "Published news slugs for the requested locale",
+      content: { "application/json": { schema: cmsNewsSlugsResponseSchema } },
     },
   },
 });
