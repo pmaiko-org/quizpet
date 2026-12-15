@@ -145,3 +145,11 @@ Nginx runs as its own `nginx` service and is the entry point of the stack on por
 The external reverse proxy must point at `${PROJECT_PREFIX}-nginx:4999` on `shared_network`; the `frontend` container is internal only and serves Nitro on `${FRONTEND_PORT}`.
 
 In prod the frontend copies `.output/public` into the shared `frontend-static` volume on every start, and nginx mounts it read-only to serve `/_nuxt/` and images.
+
+## Backend traces
+
+The production NestJS container exports a 10% sample of inbound HTTP traces
+to SigNoz over the existing `shared_network`. The backend endpoint is set by
+`OTEL_EXPORTER_OTLP_ENDPOINT` in `compose.prod.yaml`. Find them under `quizpet-backend` in SigNoz Traces. Spans
+include the method, response status and duration. URLs, query strings,
+headers and exception text stay out of the export.

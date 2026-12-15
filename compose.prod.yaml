@@ -20,8 +20,11 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
+    networks:
+      - shared_network
     environment:
       NODE_ENV: "production"
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://main-signoz:4318
 
   cms:
     build:
