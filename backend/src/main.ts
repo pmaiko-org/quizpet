@@ -1,4 +1,4 @@
-import { initializeTelemetry } from "./instrumentation";
+import { initializeTelemetry } from "@quizpet/telemetry";
 
 initializeTelemetry();
 

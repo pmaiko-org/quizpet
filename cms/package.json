@@ -23,6 +23,7 @@
   },
   "dependencies": {
     "@iconify-json/lucide": "^1.2.98",
+    "@quizpet/telemetry": "file:../monitoring/node",
     "@strapi/database": "5.56.0",
     "@strapi/plugin-cloud": "5.56.0",
     "@strapi/plugin-users-permissions": "5.56.0",

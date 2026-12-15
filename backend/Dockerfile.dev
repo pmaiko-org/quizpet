@@ -6,7 +6,8 @@ RUN apk add --no-cache rclone fuse3 bash postgresql-client \
   && echo user_allow_other >> /etc/fuse.conf \
   && mkdir -p /storage
 
-COPY package*.json ./
+COPY --from=otel_source . /monitoring/node
+COPY package*.json .npmrc ./
 RUN npm ci && npm cache clean --force
 
 COPY . .

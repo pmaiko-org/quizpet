@@ -146,10 +146,49 @@ The external reverse proxy must point at `${PROJECT_PREFIX}-nginx:4999` on `shar
 
 In prod the frontend copies `.output/public` into the shared `frontend-static` volume on every start, and nginx mounts it read-only to serve `/_nuxt/` and images.
 
-## Backend traces
+## Production telemetry
 
-The production NestJS container exports a 10% sample of inbound HTTP traces
-to SigNoz over the existing `shared_network`. The backend endpoint is set by
-`OTEL_EXPORTER_OTLP_ENDPOINT` in `compose.prod.yaml`. Find them under `quizpet-backend` in SigNoz Traces. Spans
-include the method, response status and duration. URLs, query strings,
-headers and exception text stay out of the export.
+SigNoz receives telemetry from `quizpet-browser`, `quizpet-frontend`,
+`quizpet-backend`, and `quizpet-cms`. Trace Explorer shows one tree for a
+sampled request and its actual downstream work. A browser request to NestJS
+does not also involve Strapi unless that request calls it. The initial page
+navigation starts before browser instrumentation runs, so its SSR trace has
+its own root.
+
+NestJS, Nuxt SSR and Strapi use the local npm package `@quizpet/telemetry`
+from `monitoring/node`. Each app's `.npmrc` sets `install-links=true`, so
+`npm ci` copies the package into `node_modules` and installs its
+dependencies from the app lockfile; Docker builds receive the package
+source through the `otel_source` build context. Each app initializes it in
+its own server entry before the framework loads: NestJS in `main.ts`,
+Strapi in `server.ts` (compiled to `dist/server.js`, which starts Strapi
+through `createStrapi`), and Nuxt in the Nitro plugin
+`server/plugins/00.telemetry.ts`. Nitro traces the imported package into
+`.output/server/node_modules`. `make dev` and `make prod` rebuild the
+images, so changes in `monitoring/node` reach every service without an
+extra step.
+
+The browser and Node.js sample about 10% of root traces. Services propagate
+W3C trace context to approved internal hosts. PostgreSQL spans show timings
+and parameterized query templates where safe. URLs, values and error text
+are removed before export. Node.js reports HTTP and runtime metrics and
+emits structured HTTP server errors without sensitive fields. The collector in main-nginx discovers PostgreSQL, Redis, Nginx and Docker
+logs through labels in the production Compose file.
+
+Deploy main-nginx first so its private Nginx status endpoint is available.
+For PostgreSQL metrics, create a dedicated monitoring role in the existing
+database. In an interactive `psql` session run:
+
+```sql
+CREATE ROLE quizpet_monitor LOGIN;
+GRANT pg_monitor TO quizpet_monitor;
+\password quizpet_monitor
+```
+
+Store its password as `OTEL_POSTGRES_MONITOR_PASSWORD` in the main-nginx
+production `.env`. The role needs connection access to the
+databases it monitors. Deploy QuizPet, generate some web traffic, then open
+**Traces** and filter by `service.name = 'quizpet-backend'` or
+`service.name = 'quizpet-browser'`. Open a trace row and expand its child
+spans. Verify infrastructure and runtime signals in **Metrics** and filtered
+diagnostics in **Logs**. Set short data retention in SigNoz before deploying.

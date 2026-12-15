@@ -64,6 +64,7 @@ export default defineNuxtConfig({
     revalidateSecret: process.env.NUXT_REVALIDATE_SECRET,
     redisUrl: process.env.NUXT_REDIS_URL,
     public: {
+      telemetryEnabled: "false",
       backendApiUrl: process.env.NUXT_PUBLIC_BACKEND_API_URL,
       cmsApiUrl: process.env.NUXT_PUBLIC_CMS_API_URL,
       clarityProjectId: "ysw9udr76z",

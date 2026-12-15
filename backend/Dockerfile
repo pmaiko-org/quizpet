@@ -2,7 +2,8 @@
 FROM node:22.18.0-alpine AS builder
 
 WORKDIR /app
-COPY package*.json ./
+COPY --from=otel_source . /monitoring/node
+COPY package*.json .npmrc ./
 RUN npm ci
 COPY . .
 RUN NODE_OPTIONS="--max-old-space-size=3072" npm run build
@@ -19,7 +20,8 @@ RUN apk add --no-cache rclone fuse3 bash postgresql-client \
 COPY docker-entrypoint.sh ./
 RUN chmod +x docker-entrypoint.sh
 
-COPY --from=builder /app/package*.json ./
+COPY --from=otel_source . /monitoring/node
+COPY --from=builder /app/package*.json /app/.npmrc ./
 RUN npm ci --omit=dev && npm cache clean --force
 
 COPY --from=builder /app/dist ./dist

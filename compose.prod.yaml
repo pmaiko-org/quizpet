@@ -1,5 +1,13 @@
+x-otel: &otel
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://main-signoz:4318
+  OTEL_INTERNAL_HTTP_HOSTS: ${PROJECT_PREFIX}-frontend,${PROJECT_PREFIX}-backend,${PROJECT_PREFIX}-cms
+
 services:
   nginx:
+    expose: ["8081"]
+    labels:
+      observability.logs: "true"
+      observability.metrics: nginx
     build:
       context: ./nginx
       dockerfile: Dockerfile
@@ -8,30 +16,63 @@ services:
       - nginx-cache:/var/cache/nginx/media
 
   frontend:
+    labels:
+      observability.logs: "true"
     build:
       context: ./frontend
+      additional_contexts:
+        otel_source: ./monitoring/node
       dockerfile: Dockerfile
+    networks:
+      - shared_network
     environment:
+      <<: *otel
+      OTEL_SERVICE_NAME: quizpet-frontend
+      NUXT_PUBLIC_TELEMETRY_ENABLED: "true"
       STATIC_DIR: /static
     volumes:
       - frontend-static:/static
 
   backend:
+    labels:
+      observability.logs: "true"
     build:
       context: ./backend
+      additional_contexts:
+        otel_source: ./monitoring/node
       dockerfile: Dockerfile
     networks:
       - shared_network
     environment:
+      <<: *otel
+      OTEL_SERVICE_NAME: quizpet-backend
       NODE_ENV: "production"
-      OTEL_EXPORTER_OTLP_ENDPOINT: http://main-signoz:4318
 
   cms:
+    labels:
+      observability.logs: "true"
     build:
       context: ./cms
+      additional_contexts:
+        otel_source: ./monitoring/node
       dockerfile: Dockerfile
       args:
         PUBLIC_URL: ${CMS_PUBLIC_URL}
         DATABASE_CLIENT: ${CMS_DATABASE_CLIENT}
+    networks:
+      - shared_network
     environment:
+      <<: *otel
+      OTEL_SERVICE_NAME: quizpet-cms
       NODE_ENV: "production"
+
+  db:
+    labels:
+      observability.logs: "true"
+      observability.metrics: postgresql
+      observability.postgresql.username: quizpet_monitor
+
+  redis:
+    labels:
+      observability.logs: "true"
+      observability.metrics: redis

@@ -2,7 +2,8 @@ FROM node:22.18.0-alpine AS build
 
 WORKDIR /app
 
-COPY package*.json ./
+COPY --from=otel_source . /monitoring/node
+COPY package*.json .npmrc ./
 
 RUN npm ci
 

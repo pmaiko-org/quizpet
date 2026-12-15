@@ -1,66 +1,66 @@
-import type { Schema, Struct } from '@strapi/strapi';
+import type { Schema, Struct } from "@strapi/strapi";
 
 export interface SharedFeatureItem extends Struct.ComponentSchema {
-  collectionName: 'components_shared_feature_items';
+  collectionName: "components_shared_feature_items";
   info: {
-    displayName: 'Feature Item';
+    displayName: "Feature Item";
   };
   attributes: {
     description: Schema.Attribute.Text & Schema.Attribute.Required;
     icon: Schema.Attribute.String &
       Schema.Attribute.Required &
-      Schema.Attribute.CustomField<'global::icon'>;
+      Schema.Attribute.CustomField<"global::icon">;
     title: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
 
 export interface SharedLink extends Struct.ComponentSchema {
-  collectionName: 'components_shared_links';
+  collectionName: "components_shared_links";
   info: {
-    displayName: 'Link';
+    displayName: "Link";
   };
   attributes: {
     icon: Schema.Attribute.String &
-      Schema.Attribute.CustomField<'global::icon'>;
+      Schema.Attribute.CustomField<"global::icon">;
     isExternal: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     label: Schema.Attribute.String & Schema.Attribute.Required;
-    modal: Schema.Attribute.Relation<'manyToOne', 'api::modal.modal'>;
-    page: Schema.Attribute.Relation<'oneToOne', 'api::page.page'>;
+    modal: Schema.Attribute.Relation<"manyToOne", "api::modal.modal">;
+    page: Schema.Attribute.Relation<"oneToOne", "api::page.page">;
     url: Schema.Attribute.String;
   };
 }
 
 export interface SharedModalDisplay extends Struct.ComponentSchema {
-  collectionName: 'components_shared_modal_displays';
+  collectionName: "components_shared_modal_displays";
   info: {
-    displayName: 'Modal Display';
+    displayName: "Modal Display";
   };
   attributes: {
     desktopAnimation: Schema.Attribute.Enumeration<
-      ['none', 'fade', 'slide-up', 'slide-down', 'slide-left', 'slide-right']
+      ["none", "fade", "slide-up", "slide-down", "slide-left", "slide-right"]
     > &
       Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<'fade'>;
+      Schema.Attribute.DefaultTo<"fade">;
     desktopSize: Schema.Attribute.Enumeration<
-      ['sm', 'md', 'lg', 'fullscreen']
+      ["sm", "md", "lg", "fullscreen"]
     > &
       Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<'md'>;
+      Schema.Attribute.DefaultTo<"md">;
     mobileAnimation: Schema.Attribute.Enumeration<
-      ['none', 'fade', 'slide-up', 'slide-down', 'slide-left', 'slide-right']
+      ["none", "fade", "slide-up", "slide-down", "slide-left", "slide-right"]
     > &
       Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<'slide-up'>;
-    mobileSize: Schema.Attribute.Enumeration<['sm', 'md', 'lg', 'fullscreen']> &
+      Schema.Attribute.DefaultTo<"slide-up">;
+    mobileSize: Schema.Attribute.Enumeration<["sm", "md", "lg", "fullscreen"]> &
       Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<'fullscreen'>;
+      Schema.Attribute.DefaultTo<"fullscreen">;
   };
 }
 
 export interface SharedSeo extends Struct.ComponentSchema {
-  collectionName: 'components_shared_seos';
+  collectionName: "components_shared_seos";
   info: {
-    displayName: 'SEO';
+    displayName: "SEO";
   };
   attributes: {
     canonicalUrl: Schema.Attribute.String;
@@ -75,21 +75,21 @@ export interface SharedSeo extends Struct.ComponentSchema {
         maxLength: 60;
       }>;
     noIndex: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
-    ogImage: Schema.Attribute.Media<'images'>;
+    ogImage: Schema.Attribute.Media<"images">;
   };
 }
 
 export interface SharedSlideItem extends Struct.ComponentSchema {
-  collectionName: 'components_shared_slide_items';
+  collectionName: "components_shared_slide_items";
   info: {
-    displayName: 'Slide Item';
+    displayName: "Slide Item";
   };
   attributes: {
     description: Schema.Attribute.Text & Schema.Attribute.Required;
     eyebrow: Schema.Attribute.String;
     icon: Schema.Attribute.String &
       Schema.Attribute.Required &
-      Schema.Attribute.CustomField<'global::icon'>;
+      Schema.Attribute.CustomField<"global::icon">;
     imageAlt: Schema.Attribute.String & Schema.Attribute.Required;
     imageUrl: Schema.Attribute.String & Schema.Attribute.Required;
     title: Schema.Attribute.String & Schema.Attribute.Required;
@@ -97,9 +97,9 @@ export interface SharedSlideItem extends Struct.ComponentSchema {
 }
 
 export interface TranslationsCommon extends Struct.ComponentSchema {
-  collectionName: 'components_translations_common';
+  collectionName: "components_translations_common";
   info: {
-    displayName: 'Common Translations';
+    displayName: "Common Translations";
   };
   attributes: {
     apply: Schema.Attribute.Text & Schema.Attribute.Required;
@@ -141,9 +141,9 @@ export interface TranslationsCommon extends Struct.ComponentSchema {
 }
 
 export interface TranslationsCreateSet extends Struct.ComponentSchema {
-  collectionName: 'components_translations_create_set';
+  collectionName: "components_translations_create_set";
   info: {
-    displayName: 'Create Set Translations';
+    displayName: "Create Set Translations";
   };
   attributes: {
     cardFormAppearance: Schema.Attribute.Text & Schema.Attribute.Required;
@@ -230,9 +230,9 @@ export interface TranslationsCreateSet extends Struct.ComponentSchema {
 }
 
 export interface TranslationsFeedback extends Struct.ComponentSchema {
-  collectionName: 'components_translations_feedback';
+  collectionName: "components_translations_feedback";
   info: {
-    displayName: 'Feedback Translations';
+    displayName: "Feedback Translations";
   };
   attributes: {
     discard: Schema.Attribute.Text & Schema.Attribute.Required;
@@ -248,9 +248,9 @@ export interface TranslationsFeedback extends Struct.ComponentSchema {
 }
 
 export interface TranslationsFilePicker extends Struct.ComponentSchema {
-  collectionName: 'components_translations_file_picker';
+  collectionName: "components_translations_file_picker";
   info: {
-    displayName: 'File Picker Translations';
+    displayName: "File Picker Translations";
   };
   attributes: {
     deleteConfirm: Schema.Attribute.Text & Schema.Attribute.Required;
@@ -279,9 +279,9 @@ export interface TranslationsFilePicker extends Struct.ComponentSchema {
 }
 
 export interface TranslationsHome extends Struct.ComponentSchema {
-  collectionName: 'components_translations_home';
+  collectionName: "components_translations_home";
   info: {
-    displayName: 'Home Translations';
+    displayName: "Home Translations";
   };
   attributes: {
     everythingNearby: Schema.Attribute.Text & Schema.Attribute.Required;
@@ -305,9 +305,9 @@ export interface TranslationsHome extends Struct.ComponentSchema {
 }
 
 export interface TranslationsLanding extends Struct.ComponentSchema {
-  collectionName: 'components_translations_landing';
+  collectionName: "components_translations_landing";
   info: {
-    displayName: 'Landing Translations';
+    displayName: "Landing Translations";
   };
   attributes: {
     ctaShort: Schema.Attribute.Text & Schema.Attribute.Required;
@@ -317,9 +317,9 @@ export interface TranslationsLanding extends Struct.ComponentSchema {
 }
 
 export interface TranslationsLearn extends Struct.ComponentSchema {
-  collectionName: 'components_translations_learn';
+  collectionName: "components_translations_learn";
   info: {
-    displayName: 'Learn Translations';
+    displayName: "Learn Translations";
   };
   attributes: {
     answer: Schema.Attribute.Text & Schema.Attribute.Required;
@@ -381,9 +381,9 @@ export interface TranslationsLearn extends Struct.ComponentSchema {
 }
 
 export interface TranslationsLogin extends Struct.ComponentSchema {
-  collectionName: 'components_translations_login';
+  collectionName: "components_translations_login";
   info: {
-    displayName: 'Login Translations';
+    displayName: "Login Translations";
   };
   attributes: {
     agreementLink: Schema.Attribute.Text & Schema.Attribute.Required;
@@ -407,9 +407,9 @@ export interface TranslationsLogin extends Struct.ComponentSchema {
 }
 
 export interface TranslationsMatch extends Struct.ComponentSchema {
-  collectionName: 'components_translations_match';
+  collectionName: "components_translations_match";
   info: {
-    displayName: 'Match Translations';
+    displayName: "Match Translations";
   };
   attributes: {
     definitions: Schema.Attribute.Text & Schema.Attribute.Required;
@@ -449,9 +449,9 @@ export interface TranslationsMatch extends Struct.ComponentSchema {
 }
 
 export interface TranslationsPeopleGrid extends Struct.ComponentSchema {
-  collectionName: 'components_translations_people_grid';
+  collectionName: "components_translations_people_grid";
   info: {
-    displayName: 'People Grid Translations';
+    displayName: "People Grid Translations";
   };
   attributes: {
     count: Schema.Attribute.Text & Schema.Attribute.Required;
@@ -463,9 +463,9 @@ export interface TranslationsPeopleGrid extends Struct.ComponentSchema {
 }
 
 export interface TranslationsPeopleHero extends Struct.ComponentSchema {
-  collectionName: 'components_translations_people_hero';
+  collectionName: "components_translations_people_hero";
   info: {
-    displayName: 'People Hero Translations';
+    displayName: "People Hero Translations";
   };
   attributes: {
     description: Schema.Attribute.Text & Schema.Attribute.Required;
@@ -475,9 +475,9 @@ export interface TranslationsPeopleHero extends Struct.ComponentSchema {
 }
 
 export interface TranslationsPitanyachka extends Struct.ComponentSchema {
-  collectionName: 'components_translations_pitanyachka';
+  collectionName: "components_translations_pitanyachka";
   info: {
-    displayName: 'Pitanyachka Translations';
+    displayName: "Pitanyachka Translations";
   };
   attributes: {
     categoryAll: Schema.Attribute.Text & Schema.Attribute.Required;
@@ -503,9 +503,9 @@ export interface TranslationsPitanyachka extends Struct.ComponentSchema {
 }
 
 export interface TranslationsProfile extends Struct.ComponentSchema {
-  collectionName: 'components_translations_profile';
+  collectionName: "components_translations_profile";
   info: {
-    displayName: 'Profile Translations';
+    displayName: "Profile Translations";
   };
   attributes: {
     avatarDescription: Schema.Attribute.Text & Schema.Attribute.Required;
@@ -550,9 +550,9 @@ export interface TranslationsProfile extends Struct.ComponentSchema {
 }
 
 export interface TranslationsSetEditForm extends Struct.ComponentSchema {
-  collectionName: 'components_translations_set_edit_form';
+  collectionName: "components_translations_set_edit_form";
   info: {
-    displayName: 'Set Edit Form Translations';
+    displayName: "Set Edit Form Translations";
   };
   attributes: {
     cardFormAppearance: Schema.Attribute.Text & Schema.Attribute.Required;
@@ -642,9 +642,9 @@ export interface TranslationsSetEditForm extends Struct.ComponentSchema {
 }
 
 export interface TranslationsSetsList extends Struct.ComponentSchema {
-  collectionName: 'components_translations_sets_list';
+  collectionName: "components_translations_sets_list";
   info: {
-    displayName: 'Sets List Translations';
+    displayName: "Sets List Translations";
   };
   attributes: {
     cardAuthor: Schema.Attribute.Text & Schema.Attribute.Required;
@@ -706,78 +706,78 @@ export interface TranslationsSetsList extends Struct.ComponentSchema {
 }
 
 export interface WidgetsCalloutWidget extends Struct.ComponentSchema {
-  collectionName: 'components_widgets_callout_widgets';
+  collectionName: "components_widgets_callout_widgets";
   info: {
-    displayName: 'Callout Widget';
+    displayName: "Callout Widget";
   };
   attributes: {
     body: Schema.Attribute.Blocks & Schema.Attribute.Required;
-    feedbackLink: Schema.Attribute.Component<'shared.link', false>;
+    feedbackLink: Schema.Attribute.Component<"shared.link", false>;
     icon: Schema.Attribute.String &
-      Schema.Attribute.CustomField<'global::icon'>;
-    primaryLink: Schema.Attribute.Component<'shared.link', false>;
-    secondaryLink: Schema.Attribute.Component<'shared.link', false>;
+      Schema.Attribute.CustomField<"global::icon">;
+    primaryLink: Schema.Attribute.Component<"shared.link", false>;
+    secondaryLink: Schema.Attribute.Component<"shared.link", false>;
     title: Schema.Attribute.String & Schema.Attribute.Required;
     variant: Schema.Attribute.Enumeration<
-      ['info', 'success', 'warning', 'error']
+      ["info", "success", "warning", "error"]
     > &
       Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<'info'>;
+      Schema.Attribute.DefaultTo<"info">;
   };
 }
 
 export interface WidgetsCreateSetWidget extends Struct.ComponentSchema {
-  collectionName: 'components_widgets_create_set_widgets';
+  collectionName: "components_widgets_create_set_widgets";
   info: {
-    displayName: 'Create Set Widget';
+    displayName: "Create Set Widget";
   };
   attributes: {
-    translations: Schema.Attribute.Component<'translations.create-set', false> &
+    translations: Schema.Attribute.Component<"translations.create-set", false> &
       Schema.Attribute.Required;
   };
 }
 
 export interface WidgetsFeatureGridWidget extends Struct.ComponentSchema {
-  collectionName: 'components_widgets_feature_grid_widgets';
+  collectionName: "components_widgets_feature_grid_widgets";
   info: {
-    displayName: 'Feature Grid Widget';
+    displayName: "Feature Grid Widget";
   };
   attributes: {
     anchor: Schema.Attribute.String;
     eyebrow: Schema.Attribute.String;
-    items: Schema.Attribute.Component<'shared.feature-item', true> &
+    items: Schema.Attribute.Component<"shared.feature-item", true> &
       Schema.Attribute.Required;
     summary: Schema.Attribute.Text;
     title: Schema.Attribute.String & Schema.Attribute.Required;
-    tone: Schema.Attribute.Enumeration<['default', 'tinted']> &
+    tone: Schema.Attribute.Enumeration<["default", "tinted"]> &
       Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<'default'>;
-    variant: Schema.Attribute.Enumeration<['cards', 'steps']> &
+      Schema.Attribute.DefaultTo<"default">;
+    variant: Schema.Attribute.Enumeration<["cards", "steps"]> &
       Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<'cards'>;
+      Schema.Attribute.DefaultTo<"cards">;
   };
 }
 
 export interface WidgetsFeedbackWidget extends Struct.ComponentSchema {
-  collectionName: 'components_widgets_feedback_widgets';
+  collectionName: "components_widgets_feedback_widgets";
   info: {
-    displayName: 'Feedback Widget';
+    displayName: "Feedback Widget";
   };
   attributes: {
-    translations: Schema.Attribute.Component<'translations.feedback', false> &
+    translations: Schema.Attribute.Component<"translations.feedback", false> &
       Schema.Attribute.Required;
   };
 }
 
 export interface WidgetsHeadingWidget extends Struct.ComponentSchema {
-  collectionName: 'components_widgets_heading_widgets';
+  collectionName: "components_widgets_heading_widgets";
   info: {
-    displayName: 'Heading Widget';
+    displayName: "Heading Widget";
   };
   attributes: {
-    align: Schema.Attribute.Enumeration<['left', 'center']> &
+    align: Schema.Attribute.Enumeration<["left", "center"]> &
       Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<'left'>;
+      Schema.Attribute.DefaultTo<"left">;
     eyebrow: Schema.Attribute.String;
     summary: Schema.Attribute.Text;
     title: Schema.Attribute.String & Schema.Attribute.Required;
@@ -785,70 +785,70 @@ export interface WidgetsHeadingWidget extends Struct.ComponentSchema {
 }
 
 export interface WidgetsHeroWidget extends Struct.ComponentSchema {
-  collectionName: 'components_widgets_hero_widgets';
+  collectionName: "components_widgets_hero_widgets";
   info: {
-    displayName: 'Hero Widget';
+    displayName: "Hero Widget";
   };
   attributes: {
     eyebrow: Schema.Attribute.String;
-    feedbackLink: Schema.Attribute.Component<'shared.link', false>;
+    feedbackLink: Schema.Attribute.Component<"shared.link", false>;
     imageAlt: Schema.Attribute.String & Schema.Attribute.Required;
     imageUrl: Schema.Attribute.String & Schema.Attribute.Required;
-    primaryLink: Schema.Attribute.Component<'shared.link', false>;
-    secondaryLink: Schema.Attribute.Component<'shared.link', false>;
+    primaryLink: Schema.Attribute.Component<"shared.link", false>;
+    secondaryLink: Schema.Attribute.Component<"shared.link", false>;
     summary: Schema.Attribute.Text & Schema.Attribute.Required;
     title: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
 
 export interface WidgetsHomeWidget extends Struct.ComponentSchema {
-  collectionName: 'components_widgets_home_widgets';
+  collectionName: "components_widgets_home_widgets";
   info: {
-    displayName: 'Home Widget';
+    displayName: "Home Widget";
   };
   attributes: {
-    translations: Schema.Attribute.Component<'translations.home', false> &
+    translations: Schema.Attribute.Component<"translations.home", false> &
       Schema.Attribute.Required;
   };
 }
 
 export interface WidgetsLearnWidget extends Struct.ComponentSchema {
-  collectionName: 'components_widgets_learn_widgets';
+  collectionName: "components_widgets_learn_widgets";
   info: {
-    displayName: 'Learn Widget';
+    displayName: "Learn Widget";
   };
   attributes: {
-    translations: Schema.Attribute.Component<'translations.learn', false> &
+    translations: Schema.Attribute.Component<"translations.learn", false> &
       Schema.Attribute.Required;
   };
 }
 
 export interface WidgetsLoginWidget extends Struct.ComponentSchema {
-  collectionName: 'components_widgets_login_widgets';
+  collectionName: "components_widgets_login_widgets";
   info: {
-    displayName: 'Login Widget';
+    displayName: "Login Widget";
   };
   attributes: {
-    translations: Schema.Attribute.Component<'translations.login', false> &
+    translations: Schema.Attribute.Component<"translations.login", false> &
       Schema.Attribute.Required;
   };
 }
 
 export interface WidgetsMatchWidget extends Struct.ComponentSchema {
-  collectionName: 'components_widgets_match_widgets';
+  collectionName: "components_widgets_match_widgets";
   info: {
-    displayName: 'Match Widget';
+    displayName: "Match Widget";
   };
   attributes: {
-    translations: Schema.Attribute.Component<'translations.match', false> &
+    translations: Schema.Attribute.Component<"translations.match", false> &
       Schema.Attribute.Required;
   };
 }
 
 export interface WidgetsNewsDetailWidget extends Struct.ComponentSchema {
-  collectionName: 'components_widgets_news_detail_widgets';
+  collectionName: "components_widgets_news_detail_widgets";
   info: {
-    displayName: 'News Detail Widget';
+    displayName: "News Detail Widget";
   };
   attributes: {
     backLabel: Schema.Attribute.String & Schema.Attribute.Required;
@@ -856,12 +856,12 @@ export interface WidgetsNewsDetailWidget extends Struct.ComponentSchema {
 }
 
 export interface WidgetsNewsWidget extends Struct.ComponentSchema {
-  collectionName: 'components_widgets_news_widgets';
+  collectionName: "components_widgets_news_widgets";
   info: {
-    displayName: 'News Widget';
+    displayName: "News Widget";
   };
   attributes: {
-    allNewsLink: Schema.Attribute.Component<'shared.link', false>;
+    allNewsLink: Schema.Attribute.Component<"shared.link", false>;
     emptyText: Schema.Attribute.String & Schema.Attribute.Required;
     limit: Schema.Attribute.Integer &
       Schema.Attribute.Required &
@@ -879,13 +879,13 @@ export interface WidgetsNewsWidget extends Struct.ComponentSchema {
 }
 
 export interface WidgetsPeopleGridWidget extends Struct.ComponentSchema {
-  collectionName: 'components_widgets_people_grid_widgets';
+  collectionName: "components_widgets_people_grid_widgets";
   info: {
-    displayName: 'People Grid Widget';
+    displayName: "People Grid Widget";
   };
   attributes: {
     translations: Schema.Attribute.Component<
-      'translations.people-grid',
+      "translations.people-grid",
       false
     > &
       Schema.Attribute.Required;
@@ -893,13 +893,13 @@ export interface WidgetsPeopleGridWidget extends Struct.ComponentSchema {
 }
 
 export interface WidgetsPeopleHeroWidget extends Struct.ComponentSchema {
-  collectionName: 'components_widgets_people_hero_widgets';
+  collectionName: "components_widgets_people_hero_widgets";
   info: {
-    displayName: 'People Hero Widget';
+    displayName: "People Hero Widget";
   };
   attributes: {
     translations: Schema.Attribute.Component<
-      'translations.people-hero',
+      "translations.people-hero",
       false
     > &
       Schema.Attribute.Required;
@@ -907,13 +907,13 @@ export interface WidgetsPeopleHeroWidget extends Struct.ComponentSchema {
 }
 
 export interface WidgetsPitanyachkaWidget extends Struct.ComponentSchema {
-  collectionName: 'components_widgets_pitanyachka_widgets';
+  collectionName: "components_widgets_pitanyachka_widgets";
   info: {
-    displayName: 'Pitanyachka Widget';
+    displayName: "Pitanyachka Widget";
   };
   attributes: {
     translations: Schema.Attribute.Component<
-      'translations.pitanyachka',
+      "translations.pitanyachka",
       false
     > &
       Schema.Attribute.Required;
@@ -921,20 +921,20 @@ export interface WidgetsPitanyachkaWidget extends Struct.ComponentSchema {
 }
 
 export interface WidgetsProfileWidget extends Struct.ComponentSchema {
-  collectionName: 'components_widgets_profile_widgets';
+  collectionName: "components_widgets_profile_widgets";
   info: {
-    displayName: 'Profile Widget';
+    displayName: "Profile Widget";
   };
   attributes: {
-    translations: Schema.Attribute.Component<'translations.profile', false> &
+    translations: Schema.Attribute.Component<"translations.profile", false> &
       Schema.Attribute.Required;
   };
 }
 
 export interface WidgetsReviewsWidget extends Struct.ComponentSchema {
-  collectionName: 'components_widgets_reviews_widgets';
+  collectionName: "components_widgets_reviews_widgets";
   info: {
-    displayName: 'Reviews Widget';
+    displayName: "Reviews Widget";
   };
   attributes: {
     emptyText: Schema.Attribute.String & Schema.Attribute.Required;
@@ -954,26 +954,26 @@ export interface WidgetsReviewsWidget extends Struct.ComponentSchema {
 }
 
 export interface WidgetsRichTextWidget extends Struct.ComponentSchema {
-  collectionName: 'components_widgets_rich_text_widgets';
+  collectionName: "components_widgets_rich_text_widgets";
   info: {
-    displayName: 'Rich Text Widget';
+    displayName: "Rich Text Widget";
   };
   attributes: {
     body: Schema.Attribute.Blocks & Schema.Attribute.Required;
-    width: Schema.Attribute.Enumeration<['narrow', 'default', 'full']> &
+    width: Schema.Attribute.Enumeration<["narrow", "default", "full"]> &
       Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<'default'>;
+      Schema.Attribute.DefaultTo<"default">;
   };
 }
 
 export interface WidgetsSetEditFormWidget extends Struct.ComponentSchema {
-  collectionName: 'components_widgets_set_edit_form_widgets';
+  collectionName: "components_widgets_set_edit_form_widgets";
   info: {
-    displayName: 'Set Edit Form Widget';
+    displayName: "Set Edit Form Widget";
   };
   attributes: {
     translations: Schema.Attribute.Component<
-      'translations.set-edit-form',
+      "translations.set-edit-form",
       false
     > &
       Schema.Attribute.Required;
@@ -981,31 +981,31 @@ export interface WidgetsSetEditFormWidget extends Struct.ComponentSchema {
 }
 
 export interface WidgetsSetsListWidget extends Struct.ComponentSchema {
-  collectionName: 'components_widgets_sets_list_widgets';
+  collectionName: "components_widgets_sets_list_widgets";
   info: {
-    displayName: 'Sets List Widget';
+    displayName: "Sets List Widget";
   };
   attributes: {
-    filterDisplay: Schema.Attribute.Component<'shared.modal-display', false>;
+    filterDisplay: Schema.Attribute.Component<"shared.modal-display", false>;
     instanceKey: Schema.Attribute.String &
       Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<'sets-list'>;
-    translations: Schema.Attribute.Component<'translations.sets-list', false> &
+      Schema.Attribute.DefaultTo<"sets-list">;
+    translations: Schema.Attribute.Component<"translations.sets-list", false> &
       Schema.Attribute.Required;
   };
 }
 
 export interface WidgetsSliderWidget extends Struct.ComponentSchema {
-  collectionName: 'components_widgets_slider_widgets';
+  collectionName: "components_widgets_slider_widgets";
   info: {
-    displayName: 'Slider Widget';
+    displayName: "Slider Widget";
   };
   attributes: {
     autoplay: Schema.Attribute.Boolean &
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<true>;
     eyebrow: Schema.Attribute.String;
-    slides: Schema.Attribute.Component<'shared.slide-item', true> &
+    slides: Schema.Attribute.Component<"shared.slide-item", true> &
       Schema.Attribute.Required;
     summary: Schema.Attribute.Text;
     title: Schema.Attribute.String & Schema.Attribute.Required;
@@ -1013,88 +1013,88 @@ export interface WidgetsSliderWidget extends Struct.ComponentSchema {
 }
 
 export interface WidgetsSpotlightWidget extends Struct.ComponentSchema {
-  collectionName: 'components_widgets_spotlight_widgets';
+  collectionName: "components_widgets_spotlight_widgets";
   info: {
-    displayName: 'Spotlight Widget';
+    displayName: "Spotlight Widget";
   };
   attributes: {
-    accent: Schema.Attribute.Enumeration<['blue', 'amber', 'green']> &
+    accent: Schema.Attribute.Enumeration<["blue", "amber", "green"]> &
       Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<'blue'>;
+      Schema.Attribute.DefaultTo<"blue">;
     eyebrow: Schema.Attribute.String;
     imageAlt: Schema.Attribute.String & Schema.Attribute.Required;
     imageUrl: Schema.Attribute.String & Schema.Attribute.Required;
-    orientation: Schema.Attribute.Enumeration<['image-left', 'image-right']> &
+    orientation: Schema.Attribute.Enumeration<["image-left", "image-right"]> &
       Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<'image-left'>;
-    primaryLink: Schema.Attribute.Component<'shared.link', false>;
+      Schema.Attribute.DefaultTo<"image-left">;
+    primaryLink: Schema.Attribute.Component<"shared.link", false>;
     summary: Schema.Attribute.Text & Schema.Attribute.Required;
     title: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
 
 export interface WidgetsStudyRhythmWidget extends Struct.ComponentSchema {
-  collectionName: 'components_widgets_study_rhythm_widgets';
+  collectionName: "components_widgets_study_rhythm_widgets";
   info: {
-    displayName: 'Study Rhythm Widget';
+    displayName: "Study Rhythm Widget";
   };
   attributes: {
     cardBack: Schema.Attribute.String & Schema.Attribute.Required;
     cardFront: Schema.Attribute.String & Schema.Attribute.Required;
     cardLabel: Schema.Attribute.String & Schema.Attribute.Required;
     eyebrow: Schema.Attribute.String & Schema.Attribute.Required;
-    primaryLink: Schema.Attribute.Component<'shared.link', false>;
+    primaryLink: Schema.Attribute.Component<"shared.link", false>;
     summary: Schema.Attribute.Text & Schema.Attribute.Required;
     title: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
 
-declare module '@strapi/strapi' {
+declare module "@strapi/strapi" {
   export namespace Public {
     export interface ComponentSchemas {
-      'shared.feature-item': SharedFeatureItem;
-      'shared.link': SharedLink;
-      'shared.modal-display': SharedModalDisplay;
-      'shared.seo': SharedSeo;
-      'shared.slide-item': SharedSlideItem;
-      'translations.common': TranslationsCommon;
-      'translations.create-set': TranslationsCreateSet;
-      'translations.feedback': TranslationsFeedback;
-      'translations.file-picker': TranslationsFilePicker;
-      'translations.home': TranslationsHome;
-      'translations.landing': TranslationsLanding;
-      'translations.learn': TranslationsLearn;
-      'translations.login': TranslationsLogin;
-      'translations.match': TranslationsMatch;
-      'translations.people-grid': TranslationsPeopleGrid;
-      'translations.people-hero': TranslationsPeopleHero;
-      'translations.pitanyachka': TranslationsPitanyachka;
-      'translations.profile': TranslationsProfile;
-      'translations.set-edit-form': TranslationsSetEditForm;
-      'translations.sets-list': TranslationsSetsList;
-      'widgets.callout-widget': WidgetsCalloutWidget;
-      'widgets.create-set-widget': WidgetsCreateSetWidget;
-      'widgets.feature-grid-widget': WidgetsFeatureGridWidget;
-      'widgets.feedback-widget': WidgetsFeedbackWidget;
-      'widgets.heading-widget': WidgetsHeadingWidget;
-      'widgets.hero-widget': WidgetsHeroWidget;
-      'widgets.home-widget': WidgetsHomeWidget;
-      'widgets.learn-widget': WidgetsLearnWidget;
-      'widgets.login-widget': WidgetsLoginWidget;
-      'widgets.match-widget': WidgetsMatchWidget;
-      'widgets.news-detail-widget': WidgetsNewsDetailWidget;
-      'widgets.news-widget': WidgetsNewsWidget;
-      'widgets.people-grid-widget': WidgetsPeopleGridWidget;
-      'widgets.people-hero-widget': WidgetsPeopleHeroWidget;
-      'widgets.pitanyachka-widget': WidgetsPitanyachkaWidget;
-      'widgets.profile-widget': WidgetsProfileWidget;
-      'widgets.reviews-widget': WidgetsReviewsWidget;
-      'widgets.rich-text-widget': WidgetsRichTextWidget;
-      'widgets.set-edit-form-widget': WidgetsSetEditFormWidget;
-      'widgets.sets-list-widget': WidgetsSetsListWidget;
-      'widgets.slider-widget': WidgetsSliderWidget;
-      'widgets.spotlight-widget': WidgetsSpotlightWidget;
-      'widgets.study-rhythm-widget': WidgetsStudyRhythmWidget;
+      "shared.feature-item": SharedFeatureItem;
+      "shared.link": SharedLink;
+      "shared.modal-display": SharedModalDisplay;
+      "shared.seo": SharedSeo;
+      "shared.slide-item": SharedSlideItem;
+      "translations.common": TranslationsCommon;
+      "translations.create-set": TranslationsCreateSet;
+      "translations.feedback": TranslationsFeedback;
+      "translations.file-picker": TranslationsFilePicker;
+      "translations.home": TranslationsHome;
+      "translations.landing": TranslationsLanding;
+      "translations.learn": TranslationsLearn;
+      "translations.login": TranslationsLogin;
+      "translations.match": TranslationsMatch;
+      "translations.people-grid": TranslationsPeopleGrid;
+      "translations.people-hero": TranslationsPeopleHero;
+      "translations.pitanyachka": TranslationsPitanyachka;
+      "translations.profile": TranslationsProfile;
+      "translations.set-edit-form": TranslationsSetEditForm;
+      "translations.sets-list": TranslationsSetsList;
+      "widgets.callout-widget": WidgetsCalloutWidget;
+      "widgets.create-set-widget": WidgetsCreateSetWidget;
+      "widgets.feature-grid-widget": WidgetsFeatureGridWidget;
+      "widgets.feedback-widget": WidgetsFeedbackWidget;
+      "widgets.heading-widget": WidgetsHeadingWidget;
+      "widgets.hero-widget": WidgetsHeroWidget;
+      "widgets.home-widget": WidgetsHomeWidget;
+      "widgets.learn-widget": WidgetsLearnWidget;
+      "widgets.login-widget": WidgetsLoginWidget;
+      "widgets.match-widget": WidgetsMatchWidget;
+      "widgets.news-detail-widget": WidgetsNewsDetailWidget;
+      "widgets.news-widget": WidgetsNewsWidget;
+      "widgets.people-grid-widget": WidgetsPeopleGridWidget;
+      "widgets.people-hero-widget": WidgetsPeopleHeroWidget;
+      "widgets.pitanyachka-widget": WidgetsPitanyachkaWidget;
+      "widgets.profile-widget": WidgetsProfileWidget;
+      "widgets.reviews-widget": WidgetsReviewsWidget;
+      "widgets.rich-text-widget": WidgetsRichTextWidget;
+      "widgets.set-edit-form-widget": WidgetsSetEditFormWidget;
+      "widgets.sets-list-widget": WidgetsSetsListWidget;
+      "widgets.slider-widget": WidgetsSliderWidget;
+      "widgets.spotlight-widget": WidgetsSpotlightWidget;
+      "widgets.study-rhythm-widget": WidgetsStudyRhythmWidget;
     }
   }
 }
