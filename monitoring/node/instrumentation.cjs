@@ -7,6 +7,10 @@ function sanitizeSpan(span) {
     Object.entries(span.attributes).filter(([key]) => httpAttributes.has(key)),
   );
   const method = attributes["http.request.method"] ?? attributes["http.method"];
+  const route = span.attributes["http.route"];
+  if (typeof route === "string" && /^\/[\w:./{}*-]{0,199}$/.test(route)) {
+    attributes["http.route"] = route;
+  }
   const query = span.attributes["db.query.text"] ?? span.attributes["db.statement"];
   const operation = typeof query === "string" && query.match(/^\s*(SELECT|INSERT|UPDATE|DELETE|WITH|BEGIN|COMMIT|ROLLBACK)\b/i);
   if (operation && query.length <= 4096 && !/["'\\;]|--|\/\*|\$(?!\d)/.test(query.replace(/"[\w.]+"/g, ""))) {
@@ -18,7 +22,7 @@ function sanitizeSpan(span) {
   return {
     ...span,
     spanContext: () => ({ ...span.spanContext(), traceState: undefined }),
-    name: operation ? `PostgreSQL ${operation[1].toUpperCase()}` : method ?? "Operation",
+    name: operation ? `PostgreSQL ${operation[1].toUpperCase()}` : [method, attributes["http.route"]].filter(Boolean).join(" ") || "Operation",
     attributes,
     events: [],
     links: [],
@@ -75,8 +79,15 @@ function initializeTelemetry() {
       new HttpInstrumentation({
         ignoreIncomingRequestHook: request => ["/api/health", "/_health", "/api/telemetry/traces"].includes(request.url?.split("?")[0]),
         ignoreOutgoingRequestHook: request => !internalHosts.has(request.hostname ?? request.host),
-        applyCustomAttributesOnSpan: (_span, _request, response) => {
+        applyCustomAttributesOnSpan: (span, request, response) => {
           const statusCode = response.statusCode;
+          if (typeof response.setHeader !== "function") return;
+
+          const route = request.route?.path;
+          if (typeof route === "string") {
+            span.setAttribute("http.route", route);
+          }
+
           if (statusCode >= 500) {
             logs.getLogger("quizpet").emit({
               severityNumber: SeverityNumber.ERROR,

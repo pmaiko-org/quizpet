@@ -170,8 +170,9 @@ extra step.
 
 The browser and Node.js sample about 10% of root traces. Services propagate
 W3C trace context to approved internal hosts. PostgreSQL spans show timings
-and parameterized query templates where safe. URLs, values and error text
-are removed before export. Node.js reports HTTP and runtime metrics and
+and parameterized query templates where safe. NestJS exports the matched
+Express route template, such as `GET /backend/sets/:id`. Raw URLs,
+values and error text are removed before export. Node.js reports HTTP and runtime metrics and
 emits structured HTTP server errors without sensitive fields. The collector in main-nginx discovers PostgreSQL, Redis, Nginx and Docker
 logs through labels in the production Compose file.
 
