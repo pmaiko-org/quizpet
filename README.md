@@ -168,13 +168,29 @@ through `createStrapi`), and Nuxt in the Nitro plugin
 images, so changes in `monitoring/node` reach every service without an
 extra step.
 
-The browser and Node.js sample about 10% of root traces. Services propagate
-W3C trace context to approved internal hosts. PostgreSQL spans show timings
-and parameterized query templates where safe. NestJS exports the matched
-Express route template, such as `GET /backend/sets/:id`. Raw URLs,
-values and error text are removed before export. Node.js reports HTTP and runtime metrics and
-emits structured HTTP server errors without sensitive fields. The collector in main-nginx discovers PostgreSQL, Redis, Nginx and Docker
-logs through labels in the production Compose file.
+The browser and Node.js sample about 10% of root traces. W3C trace context
+links same-origin browser requests and internal calls. A client span such as
+`GET quizpet-backend /backend/sets/:id` identifies the destination. Inspect
+`service.name` for the caller, `peer.service` for the destination and
+`page.route` for the originating page when available. On server spans
+`service.name` identifies the receiver. No endpoint list is required. Short lowercase
+segments with hyphens or underscores and versions like v2 are preserved.
+Numeric IDs, UUIDs and other nonmatching segments become :id. Query
+strings and fragments are discarded. Page sources keep only the first
+segment. A short lowercase slug is indistinguishable from a static route,
+so keep sensitive values out of URL paths.
+The public browser relay validates and rebuilds attributes independently.
+Browser data is client-reported and may be incomplete.
+
+Node HTTP logs include method, route, status and `duration_ms` independently
+of trace sampling. HTTP 4xx and requests taking at least 1 s produce WARN,
+5xx produce ERROR. Only sampled traces can be opened from a log. Look for
+`duration_ms >= 1000` or `http.status_code >= 500` in Logs Explorer.
+PostgreSQL spans retain safe parameterized templates. Redis command spans
+show the operation without keys, arguments or results. Database containers
+appear in Metrics and Logs. Their client spans belong to the calling app.
+
+Refresh the copied local package with `npm ci` in each app after changes.
 
 Deploy main-nginx first so its private Nginx status endpoint is available.
 For PostgreSQL metrics, create a dedicated monitoring role in the existing

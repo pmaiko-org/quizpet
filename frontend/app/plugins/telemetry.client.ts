@@ -1,3 +1,5 @@
+import { httpFields, routeOf } from "@quizpet/telemetry/http.cjs";
+
 export default defineNuxtPlugin({
   name: "telemetry",
   enforce: "pre",
@@ -31,15 +33,24 @@ async function initializeBrowserTelemetry() {
   const exportSpans = exporter.export.bind(exporter);
   exporter.export = (spans, callback) =>
     exportSpans(
-      spans.map(span => ({
-        ...span,
-        name: "browser.fetch",
-        spanContext: () => ({ ...span.spanContext(), traceState: undefined }),
-        attributes: {},
-        events: [],
-        links: [],
-        status: { code: span.status.code },
-      })),
+      spans.map(function sanitizeFetch(span) {
+        const raw = span.attributes;
+        const fields = httpFields(
+          raw["http.request.method"] ?? raw["http.method"],
+          raw["url.full"] ?? raw["http.url"],
+          raw["http.response.status_code"] ?? raw["http.status_code"],
+          raw["page.route"],
+        );
+        return {
+          ...span,
+          name: `${fields["http.method"]} ${fields["http.route"]}`,
+          spanContext: () => ({ ...span.spanContext(), traceState: undefined }),
+          attributes: fields,
+          events: [],
+          links: [],
+          status: { code: span.status.code },
+        };
+      }),
       callback,
     );
 
@@ -64,6 +75,9 @@ async function initializeBrowserTelemetry() {
             `^(?!${origin}/(?:backend|cms|api)/)|/api/telemetry/traces$`,
           ),
         ],
+        requestHook(span) {
+          span.setAttribute("page.route", routeOf(location.pathname));
+        },
         ignoreNetworkEvents: true,
       }),
     ],

@@ -1,15 +1,39 @@
-const httpAttributes = new Set([
-  "http.request.method", "http.method", "http.response.status_code", "http.status_code",
-]);
+const { httpFields } = require("./http.cjs");
+const serviceName = process.env.OTEL_SERVICE_NAME;
+const internalHosts = new Set((process.env.OTEL_INTERNAL_HTTP_HOSTS ?? "").split(",").filter(Boolean));
 
 function sanitizeSpan(span) {
-  const attributes = Object.fromEntries(
-    Object.entries(span.attributes).filter(([key]) => httpAttributes.has(key)),
-  );
-  const method = attributes["http.request.method"] ?? attributes["http.method"];
-  const route = span.attributes["http.route"];
-  if (typeof route === "string" && /^\/[\w:./{}*-]{0,199}$/.test(route)) {
-    attributes["http.route"] = route;
+  const raw = span.attributes;
+  const attributes = {};
+  const method = raw["http.request.method"] ?? raw["http.method"];
+  const client = span.kind === 2;
+  let name = "Internal operation";
+  if (method) {
+    const url = raw["url.full"] ?? raw["http.url"];
+    const parsed = URL.canParse(url) ? new URL(url) : undefined;
+    const host = parsed?.hostname ?? raw["server.address"];
+    const target = client && internalHosts.has(host) ? host : undefined;
+    const path = raw["http.route"] ?? raw["url.path"] ?? raw["http.target"] ?? url;
+    Object.assign(attributes, httpFields(method, path, raw["http.response.status_code"] ?? raw["http.status_code"], raw["page.route"]));
+    const route = attributes["http.route"];
+    const publicHost = host === "quizpet.mooo.com" || host === "www.quizpet.mooo.com";
+    const address = target ?? (!client && (publicHost || internalHosts.has(host)) ? host : undefined);
+    if (address) {
+      attributes["server.address"] = attributes["http.host"] = address;
+      const port = !publicHost && parsed?.port;
+      if (port) attributes["server.port"] = Number(port);
+      const origin = publicHost ? "https://" + address : "http://" + address + (port ? ":" + port : "");
+      attributes["http.url"] = attributes["url.full"] = origin + route;
+    }
+    if (target) attributes["peer.service"] = target.replace(/^p-quizpet-/, "quizpet-");
+    name = [attributes["http.method"], attributes["peer.service"], route].filter(Boolean).join(" ");
+  }
+  if (raw["db.system.name"] === "redis") {
+    const operation = raw["db.operation.name"];
+    attributes["db.system"] = attributes["db.system.name"] = "redis";
+    attributes["db.operation.name"] = operation;
+    attributes["peer.service"] = "quizpet-redis";
+    name = "Redis " + operation;
   }
   const query = span.attributes["db.query.text"] ?? span.attributes["db.statement"];
   const operation = typeof query === "string" && query.match(/^\s*(SELECT|INSERT|UPDATE|DELETE|WITH|BEGIN|COMMIT|ROLLBACK)\b/i);
@@ -18,11 +42,18 @@ function sanitizeSpan(span) {
       token.startsWith("$") || token.startsWith('"') ? token : "?",
     );
   }
-  if (operation) attributes["db.system.name"] = "postgresql";
+  if (operation || raw["db.system"] === "postgresql" || raw["db.system.name"] === "postgresql") {
+    attributes["db.system"] = attributes["db.system.name"] = "postgresql";
+    attributes["peer.service"] = "quizpet-db";
+    const command = operation ? operation[1].toUpperCase() : /connect/i.test(span.name) ? "CONNECT" : "QUERY";
+    attributes["db.operation.name"] = command;
+    name = "PostgreSQL " + command;
+
+  }
   return {
     ...span,
     spanContext: () => ({ ...span.spanContext(), traceState: undefined }),
-    name: operation ? `PostgreSQL ${operation[1].toUpperCase()}` : [method, attributes["http.route"]].filter(Boolean).join(" ") || "Operation",
+    name,
     attributes,
     events: [],
     links: [],
@@ -42,7 +73,7 @@ function initializeTelemetry() {
   const { HttpInstrumentation } = require("@opentelemetry/instrumentation-http");
   const { PgInstrumentation } = require("@opentelemetry/instrumentation-pg");
   const { UndiciInstrumentation } = require("@opentelemetry/instrumentation-undici");
-  const { NodeSDK } = require("@opentelemetry/sdk-node");
+  const { NodeSDK, resources } = require("@opentelemetry/sdk-node");
   const { BatchLogRecordProcessor } = require("@opentelemetry/sdk-logs");
   const { PeriodicExportingMetricReader } = require("@opentelemetry/sdk-metrics");
   const { BatchSpanProcessor, ParentBasedSampler, TraceIdRatioBasedSampler } = require("@opentelemetry/sdk-trace-node");
@@ -53,14 +84,19 @@ function initializeTelemetry() {
     url.pathname = `${url.pathname.replace(/\/$/, "")}/v1/${signal}`;
     return url.href;
   };
-  const internalHosts = new Set((process.env.OTEL_INTERNAL_HTTP_HOSTS ?? "").split(","));
+  const { context, trace } = require("@opentelemetry/api");
+  const requests = new WeakMap();
   const traceExporter = new OTLPTraceExporter({ url: signalUrl("traces"), timeoutMillis: 3000 });
   const exportSpans = traceExporter.export.bind(traceExporter);
   traceExporter.export = (spans, callback) => exportSpans(spans.map(sanitizeSpan), callback);
 
   const sdk = new NodeSDK({
     autoDetectResources: false,
-    serviceName: process.env.OTEL_SERVICE_NAME,
+    serviceName,
+    resource: resources.defaultResource().merge(resources.resourceFromAttributes({
+      "deployment.environment": "production",
+      "deployment.environment.name": "production",
+    })),
     textMapPropagator: new W3CTraceContextPropagator(),
     sampler: new ParentBasedSampler({ root: new TraceIdRatioBasedSampler(0.1) }),
     spanProcessors: [new BatchSpanProcessor(traceExporter, {
@@ -79,22 +115,26 @@ function initializeTelemetry() {
       new HttpInstrumentation({
         ignoreIncomingRequestHook: request => ["/api/health", "/_health", "/api/telemetry/traces"].includes(request.url?.split("?")[0]),
         ignoreOutgoingRequestHook: request => !internalHosts.has(request.hostname ?? request.host),
+        requestHook: (span, request) => {
+          if (request.headers) requests.set(request, { start: performance.now(), path: request.url });
+        },
         applyCustomAttributesOnSpan: (span, request, response) => {
-          const statusCode = response.statusCode;
-          if (typeof response.setHeader !== "function") return;
-
-          const route = request.route?.path;
-          if (typeof route === "string") {
-            span.setAttribute("http.route", route);
-          }
-
-          if (statusCode >= 500) {
-            logs.getLogger("quizpet").emit({
-              severityNumber: SeverityNumber.ERROR,
-              body: "HTTP server error",
-              attributes: { "http.response.status_code": statusCode },
-            });
-          }
+          const info = requests.get(request);
+          if (!info || typeof response.setHeader !== "function") return;
+          const status = response.statusCode;
+          const source = request.headers.referer;
+          const fields = httpFields(request.method, request.route?.path ?? info.path, status,
+            /^https?:\/\/(www\.)?quizpet\.mooo\.com\//i.test(source) ? source : undefined);
+          span.setAttributes(fields);
+          const duration = Math.round(performance.now() - info.start);
+          const severity = status >= 500 ? "ERROR" : status >= 400 || duration >= 1000 ? "WARN" : "INFO";
+          logs.getLogger("quizpet").emit({
+            context: trace.setSpan(context.active(), span),
+            severityNumber: SeverityNumber[severity],
+            severityText: severity,
+            body: `${serviceName} · ${fields["http.method"]} ${fields["http.route"]} → ${status} · ${duration} ms`,
+            attributes: { ...fields, "duration_ms": duration },
+          });
         },
       }),
       new UndiciInstrumentation({
@@ -106,7 +146,36 @@ function initializeTelemetry() {
   sdk.start();
   require("node:http");
   require("node:https");
+  registerRedisTracing();
   registerRuntimeMetrics();
+}
+
+function registerRedisTracing() {
+  const { tracingChannel } = require("node:diagnostics_channel");
+  const { trace, SpanKind, SpanStatusCode } = require("@opentelemetry/api");
+  const tracer = trace.getTracer("quizpet-redis");
+  const pending = new WeakMap();
+  const commands = new Set(["GET", "SET", "DEL", "EXISTS", "EXPIRE", "TTL", "MGET", "MSET", "INCR", "EVAL", "EVALSHA", "HGET", "HSET", "SCAN"]);
+  function finish(message, failed) {
+    const span = pending.get(message);
+    if (!span) return;
+    pending.delete(message);
+    if (failed) span.setStatus({ code: SpanStatusCode.ERROR });
+    span.end();
+  }
+  tracingChannel("ioredis:command").subscribe({
+    start(message) {
+      if (!trace.getActiveSpan()?.isRecording()) return;
+      const command = String(message.command).toUpperCase();
+      const operation = commands.has(command) ? command : "COMMAND";
+      pending.set(message, tracer.startSpan("Redis " + operation, {
+        kind: SpanKind.CLIENT,
+        attributes: { "db.system.name": "redis", "db.operation.name": operation },
+      }));
+    },
+    asyncEnd: message => finish(message, false),
+    error: message => finish(message, true),
+  });
 }
 
 function registerRuntimeMetrics() {

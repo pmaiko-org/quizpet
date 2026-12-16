@@ -4,7 +4,9 @@
   "main": "instrumentation.cjs",
   "files": [
     "instrumentation.cjs",
-    "instrumentation.d.cts"
+    "instrumentation.d.cts",
+    "http.cjs",
+    "http.d.cts"
   ],
   "dependencies": {
     "@opentelemetry/api": "1.9.1",
