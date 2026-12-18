@@ -1,1 +1,0 @@
-export function initializeTelemetry(): void;

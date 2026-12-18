@@ -8,5 +8,3 @@ rclone/rclone.conf
 .env.local
 backup.sql
 backend/openapi.json
-
-node_modules/

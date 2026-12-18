@@ -9,8 +9,6 @@ services:
   frontend:
     build:
       context: ./frontend
-      additional_contexts:
-        otel_source: ./monitoring/node
       dockerfile: Dockerfile.dev
     volumes:
       - ./frontend:/app
@@ -19,8 +17,6 @@ services:
   backend:
     build:
       context: ./backend
-      additional_contexts:
-        otel_source: ./monitoring/node
       dockerfile: Dockerfile.dev
     volumes:
       - ./backend:/app
@@ -31,8 +27,6 @@ services:
   cms:
     build:
       context: ./cms
-      additional_contexts:
-        otel_source: ./monitoring/node
       dockerfile: Dockerfile.dev
     volumes:
       - ./cms:/opt/app

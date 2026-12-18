@@ -13,8 +13,8 @@ volumes:
 x-logging: &default-logging
   driver: json-file
   options:
-    max-size: "5m"
-    max-file: "2"
+    max-size: "10m"
+    max-file: "3"
 
 services:
   nginx:

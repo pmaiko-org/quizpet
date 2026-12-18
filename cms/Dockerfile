@@ -9,8 +9,7 @@ RUN apk add --no-cache build-base gcc autoconf automake zlib-dev libpng-dev bash
 
 WORKDIR /opt
 
-COPY --from=otel_source . /monitoring/node
-COPY package*.json .npmrc ./
+COPY package*.json ./
 RUN npm ci
 
 ENV PATH=/opt/node_modules/.bin:$PATH
@@ -35,8 +34,7 @@ ENV PATH=/opt/app/node_modules/.bin:$PATH
 
 WORKDIR /opt
 
-COPY --from=otel_source . /monitoring/node
-COPY package*.json .npmrc ./
+COPY package*.json ./
 RUN npm ci --omit=dev && npm cache clean --force
 
 WORKDIR /opt/app
@@ -50,4 +48,4 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
   CMD wget --quiet --tries=1 --spider http://localhost:${PORT}/_health || exit 1
 
 ENTRYPOINT ["/opt/app/docker-entrypoint.sh"]
-CMD ["node", "dist/server.js"]
+CMD ["npm", "run", "start"]
