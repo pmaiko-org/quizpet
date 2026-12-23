@@ -12,6 +12,8 @@ import { PitanyachkaModule } from "./features/pitanyachka/pitanyachka.module";
 import { ScheduleModule } from "@nestjs/schedule";
 import { RedisModule } from "./common/redis/redis.module";
 
+const profilerEnabled = process.env.NODE_ENV === "development";
+
 @Module({
   imports: [
     ScheduleModule.forRoot(),
@@ -44,6 +46,13 @@ import { RedisModule } from "./common/redis/redis.module";
     SetsModule,
     StorageModule,
     PitanyachkaModule,
+    ...(profilerEnabled
+      ? [
+          import("./profiling.module.js").then(({ ProfilingModule }) => ({
+            module: ProfilingModule,
+          })),
+        ]
+      : []),
   ],
   controllers: [AppController],
   providers: [AppService],
