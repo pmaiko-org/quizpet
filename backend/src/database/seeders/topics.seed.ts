@@ -1,7 +1,5 @@
-import { Injectable, OnModuleInit } from "@nestjs/common";
-import { InjectRepository } from "@nestjs/typeorm";
-import { Repository } from "typeorm";
-import { TopicEntity } from "./entity/topic.entity";
+import { EntityManager } from "typeorm";
+import { TopicEntity } from "../../features/sets/entity/topic.entity";
 
 const TOPIC_OPTIONS = [
   {
@@ -81,26 +79,13 @@ const TOPIC_OPTIONS = [
   },
 ] as const;
 
-@Injectable()
-export class TopicsSeedService implements OnModuleInit {
-  constructor(
-    @InjectRepository(TopicEntity)
-    private readonly topicsRepository: Repository<TopicEntity>,
-  ) {}
-
-  async onModuleInit(): Promise<void> {
-    for (const [position, topic] of TOPIC_OPTIONS.entries()) {
-      const existingTopic = await this.topicsRepository.findOne({
-        where: { value: topic.value },
-      });
-
-      await this.topicsRepository.save(
-        this.topicsRepository.create({
-          ...existingTopic,
-          ...topic,
-          position,
-        }),
-      );
-    }
-  }
+export async function seedTopics(manager: EntityManager): Promise<void> {
+  await manager.upsert(
+    TopicEntity,
+    TOPIC_OPTIONS.map((option, position) => ({ ...option, position })),
+    {
+      conflictPaths: ["value"],
+      skipUpdateIfNoValuesChanged: true,
+    },
+  );
 }

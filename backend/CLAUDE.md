@@ -1,6 +1,6 @@
 # Backend (`backend/`)
 
-NestJS 11 + TypeORM + PostgreSQL 17. TypeORM runs with `synchronize: true` — there are **no migration files**; the schema is driven entirely by entity decorators.
+NestJS 11 + TypeORM + PostgreSQL 17. TypeORM applies migrations from `src/database/migrations` at startup, followed by reference data seeds. See [the Ukrainian guide](DATABASE.md).
 
 ## Commands (`cd backend`)
 

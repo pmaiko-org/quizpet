@@ -1,7 +1,10 @@
-import { Module } from "@nestjs/common";
-import { ConfigModule, ConfigService } from "@nestjs/config";
+import { databaseOptions } from "./database/options";
+import { seedDatabase } from "./database/seeders/database.seed";
+import { DataSource } from "typeorm";
+import { Module, OnModuleInit } from "@nestjs/common";
+import { ConfigModule } from "@nestjs/config";
 import { TypeOrmModule } from "@nestjs/typeorm";
-import configuration, { TEnvironmentVariables } from "./config/configuration";
+import configuration from "./config/configuration";
 import { AuthModule } from "./features/auth/auth.module";
 import { AppService } from "./app.service";
 import { AppController } from "./app.controller";
@@ -23,23 +26,7 @@ const profilerEnabled = process.env.NODE_ENV === "development";
     }),
     RedisModule,
     TypeOrmModule.forRootAsync({
-      imports: [ConfigModule],
-      inject: [ConfigService],
-      useFactory: (configService: ConfigService<TEnvironmentVariables>) => {
-        const db = configService.get("db", { infer: true })!;
-
-        return {
-          type: "postgres",
-          host: db.host,
-          port: db.port,
-          username: db.username,
-          password: db.password,
-          database: db.database,
-          entities: [__dirname + "/features/**/*.entity{.ts,.js}"],
-          synchronize: true,
-          charset: "utf8mb4_unicode_ci",
-        };
-      },
+      useFactory: () => ({ ...databaseOptions(), migrationsRun: true }),
     }),
     AuthModule,
     UsersModule,
@@ -57,4 +44,10 @@ const profilerEnabled = process.env.NODE_ENV === "development";
   controllers: [AppController],
   providers: [AppService],
 })
-export class AppModule {}
+export class AppModule implements OnModuleInit {
+  constructor(private readonly source: DataSource) {}
+
+  async onModuleInit(): Promise<void> {
+    await seedDatabase(this.source);
+  }
+}

@@ -18,11 +18,12 @@ PROD_BUILD_SERVICES = backend cms frontend nginx
 BUILD_CACHE_KEEP = 2GB
 SEQUENTIAL_ENV = COMPOSE_BAKE=false COMPOSE_PARALLEL_LIMIT=1 DOCKER_BUILDKIT=1
 
-.PHONY: dev prod prod-deploy prod-build prune down reset rebuild logs ps \
+.PHONY: dev prod prod-deploy prod-baseline prod-build prune down reset rebuild logs ps \
 	precommit generate-cms-types check-rclone rclone-auth \
 	cms-uploads-migrate create-network remove-network list-networks
 
 .PHONY: skills-setup skills-check skills-list skills-add skills-remove
+.PHONY: migration-create migration-generate migration-show migration-run migration-fake migration-revert seed
 
 skills-setup:
 	$(NODE) scripts/skills.mjs setup
@@ -56,7 +57,7 @@ prod:
 	fi; \
 	exit $$status
 
-prod-deploy: create-network check-rclone
+prod-deploy: create-network check-rclone prod-baseline
 	$(PROD_COMPOSE) down --remove-orphans
 	@echo "⚡ Removing dangling images before build..."
 	-docker image prune -f
@@ -64,6 +65,19 @@ prod-deploy: create-network check-rclone
 	@echo "⚡ Starting containers..."
 	$(SEQUENTIAL_ENV) $(PROD_COMPOSE) up -d --no-build --remove-orphans
 	$(MAKE) --no-print-directory prune
+
+prod-baseline:
+	$(PROD_COMPOSE) run --rm --build --no-deps --entrypoint sh backend -ec '\
+		orm() { node node_modules/typeorm/cli.js "$$@" -d dist/database/data-source.js; }; \
+		status=$$(orm migration:show); \
+		echo "$$status"; \
+		if echo "$$status" | grep -Eq "^\\[X\\] [0-9]+ Migrations1798125100318$$"; then exit 0; fi; \
+		test "$$status" = "[ ] Migrations1798125100318" || { echo "Unexpected migration status" >&2; exit 1; }; \
+		schema=$$(orm schema:log); \
+		echo "$$schema"; \
+		echo "$$schema" | grep -Fq "Your schema is up to date" || exit 1; \
+		orm migration:run --fake; \
+		orm migration:show'
 
 prod-build:
 	@for service in $(PROD_BUILD_SERVICES); do \
@@ -97,6 +111,34 @@ logs:
 
 ps:
 	$(PROD_COMPOSE) ps
+
+
+# Backend database
+BACKEND_NPM = $(DEV_COMPOSE) run --rm --entrypoint npm backend run
+
+migration-create: export NAME := $(value NAME)
+migration-generate: export NAME := $(or $(value NAME),migrations)
+migration-create migration-generate:
+	@case "$$NAME" in \
+		''|[!a-zA-Z]*|*[!a-zA-Z0-9]*) echo "Usage: make $@ NAME=AddSetSubtitle" >&2; exit 1 ;; \
+	esac
+	$(BACKEND_NPM) migration:$(patsubst migration-%,%,$@) -- "src/database/migrations/$$NAME"
+
+migration-show:
+	$(BACKEND_NPM) migration:show
+
+migration-run:
+	$(BACKEND_NPM) migration:run
+
+migration-fake:
+	$(BACKEND_NPM) migration:run -- --fake
+
+migration-revert:
+	$(BACKEND_NPM) migration:revert
+
+seed: export NAME := $(value NAME)
+seed:
+	$(BACKEND_NPM) seed $(if $(value NAME),-- "$$NAME")
 
 
 # Precommit

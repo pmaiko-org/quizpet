@@ -1,7 +1,5 @@
-import { Injectable, OnModuleInit } from "@nestjs/common";
-import { InjectRepository } from "@nestjs/typeorm";
-import { Repository } from "typeorm";
-import { EnglishLevelEntity } from "./entity/english-level.entity";
+import { EntityManager } from "typeorm";
+import { EnglishLevelEntity } from "../../features/sets/entity/english-level.entity";
 
 const ENGLISH_LEVEL_OPTIONS = [
   {
@@ -36,26 +34,13 @@ const ENGLISH_LEVEL_OPTIONS = [
   },
 ] as const;
 
-@Injectable()
-export class EnglishLevelsSeedService implements OnModuleInit {
-  constructor(
-    @InjectRepository(EnglishLevelEntity)
-    private readonly englishLevelsRepository: Repository<EnglishLevelEntity>,
-  ) {}
-
-  async onModuleInit(): Promise<void> {
-    for (const [position, englishLevel] of ENGLISH_LEVEL_OPTIONS.entries()) {
-      const existingEnglishLevel = await this.englishLevelsRepository.findOne({
-        where: { value: englishLevel.value },
-      });
-
-      await this.englishLevelsRepository.save(
-        this.englishLevelsRepository.create({
-          ...existingEnglishLevel,
-          ...englishLevel,
-          position,
-        }),
-      );
-    }
-  }
+export async function seedEnglishLevels(manager: EntityManager): Promise<void> {
+  await manager.upsert(
+    EnglishLevelEntity,
+    ENGLISH_LEVEL_OPTIONS.map((option, position) => ({ ...option, position })),
+    {
+      conflictPaths: ["value"],
+      skipUpdateIfNoValuesChanged: true,
+    },
+  );
 }
